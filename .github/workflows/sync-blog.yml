@@ -1,0 +1,93 @@
+name: Sync Notion Blog & Deploy Pages
+
+on:
+  # Deploy whenever you push changes to main
+  push:
+    branches: [main]
+
+  # Sync automatically from Notion every 6 hours (adjust cron as desired, e.g. '0 * * * *' for hourly)
+  schedule:
+    - cron: '0 */6 * * *'
+
+  # Allow manual 1-click sync from the GitHub Actions tab
+  workflow_dispatch:
+
+concurrency:
+  group: pages-and-notion-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync posts from Notion
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch published posts and media from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+        run: python3 scripts/sync_notion.py
+
+      - name: Commit and push if Notion content changed
+        id: commit
+        run: |
+          git add blog/data/posts.json blog/media/
+          if git diff --cached --quiet; then
+            echo "No changes detected in Notion."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(blog): sync posts from Notion"
+            git pull --rebase origin main
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: sync
+    if: >-
+      !failure() && !cancelled() &&
+      (github.event_name == 'push' || needs.sync.outputs.changed == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
