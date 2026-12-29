@@ -100,24 +100,23 @@ a:hover { text-decoration: underline; }
   margin-top: 0.25rem;
 }
 
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: var(--muted);
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+  transition: background-color 0.2s ease;
+}
+
 .hero-meta-item {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-size: 0.875rem;
   color: var(--muted);
-}
-
-.hero-meta-item svg {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-  opacity: 0.75;
-}
-
-[data-theme="dark"] .hero-meta-item img {
-  filter: invert(1);
 }
 
 .hero-meta-item a {
@@ -159,15 +158,8 @@ a:hover { text-decoration: underline; }
   color: var(--accent);
 }
 
-.social-link svg {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-}
-
-[data-theme="dark"] .social-link img {
-  filter: invert(1);
+.social-link:hover .icon {
+  background-color: var(--accent);
 }
 
 /* -- Sections ---------------------- */
@@ -743,13 +735,11 @@ footer {
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 
-.floating-outline-trigger img {
-  opacity: 0.78;
+.floating-outline-trigger .icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.85;
   transition: opacity 0.18s ease;
-}
-
-[data-theme="dark"] .floating-outline-trigger img {
-  filter: invert(1);
 }
 
 .floating-outline-trigger:hover,
@@ -757,9 +747,10 @@ footer {
   border-color: var(--accent);
 }
 
-.floating-outline-trigger:hover img,
-.floating-outline.is-open .floating-outline-trigger img {
+.floating-outline-trigger:hover .icon,
+.floating-outline.is-open .floating-outline-trigger .icon {
   opacity: 1;
+  background-color: var(--accent);
 }
 
 /* Desktop: Notion-style right-edge tick rail with hover-to-open panel */
