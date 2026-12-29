@@ -169,12 +169,22 @@ section {
 }
 
 section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 1em;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 1rem;
+}
+
+section h2 .icon,
+.entries-dialog-header h2 .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .card {
@@ -319,6 +329,9 @@ html.dialog-open {
   background: var(--surface);
 }
 .entries-dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
   color: var(--muted);
   font-size: 0.8rem;

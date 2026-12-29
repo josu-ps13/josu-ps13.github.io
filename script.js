@@ -110,7 +110,7 @@ document.querySelectorAll('.entry-list').forEach(entryList => {
 
   button.addEventListener('click', () => {
     const section = entryList.closest('section');
-    entriesDialogTitle.textContent = section.querySelector('h2').textContent;
+    entriesDialogTitle.innerHTML = section.querySelector('h2').innerHTML;
     entriesDialogContent.replaceChildren(...Array.from(entries, entry => entry.cloneNode(true)));
     entriesDialog.showModal();
     document.documentElement.classList.add('dialog-open');
