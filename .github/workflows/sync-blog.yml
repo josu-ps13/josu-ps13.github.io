@@ -41,12 +41,12 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
-        run: python3 scripts/sync_notion.py
+        run: python3 blog/sync_notion.py
 
       - name: Commit and push if Notion content changed
         id: commit
         run: |
-          git add blog/data/posts.json blog/media/
+          git add blog/posts.json blog/media/
           if git diff --cached --quiet; then
             echo "No changes detected in Notion."
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Sync published posts from the Notion 'Baúl de Demóstenes' database
-into static JSON (blog/data/posts.json) and local media (blog/media/).
+into static JSON (blog/posts.json) and local media (blog/media/).
 
 Uses only the Python standard library so it runs anywhere (local macOS
 or GitHub Actions) without extra dependencies.
@@ -22,9 +22,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-BLOG_DIR = REPO_ROOT / "blog"
-DATA_FILE = BLOG_DIR / "data" / "posts.json"
+BLOG_DIR = Path(__file__).resolve().parent
+REPO_ROOT = BLOG_DIR.parent
+DATA_FILE = BLOG_DIR / "posts.json"
 MEDIA_DIR = BLOG_DIR / "media"
 
 NOTION_API_BASE = "https://api.notion.com/v1"

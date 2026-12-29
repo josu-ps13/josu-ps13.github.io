@@ -285,7 +285,7 @@ window.addEventListener('popstate', () => {
 
 async function initBlog() {
   try {
-    const res = await fetch('data/posts.json');
+    const res = await fetch('posts.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     allPosts = data.posts || [];
