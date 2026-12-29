@@ -84,6 +84,9 @@ def notion_request(token: str, path: str, payload: dict | None = None) -> dict:
             raise SystemExit(f"Notion API error ({err.code}) on {path}: {body}") from err
     raise SystemExit(f"Failed request to {path}")
 
+def fetch_database_info(token: str, db_id: str) -> dict:
+    return notion_request(token, f"databases/{db_id}")
+
 
 def query_all_pages(token: str, db_id: str) -> list[dict]:
     pages: list[dict] = []
@@ -457,17 +460,18 @@ def cleanup_orphaned_media(active_files: set[str]) -> int:
 def main() -> None:
     token, db_id = get_credentials()
     print("Querying Notion database...")
+    db_info = fetch_database_info(token, db_id)
     pages = query_all_pages(token, db_id)
 
     indexed_pages, id_to_slug = index_published_pages(pages)
     skipped = len(pages) - len(indexed_pages)
     active_files: set[str] = set()
-
+    description_rt = db_info.get("description") or []
+    description_html = rich_text_to_html(description_rt, id_to_slug).strip() or None
     posts = [
         build_post(token, page, title, slug, estado, id_to_slug, active_files)
         for page, title, slug, estado in indexed_pages
     ]
-
     posts.sort(
         key=lambda p: (
             0 if p["pinned"] else 1,
@@ -480,7 +484,11 @@ def main() -> None:
     removed_media = cleanup_orphaned_media(active_files)
 
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    new_json = json.dumps({"posts": posts}, ensure_ascii=False, indent=2) + "\n"
+    payload = {
+        "description_html": description_html,
+        "posts": posts,
+    }
+    new_json = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
     if DATA_FILE.is_file() and DATA_FILE.read_text(encoding="utf-8") == new_json:
         print(
