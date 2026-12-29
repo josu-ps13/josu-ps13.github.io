@@ -14,11 +14,9 @@
 </head>
 <body>
 
-<!-- CONTENTS -------------------------------------------------------------- -->
-
 <div class="container">
 
-  <!-- Top navigation bar -->
+  <!-- Top tab bar -->
   <nav class="tab-bar" id="tabBar">
     <button class="tab-btn active" data-target="home">Home</button>
     <button class="tab-btn" data-target="experience">Experience</button>
@@ -26,17 +24,15 @@
     <a class="tab-btn" href="blog/" target="_self">Blog</a>
   </nav>
 
+  <!-- HOME page -------------------------------------------------------------->
 
-  <!-- HOME -->
   <div class="page active" id="page-home">
     <header class="hero">
-
-      <!-- Photo + name + tagline -->
       <img class="avatar" src="assets/images/me.jpg" alt="Josué" onerror="this.style.display='none'" />
       <h1>Josué Pérez Sabater</h1>
       <p class="tagline">/xoˈswe/ · <a href="https://hihello.com/p/71d9b01e-5d6f-4ee2-8d6a-b877e3371024">@josu_ps13</a></p>
-    
-      <!-- Info pills -->
+
+      <!-- Personal info pills -->
       <ul class="hero-meta" aria-label="Personal details">
         <li class="hero-meta-item">
           <span class="icon" style="--icon: url('assets/icons/location.svg')" aria-hidden="true"></span>
@@ -68,8 +64,8 @@
     </section>
   </div>
 
+  <!-- EXPERIENCE page -------------------------------------------------------->
 
-  <!-- EXPERIENCE -->
   <div class="page" id="page-experience">
 
     <!-- Academic profile -->
@@ -273,7 +269,7 @@
       </div>
     </section>
 
-        <!-- CV: awards -->
+    <!-- CV: awards -->
     <section id="experience-awards">
       <h2><span class="icon" style="--icon: url('assets/icons/award.svg')" aria-hidden="true"></span>Awards</h2>
       <div class="card entry-list">
@@ -310,9 +306,9 @@
       </div>
     </section>
 
-    <!-- CV: other (certificates, courses…) -->
+    <!-- CV: certificates, courses -->
     <section id="experience-other">
-      <h2><span class="icon" style="--icon: url('assets/icons/certificate.svg')" aria-hidden="true"></span>Other (certificates, courses…)</h2>
+      <h2><span class="icon" style="--icon: url('assets/icons/certificate.svg')" aria-hidden="true"></span>Certificates, courses…</h2>
       <div class="card entry-list">
         <div class="cv-entry">
           <span class="role">XVII European Researchers' Night</span>
@@ -360,12 +356,15 @@
     </section>
   </div>
 
-  <!-- ABOUT ME -->
+  <!-- ABOUT ME page ---------------------------------------------------------->
+
   <div class="page" id="page-aboutme">
+
+    <!-- Personal intro -->
     <section id="aboutme-me">
       <h2><span class="icon" style="--icon: url('assets/icons/profile.svg')" aria-hidden="true"></span>Get to know me</h2>
- 
       <div class="card aboutme-card">
+
         <!-- Photo + slogan + social pills -->
         <div class="aboutme-top">
           <img class="aboutme-photo" src="assets/images/me.jpg" alt="Josué" onerror="this.style.display='none'" />
@@ -377,14 +376,14 @@
               <a class="social-link" href="https://open.spotify.com/user/josu_ps13">
                 <span class="icon" style="--icon: url('assets/icons/spotify.svg')" aria-hidden="true"></span>Spotify</a>
               <a class="social-link" href="https://www.goodreads.com/user/show/171000480">
-                <span class="icon" style="--icon: url('assets/icons/goodreads.svg')" aria-hidden="true"></span>Goodreads</a>            
+                <span class="icon" style="--icon: url('assets/icons/goodreads.svg')" aria-hidden="true"></span>Goodreads</a>
               <a class="social-link" href="https://letterboxd.com/josu_ps13/">
                 <span class="icon" style="--icon: url('assets/icons/letterboxd.svg')" aria-hidden="true"></span>Letterboxd</a>
             </nav>
           </div>
         </div>
 
-        <!-- Auto-advancing carousel (assets/images/carousel.txt) -->
+        <!-- Image carousel (assets/images/carousel.txt) -->
         <div class="card carousel" id="aboutmeCarousel">
           <div class="carousel-image-viewport">
             <div class="carousel-track"></div>
@@ -396,8 +395,8 @@
           </div>
           <div class="carousel-dots"></div>
         </div>
- 
-        <!-- Text -->
+
+        <!-- Personal bio -->
         <div class="about">
           <p>Born in Alicante (Spain), raised in Madrid.
             Steady and perfectionist by nature, I like organizing stuff just to calm myself.
@@ -411,34 +410,34 @@
       </div>
     </section>
 
-    <!-- Projects -->
+    <!-- Personal projects -->
     <section id="aboutme-projects">
       <h2><span class="icon" style="--icon: url('assets/icons/projects.svg')" aria-hidden="true"></span>Projects</h2>
       <div class="projects">
         <div class="card project-entry">
           <a href="blog/" target="_self">
-            <img class="project-thumb" src="assets/images/baul-de-demostenes.jpg" alt="Project 1" />
+            <img class="project-thumb" src="assets/images/baul-de-demostenes.jpg" alt="Baúl de Demóstenes" />
           </a>
           <h3><a href="blog/" target="_self">Baúl de Demóstenes</a></h3>
           <p class="desc">Repository with personal texts of a philosophical, social, ethical or opinion nature. Texts are in Spanish.</p>
         </div>
         <div class="card project-entry">
           <a href="assets/docs/proj-yo-gaia.pdf">
-            <img class="project-thumb" src="assets/images/yo-gaia.jpg" alt="Project 1" />
+            <img class="project-thumb" src="assets/images/yo-gaia.jpg" alt="Yo, Gaia" />
           </a>
           <h3><a href="assets/docs/proj-yo-gaia.pdf">Yo, Gaia</a></h3>
           <p class="desc">A tribute to our planet Earth, its history, and its legacy, told intimately by Earth itself. Text is in Spanish.</p>
         </div>
         <div class="card project-entry">
           <a href="assets/docs/proj-bassel-ahmadi.pdf">
-            <img class="project-thumb" src="assets/images/bassel-ahmadi.webp" alt="Project 1" />
+            <img class="project-thumb" src="assets/images/bassel-ahmadi.webp" alt="La historia de Bassel Ahmadi" />
           </a>
           <h3><a href="assets/docs/proj-bassel-ahmadi.pdf">La historia de Bassel Ahmadi</a></h3>
           <p class="desc">A fictional yet terrifyingly accurate testimony of the Syrian civil war, from the eyes of a boy. Text is in Spanish.</p>
         </div>
         <div class="card project-entry">
           <a href="https://josups13.notion.site/earth-gallery">
-            <img class="project-thumb" src="assets/images/earth-gallery.webp" alt="Project 2" />
+            <img class="project-thumb" src="assets/images/earth-gallery.webp" alt="Earth Gallery" />
           </a>
           <h3><a href="https://josups13.notion.site/earth-gallery">Earth Gallery</a></h3>
           <p class="desc">🌍 Earth Gallery is a collection of photographs that show the beauty of our Earth and everything on it.</p>
@@ -496,10 +495,10 @@
     </section>
   </div>
 
-    <footer><p>© 2026 · Josué Pérez Sabater</p></footer>
+  <footer><p>© 2026 · Josué Pérez Sabater</p></footer>
 </div>
 
-<!-- Floating top tab bar -->
+<!-- Floating scroll tab bar -->
 <nav class="scroll-tab-bar" id="scrollTabBar" aria-label="Page navigation">
   <button class="tab-btn active" data-target="home">Home</button>
   <button class="tab-btn" data-target="experience">Experience</button>
@@ -507,7 +506,7 @@
   <a class="tab-btn" href="blog/" target="_self">Blog</a>
 </nav>
 
-<!-- Page outline (Notion-style rail on desktop, circular button on mobile) -->
+<!-- Floating outline -->
 <aside class="floating-outline" id="floatingOutline" aria-label="Page outline">
   <div class="outline-rail" id="outlineRail" aria-hidden="true"></div>
   <div class="floating-outline-menu" id="floatingOutlineMenu" role="menu" aria-label="Page sections"></div>
@@ -523,7 +522,7 @@
   </button>
 </aside>
 
-<!-- Floating contents panel -->
+<!-- Floating "See more" panel -->
 <dialog class="entries-dialog" id="entriesDialog" aria-labelledby="entriesDialogTitle">
   <div class="entries-dialog-panel">
     <header class="entries-dialog-header">

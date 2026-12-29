@@ -1,3 +1,5 @@
+// -- Constants & state --
+
 const BLOG_TITLE = 'Baúl de Demóstenes';
 const MONTHS_ES_SHORT = [
   'ene', 'feb', 'mar', 'abr', 'may', 'jun',
@@ -8,11 +10,21 @@ let allPosts = [];
 let activeTipo = null;
 let activeTema = null;
 let savedIndexScrollY = 0;
+let viewTransitionId = 0;
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+// -- DOM references --
 
 const ambientCover = document.getElementById('ambientCover');
 const ambientCoverImg = document.getElementById('ambientCoverImg');
 const indexView = document.getElementById('indexView');
 const readerView = document.getElementById('readerView');
+const readerSheet = document.querySelector('.reader-sheet');
+
+// -- Formatting & cover helpers --
 
 function formatSpanishDate(isoDate, includeDay = false) {
   if (!isoDate) return '';
@@ -51,6 +63,8 @@ function buildCoverMarkup(post) {
   `;
 }
 
+// -- Post cards & filters --
+
 function createCardElement(post, isHighlight = false) {
   const link = document.createElement('a');
   link.href = `?post=${encodeURIComponent(post.slug)}`;
@@ -84,16 +98,21 @@ function createCardElement(post, isHighlight = false) {
   return link;
 }
 
+function makeFilterPill(label, isActive, onClick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'filter-pill' + (isActive ? ' active' : '');
+  btn.textContent = label;
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
 function renderFilters() {
   const tipos = Array.from(new Set(allPosts.map(p => p.tipo).filter(Boolean)));
-  const temasSet = new Set();
-  allPosts.forEach(p => (p.temas || []).forEach(t => temasSet.add(t)));
-  const temas = Array.from(temasSet).sort((a, b) => a.localeCompare(b, 'es'));
+  const temas = Array.from(new Set(allPosts.flatMap(p => p.temas || [])))
+    .sort((a, b) => a.localeCompare(b, 'es'));
 
-  const tipoContainer = document.getElementById('tipoFilters');
-  const temaContainer = document.getElementById('temaFilters');
-
-  tipoContainer.replaceChildren(
+  document.getElementById('tipoFilters').replaceChildren(
     makeFilterPill('Todos', activeTipo === null, () => {
       activeTipo = null;
       updateCollection();
@@ -106,7 +125,7 @@ function renderFilters() {
     )
   );
 
-  temaContainer.replaceChildren(
+  document.getElementById('temaFilters').replaceChildren(
     makeFilterPill('Todos', activeTema === null, () => {
       activeTema = null;
       updateCollection();
@@ -122,33 +141,22 @@ function renderFilters() {
   document.getElementById('filterResetRow').hidden = !(activeTipo || activeTema);
 }
 
-function makeFilterPill(label, isActive, onClick) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'filter-pill' + (isActive ? ' active' : '');
-  btn.textContent = label;
-  btn.addEventListener('click', onClick);
-  return btn;
-}
-
 function renderHighlights() {
   const pinned = allPosts.filter(p => p.pinned);
   const section = document.getElementById('highlightsSection');
-  const grid = document.getElementById('highlightsGrid');
   if (!pinned.length) {
     section.hidden = true;
     return;
   }
   section.hidden = false;
-  grid.replaceChildren(...pinned.map(p => createCardElement(p, true)));
+  document.getElementById('highlightsGrid').replaceChildren(
+    ...pinned.map(p => createCardElement(p, true))
+  );
 }
 
 function updateCollection() {
   renderFilters();
   const hasActiveFilter = Boolean(activeTipo || activeTema);
-
-  // Unfiltered: show remaining (non-pinned) entries so pinned entries aren't duplicated.
-  // Filtered: search across all posts (including pinned) so no matching post is hidden.
   const pool = hasActiveFilter ? allPosts : allPosts.filter(p => !p.pinned);
   const filtered = pool.filter(post => {
     if (activeTipo && post.tipo !== activeTipo) return false;
@@ -162,43 +170,100 @@ function updateCollection() {
   document.getElementById('collectionCount').textContent =
     `${filtered.length} ${filtered.length === 1 ? 'texto' : 'textos'}`;
 
-  const grid = document.getElementById('postsGrid');
-  const empty = document.getElementById('emptyState');
-  grid.replaceChildren(...filtered.map(p => createCardElement(p, false)));
-  empty.hidden = filtered.length > 0;
+  document.getElementById('postsGrid').replaceChildren(
+    ...filtered.map(p => createCardElement(p, false))
+  );
+  document.getElementById('emptyState').hidden = filtered.length > 0;
 }
 
-function showIndexView(restoreScroll = false) {
-  readerView.hidden = true;
-  indexView.hidden = false;
+// -- View transitions --
+
+function clearClosingOverlay() {
+  readerView.classList.remove('is-overlay');
+  readerSheet.classList.remove('is-closing', 'is-entering');
+  readerSheet.removeAttribute('style');
+}
+
+function showIndexView(restoreScroll = false, onReady = null) {
+  const token = ++viewTransitionId;
   document.title = BLOG_TITLE;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shouldAnimateClose = !readerView.hidden && !prefersReducedMotion;
+
+  if (shouldAnimateClose) {
+    const rect = readerSheet.getBoundingClientRect();
+    readerSheet.classList.remove('is-entering');
+    readerView.classList.add('is-overlay');
+    Object.assign(readerSheet.style, {
+      position: 'fixed',
+      top: `${rect.top}px`,
+      left: `${rect.left}px`,
+      width: `${rect.width}px`,
+      margin: '0',
+      zIndex: '20',
+    });
+    readerSheet.classList.add('is-closing');
+  } else {
+    clearClosingOverlay();
+    readerView.hidden = true;
+  }
+
   setAmbientCover(null);
-  window.scrollTo({ top: restoreScroll ? savedIndexScrollY : 0, behavior: 'auto' });
+  indexView.hidden = false;
+  indexView.classList.remove('is-revealing');
+  if (shouldAnimateClose) {
+    void indexView.offsetWidth;
+    indexView.classList.add('is-revealing');
+  }
+  window.scrollTo({ top: restoreScroll ? savedIndexScrollY : 0, behavior: 'instant' });
+  if (onReady) onReady();
+
+  if (shouldAnimateClose) {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (token !== viewTransitionId) return;
+      clearClosingOverlay();
+      readerView.hidden = true;
+    };
+    readerSheet.addEventListener('animationend', finish, { once: true });
+    setTimeout(finish, 540);
+  }
 }
 
 function showPostView(slug) {
+  ++viewTransitionId;
+  clearClosingOverlay();
   const post = allPosts.find(p => p.slug === slug);
   if (!post) {
+    readerView.hidden = true;
     showIndexView(false);
     return;
   }
 
   indexView.hidden = true;
   readerView.hidden = false;
+  void readerSheet.offsetWidth;
+  readerSheet.classList.add('is-entering');
+  readerSheet.addEventListener(
+    'animationend',
+    () => readerSheet.classList.remove('is-entering'),
+    { once: true }
+  );
   document.title = `${post.title} · ${BLOG_TITLE}`;
   setAmbientCover(post.cover);
 
-  document.getElementById('readerTopTipo').textContent = post.tipo || '';
-  document.getElementById('readerTitle').textContent = post.title;
-
+  // Header metadata & clickable tema tags
   const longDate = formatSpanishDate(post.fecha, true);
   const readTime = `${post.reading_time_min} min`;
+  document.getElementById('readerTopTipo').textContent = post.tipo || '';
+  document.getElementById('readerTitle').textContent = post.title;
   document.getElementById('readerMeta').textContent = [longDate, readTime].filter(Boolean).join(' · ');
   document.getElementById('readerFooterDate').textContent = longDate;
 
-  // Tema tags (clickable to filter on index)
-  const temasEl = document.getElementById('readerTemas');
-  temasEl.replaceChildren(
+  document.getElementById('readerTemas').replaceChildren(
     ...(post.temas || []).map(tema => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -208,14 +273,15 @@ function showPostView(slug) {
         activeTipo = null;
         activeTema = tema;
         updateCollection();
-        navigateToIndex(false);
-        document.getElementById('collectionSection').scrollIntoView({ behavior: 'smooth' });
+        navigateToIndex(false, () => {
+          document.getElementById('collectionSection').scrollIntoView({ behavior: 'smooth' });
+        });
       });
       return btn;
     })
   );
 
-  // Cover image & credit
+  // Cover image & attribution
   const coverFig = document.getElementById('readerCoverFigure');
   const coverImg = document.getElementById('readerCoverImg');
   const coverCap = document.getElementById('readerCoverCaption');
@@ -223,19 +289,14 @@ function showPostView(slug) {
     coverFig.hidden = false;
     coverImg.src = post.cover;
     coverImg.alt = post.title;
-    if (post.imagen_html) {
-      coverCap.hidden = false;
-      coverCap.innerHTML = post.imagen_html;
-    } else {
-      coverCap.hidden = true;
-      coverCap.innerHTML = '';
-    }
+    coverCap.hidden = !post.imagen_html;
+    coverCap.innerHTML = post.imagen_html || '';
   } else {
     coverFig.hidden = true;
     coverImg.removeAttribute('src');
   }
 
-  // Article body + internal cross-post link interception
+  // Article body & internal post links
   const prose = document.getElementById('readerProse');
   prose.innerHTML = post.content_html || '';
   prose.querySelectorAll('a[data-post-slug]').forEach(anchor => {
@@ -246,8 +307,10 @@ function showPostView(slug) {
     });
   });
 
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+// -- URL navigation & events --
 
 function navigateToPost(slug) {
   if (!indexView.hidden) {
@@ -259,11 +322,12 @@ function navigateToPost(slug) {
   showPostView(slug);
 }
 
-function navigateToIndex(restoreScroll = true) {
+function navigateToIndex(restoreScroll = true, onReady = null) {
+  if (readerSheet.classList.contains('is-closing')) return;
   const url = new URL(window.location.href);
   url.searchParams.delete('post');
   history.pushState({}, '', url);
-  showIndexView(restoreScroll);
+  showIndexView(restoreScroll, onReady);
 }
 
 document.getElementById('backToBlogTop').addEventListener('click', () => navigateToIndex(true));
@@ -274,6 +338,32 @@ document.getElementById('filterResetBtn').addEventListener('click', () => {
   updateCollection();
 });
 
+// Background click & Escape key dismissal
+let pointerDownOutsideSheet = false;
+
+function isOutsidePostSheet(target) {
+  return !(target instanceof Element) || !target.closest('.reader-sheet, .top-nav, .blog-footer p');
+}
+
+document.addEventListener('pointerdown', (e) => {
+  pointerDownOutsideSheet =
+    !readerView.hidden && e.button === 0 && isOutsidePostSheet(e.target);
+});
+
+document.addEventListener('click', (e) => {
+  if (!pointerDownOutsideSheet || readerView.hidden) return;
+  pointerDownOutsideSheet = false;
+  if (!isOutsidePostSheet(e.target)) return;
+  if (window.getSelection()?.toString()) return;
+  navigateToIndex(true);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !readerView.hidden) {
+    navigateToIndex(true);
+  }
+});
+
 window.addEventListener('popstate', () => {
   const slug = new URLSearchParams(window.location.search).get('post');
   if (slug) {
@@ -282,6 +372,8 @@ window.addEventListener('popstate', () => {
     showIndexView(true);
   }
 });
+
+// -- Initialization --
 
 async function initBlog() {
   try {

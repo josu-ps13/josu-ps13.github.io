@@ -1,3 +1,5 @@
+// -- DOM references --
+
 const tabBar = document.getElementById('tabBar');
 const scrollTabBar = document.getElementById('scrollTabBar');
 const floatingOutline = document.getElementById('floatingOutline');
@@ -7,8 +9,12 @@ const floatingOutlineTrigger = document.getElementById('floatingOutlineTrigger')
 const entriesDialog = document.getElementById('entriesDialog');
 const entriesDialogTitle = document.getElementById('entriesDialogTitle');
 const entriesDialogContent = document.getElementById('entriesDialogContent');
+const favicon = document.getElementById('site-favicon');
 
 let currentOutlineSections = [];
+let scrollTicking = false;
+
+// -- Floating section outline --
 
 function closeOutlineMenu() {
   floatingOutline.classList.remove('is-open');
@@ -82,6 +88,23 @@ function buildPageOutline() {
   updateActiveOutlineSection();
 }
 
+floatingOutlineTrigger.addEventListener('click', () => {
+  const isOpen = floatingOutline.classList.toggle('is-open');
+  floatingOutlineTrigger.setAttribute('aria-expanded', String(isOpen));
+});
+
+document.addEventListener('click', event => {
+  if (!floatingOutline.contains(event.target)) closeOutlineMenu();
+});
+
+// -- Page tab navigation --
+
+function syncScrollTabBar() {
+  const tabBarBottom = tabBar.offsetTop + tabBar.offsetHeight;
+  scrollTabBar.classList.toggle('is-visible', window.scrollY > tabBarBottom);
+  updateActiveOutlineSection();
+}
+
 function showPage(target) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + target).classList.add('active');
@@ -97,6 +120,30 @@ function showPage(target) {
 document.querySelectorAll('[data-target]').forEach(el => {
   el.addEventListener('click', () => showPage(el.dataset.target));
 });
+
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(() => {
+        syncScrollTabBar();
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  },
+  { passive: true }
+);
+
+const savedPage = localStorage.getItem('activePage');
+if (savedPage && document.getElementById('page-' + savedPage)) {
+  showPage(savedPage);
+} else {
+  buildPageOutline();
+  syncScrollTabBar();
+}
+
+// -- "See more" entries dialog --
 
 document.querySelectorAll('.entry-list').forEach(entryList => {
   const entries = entryList.querySelectorAll(':scope > .cv-entry');
@@ -123,36 +170,6 @@ entriesDialog.addEventListener('click', event => {
   if (event.target === entriesDialog) entriesDialog.close();
 });
 
-function syncScrollTabBar() {
-  const tabBarBottom = tabBar.offsetTop + tabBar.offsetHeight;
-  scrollTabBar.classList.toggle('is-visible', window.scrollY > tabBarBottom);
-  updateActiveOutlineSection();
-}
-
-let scrollTicking = false;
-window.addEventListener(
-  'scroll',
-  () => {
-    if (!scrollTicking) {
-      window.requestAnimationFrame(() => {
-        syncScrollTabBar();
-        scrollTicking = false;
-      });
-      scrollTicking = true;
-    }
-  },
-  { passive: true }
-);
-
-floatingOutlineTrigger.addEventListener('click', () => {
-  const isOpen = floatingOutline.classList.toggle('is-open');
-  floatingOutlineTrigger.setAttribute('aria-expanded', String(isOpen));
-});
-
-document.addEventListener('click', event => {
-  if (!floatingOutline.contains(event.target)) closeOutlineMenu();
-});
-
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     closeOutlineMenu();
@@ -160,15 +177,8 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const savedPage = localStorage.getItem('activePage');
-if (savedPage && document.getElementById('page-' + savedPage)) {
-  showPage(savedPage);
-} else {
-  buildPageOutline();
-  syncScrollTabBar();
-}
+// -- Photo carousel --
 
-// ── Carousel ──
 async function initCarousel() {
   const carousel = document.getElementById('aboutmeCarousel');
   if (!carousel) return;
@@ -209,7 +219,7 @@ async function initCarousel() {
   const nextButton = carousel.querySelector('.carousel-arrow-next');
   if (!slides.length) return;
 
-  // Build one caption item per slide so it can slide in sync with the images
+  // Build synchronized slide captions
   if (captionTrack) {
     captionTrack.innerHTML = '';
     slides.forEach(slide => {
@@ -224,7 +234,7 @@ async function initCarousel() {
   let timer = null;
   slides[0]?.classList.add('active');
 
-  // Build navigation dots dynamically
+  // Build navigation dots
   dotsContainer.innerHTML = '';
   slides.forEach((_, i) => {
     const dot = document.createElement('div');
@@ -248,20 +258,17 @@ async function initCarousel() {
     slides[currentIndex]?.classList.add('active');
   }
 
-  previousButton?.addEventListener('click', () => goToSlide(currentIndex - 1));
-  nextButton?.addEventListener('click', () => goToSlide(currentIndex + 1));
-
   function startTimer() {
     stopTimer();
-    timer = setInterval(() => {
-      goToSlide(currentIndex + 1);
-    }, 3500);
+    timer = setInterval(() => goToSlide(currentIndex + 1), 3500);
   }
 
   function stopTimer() {
     if (timer) clearInterval(timer);
   }
 
+  previousButton?.addEventListener('click', () => goToSlide(currentIndex - 1));
+  nextButton?.addEventListener('click', () => goToSlide(currentIndex + 1));
   carousel.addEventListener('mouseenter', stopTimer);
   carousel.addEventListener('mouseleave', startTimer);
 
@@ -270,17 +277,15 @@ async function initCarousel() {
 
 initCarousel();
 
-const favicon = document.getElementById('site-favicon');
+// -- Theme favicon sync --
+
 function syncFavicon() {
   const theme = document.documentElement.dataset.theme || 'light';
   favicon.href = theme === 'dark' ? 'assets/favicon-dark.svg' : 'assets/favicon.svg';
 }
 
-const observer = new MutationObserver((mutations) => {
-  mutations.forEach((mutation) => {
-    if (mutation.attributeName === 'data-theme') syncFavicon();
-  });
-});
+new MutationObserver(mutations => {
+  if (mutations.some(m => m.attributeName === 'data-theme')) syncFavicon();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 syncFavicon();

@@ -13,19 +13,19 @@
 </head>
 <body>
 
-  <!-- Dynamic diffused cover background when reading an article -->
+  <!-- Diffused cover background -->
   <div class="ambient-cover" id="ambientCover" aria-hidden="true">
     <div class="ambient-cover-img" id="ambientCoverImg"></div>
   </div>
 
   <div class="blog-shell">
-    <!-- Top header bar -->
+    <!-- Top bar -->
     <header class="top-nav">
       <span class="top-nav-brand">Demóstenes</span>
       <span class="top-nav-brand">scintilla novae humanitatis</span>
     </header>
 
-    <!-- INDEX VIEW -->
+    <!-- Blog index view -->
     <main id="indexView">
       <header class="masthead">
         <img class="masthead-logo" src="favicon.jpg" alt="Demóstenes" />
@@ -38,7 +38,7 @@
         </div>
       </header>
 
-      <!-- Highlights (Pinned entries) -->
+      <!-- Pinned highlights -->
       <section class="section-block" id="highlightsSection" hidden>
         <div class="section-heading-row">
           <h2 class="section-title">Destacados</h2>
@@ -46,7 +46,7 @@
         <div class="highlights-grid" id="highlightsGrid"></div>
       </section>
 
-      <!-- Collection + Dual Filtering (Tipo & Temas) -->
+      <!-- Posts collection & filters -->
       <section class="section-block" id="collectionSection">
         <div class="section-heading-row">
           <h2 class="section-title" id="collectionTitle">Textos</h2>
@@ -74,7 +74,7 @@
       </section>
     </main>
 
-    <!-- ARTICLE READING VIEW -->
+    <!-- Article reader view -->
     <main class="reader-view" id="readerView" hidden>
       <article class="reader-sheet">
         <div class="reader-topbar">
@@ -102,6 +102,7 @@
       </article>
     </main>
 
+    <!-- Footer -->
     <footer class="blog-footer">
       <p>© 2026 · Josué Pérez Sabater · Baúl de Demóstenes</p>
     </footer>
