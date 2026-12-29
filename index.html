@@ -365,47 +365,49 @@
     <section id="aboutme-me">
       <h2>Get to know me</h2>
  
-      <!-- Photo + slogan + social pills -->
-      <div class="card aboutme-top">
-        <img class="aboutme-photo" src="assets/images/me.jpg" alt="Josué" onerror="this.style.display='none'" />
-        <div class="aboutme-links">
-          <p class="aboutme-slogan">scintilla novae humanitatis</p>
-          <nav class="socials aboutme-socials" aria-label="Social links">
-            <a class="social-link" href="blog/" target="_self">
-              <img src="assets/icons/notion.svg" alt="" width="16" height="16" />Blog</a>
-            <a class="social-link" href="https://open.spotify.com/user/josu_ps13">
-              <img src="assets/icons/spotify.svg" alt="" width="16" height="16" />Spotify</a>
-            <a class="social-link" href="https://www.goodreads.com/user/show/171000480">
-              <img src="assets/icons/goodreads.svg" alt="" width="16" height="16" />Goodreads</a>            
-            <a class="social-link" href="https://letterboxd.com/josu_ps13/">
-              <img src="assets/icons/letterboxd.svg" alt="" width="16" height="16" />Letterboxd</a>
-          </nav>
+      <div class="card aboutme-card">
+        <!-- Photo + slogan + social pills -->
+        <div class="aboutme-top">
+          <img class="aboutme-photo" src="assets/images/me.jpg" alt="Josué" onerror="this.style.display='none'" />
+          <div class="aboutme-links">
+            <p class="aboutme-slogan">scintilla novae humanitatis</p>
+            <nav class="socials aboutme-socials" aria-label="Social links">
+              <a class="social-link" href="blog/" target="_self">
+                <img src="assets/icons/notion.svg" alt="" width="16" height="16" />Blog</a>
+              <a class="social-link" href="https://open.spotify.com/user/josu_ps13">
+                <img src="assets/icons/spotify.svg" alt="" width="16" height="16" />Spotify</a>
+              <a class="social-link" href="https://www.goodreads.com/user/show/171000480">
+                <img src="assets/icons/goodreads.svg" alt="" width="16" height="16" />Goodreads</a>            
+              <a class="social-link" href="https://letterboxd.com/josu_ps13/">
+                <img src="assets/icons/letterboxd.svg" alt="" width="16" height="16" />Letterboxd</a>
+            </nav>
+          </div>
         </div>
-      </div>
 
-      <!-- Auto-advancing carousel (assets/images/carousel.txt) -->
-      <div class="card carousel" id="aboutmeCarousel">
-        <div class="carousel-image-viewport">
-          <div class="carousel-track"></div>
-          <button class="carousel-arrow carousel-arrow-prev" type="button" aria-label="Previous image">&larr;</button>
-          <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next image">&rarr;</button>
+        <!-- Auto-advancing carousel (assets/images/carousel.txt) -->
+        <div class="card carousel" id="aboutmeCarousel">
+          <div class="carousel-image-viewport">
+            <div class="carousel-track"></div>
+            <button class="carousel-arrow carousel-arrow-prev" type="button" aria-label="Previous image">&larr;</button>
+            <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next image">&rarr;</button>
+          </div>
+          <div class="carousel-caption-viewport">
+            <div class="carousel-caption-track" id="aboutmeCarouselCaption"></div>
+          </div>
+          <div class="carousel-dots"></div>
         </div>
-        <div class="carousel-caption-viewport">
-          <div class="carousel-caption-track" id="aboutmeCarouselCaption"></div>
-        </div>
-        <div class="carousel-dots"></div>
-      </div>
  
-      <!-- Text -->
-      <div class="about">
-        <p>Born in Alicante (Spain), raised in Madrid.
-          Steady and perfectionist by nature, I like organizing stuff just to calm myself.
-          I read often, think more, and write occasionally.
-          I'm drawn to nature, which probably fuels my desire to protect it.
-          I enjoy long hikes and deep travel, often finding beauty in the world around me.
-          I also played basketball for many years and currently (try to) practice taekwondo.</p>
-        <p>The Latin words <i>scintilla novae humanitatis</i>, <q>spark of a new humanity</q> (Pope Leo XIV), work for me as a guiding principle in my life:
-          an exhortation to observe the world, reach the truth within it, and transform it into a better place.</p>
+        <!-- Text -->
+        <div class="about">
+          <p>Born in Alicante (Spain), raised in Madrid.
+            Steady and perfectionist by nature, I like organizing stuff just to calm myself.
+            I read often, think more, and write occasionally.
+            I'm drawn to nature, which probably fuels my desire to protect it.
+            I enjoy long hikes and deep travel, often finding beauty in the world around me.
+            I also played basketball for many years and currently (try to) practice taekwondo.</p>
+          <p>The Latin words <i>scintilla novae humanitatis</i>, <q>spark of a new humanity</q> (Pope Leo XIV), work for me as a guiding principle in my life:
+            an exhortation to observe the world, reach the truth within it, and transform it into a better place.</p>
+        </div>
       </div>
     </section>
 
@@ -505,22 +507,21 @@
   <a class="tab-btn" href="blog/" target="_self">Blog</a>
 </nav>
 
-<!-- Floating contents button -->
-<div class="floating-contents" id="floatingContents">
-  <div class="floating-contents-menu" id="floatingContentsMenu" role="menu" aria-label="Page sections">
-    <button type="button" class="floating-contents-link" data-section="experience-profile" role="menuitem">profile</button>
-    <button type="button" class="floating-contents-link" data-section="experience-work" role="menuitem">work</button>
-    <button type="button" class="floating-contents-link" data-section="experience-studies" role="menuitem">studies</button>
-    <button type="button" class="floating-contents-link" data-section="experience-publications" role="menuitem">publications</button>
-    <button type="button" class="floating-contents-link" data-section="experience-teaching" role="menuitem">teaching</button>
-    <button type="button" class="floating-contents-link" data-section="experience-awards" role="menuitem">awards</button>
-    <button type="button" class="floating-contents-link" data-section="experience-other" role="menuitem">other</button>
-    <button type="button" class="floating-contents-link" data-section="aboutme-me" role="menuitem">me</button>
-    <button type="button" class="floating-contents-link" data-section="aboutme-projects" role="menuitem">projects</button>
-    <button type="button" class="floating-contents-link" data-section="aboutme-volunteering" role="menuitem">volunteering</button>
-  </div>
-  <button type="button" class="floating-contents-trigger" id="floatingContentsTrigger" aria-expanded="false" aria-controls="floatingContentsMenu">sections</button>
-</div>
+<!-- Page outline (Notion-style rail on desktop, circular button on mobile) -->
+<aside class="floating-outline" id="floatingOutline" aria-label="Page outline">
+  <div class="outline-rail" id="outlineRail" aria-hidden="true"></div>
+  <div class="floating-outline-menu" id="floatingOutlineMenu" role="menu" aria-label="Page sections"></div>
+  <button
+    type="button"
+    class="floating-outline-trigger"
+    id="floatingOutlineTrigger"
+    aria-label="Page sections"
+    aria-expanded="false"
+    aria-controls="floatingOutlineMenu"
+  >
+    <img src="assets/icons/outline.svg" alt="" width="20" height="20" />
+  </button>
+</aside>
 
 <!-- Floating contents panel -->
 <dialog class="entries-dialog" id="entriesDialog" aria-labelledby="entriesDialogTitle">

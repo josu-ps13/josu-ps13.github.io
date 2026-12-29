@@ -431,6 +431,12 @@ html.dialog-open {
 
 /* -- Get to know me ---------------- */
 
+.aboutme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 .aboutme-top {
   display: flex;
   align-items: center;
@@ -632,98 +638,181 @@ footer {
   transform: translate(-50%, 0);
 }
 
-/* -- Floating contents ------------- */
+/* -- Floating outline -------------- */
 
-.floating-contents {
+.floating-outline {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 10;
+  z-index: 15;
   display: none;
 }
 
-.floating-contents-link[hidden] {
-  display: none;
-}
-.floating-contents.is-visible {
+.floating-outline.is-visible {
   display: block;
 }
 
-.floating-contents-trigger,
-.floating-contents-link {
-  border: 1px solid var(--border);
-  background: var(--container-bg);
-  color: var(--text);
+.outline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  padding: 0.75rem 0.5rem;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
-.floating-contents-trigger {
-  min-width: 6rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+.outline-tick {
+  display: block;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  opacity: 0.78;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: width 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
-.floating-contents-menu {
+.outline-tick.is-active {
+  width: 22px;
+  height: 2.5px;
+  background: var(--accent);
+  opacity: 1;
+}
+
+.floating-outline-menu {
   position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.5rem);
-  display: grid;
-  min-width: 10rem;
-  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 12.5rem;
+  max-width: 15.5rem;
+  padding: 0.45rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--container-bg);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(0.25rem);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.floating-contents.is-open .floating-contents-menu {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.floating-contents-link {
+.floating-outline-link {
   width: 100%;
-  padding: 0.55rem 0.7rem;
+  padding: 0.45rem 0.65rem;
   background: transparent;
-  border-color: transparent;
-  border-radius: 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   font: inherit;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
   color: var(--muted);
   text-align: left;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.floating-contents-trigger:hover,
-.floating-contents-link:hover,
-.floating-contents-link:focus-visible {
+.floating-outline-link.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.floating-outline-link:hover,
+.floating-outline-link:focus-visible {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-#page-experience section {
-  scroll-margin-top: 1rem;
+.floating-outline-trigger {
+  display: none;
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--container-bg);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.floating-outline-trigger img {
+  opacity: 0.78;
+  transition: opacity 0.18s ease;
+}
+
+[data-theme="dark"] .floating-outline-trigger img {
+  filter: invert(1);
+}
+
+.floating-outline-trigger:hover,
+.floating-outline.is-open .floating-outline-trigger {
+  border-color: var(--accent);
+}
+
+.floating-outline-trigger:hover img,
+.floating-outline.is-open .floating-outline-trigger img {
+  opacity: 1;
+}
+
+/* Desktop: Notion-style right-edge tick rail with hover-to-open panel */
+@media (min-width: 861px) {
+  .floating-outline {
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .floating-outline-menu {
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%) translateX(0.35rem);
+  }
+
+  .floating-outline:hover .floating-outline-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Mobile / narrow screens: bottom-right circular icon button opening panel on tap */
+@media (max-width: 860px) {
+  .floating-outline {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .outline-rail {
+    display: none;
+  }
+
+  .floating-outline-trigger {
+    display: inline-flex;
+  }
+
+  .floating-outline-menu {
+    right: 0;
+    bottom: calc(100% + 0.55rem);
+    transform: translateY(0.35rem);
+  }
+
+  .floating-outline.is-open .floating-outline-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.page section {
+  scroll-margin-top: 3.5rem;
 }
 
 .tab-btn {

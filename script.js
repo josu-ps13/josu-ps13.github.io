@@ -1,3 +1,87 @@
+const tabBar = document.getElementById('tabBar');
+const scrollTabBar = document.getElementById('scrollTabBar');
+const floatingOutline = document.getElementById('floatingOutline');
+const outlineRail = document.getElementById('outlineRail');
+const floatingOutlineMenu = document.getElementById('floatingOutlineMenu');
+const floatingOutlineTrigger = document.getElementById('floatingOutlineTrigger');
+const entriesDialog = document.getElementById('entriesDialog');
+const entriesDialogTitle = document.getElementById('entriesDialogTitle');
+const entriesDialogContent = document.getElementById('entriesDialogContent');
+
+let currentOutlineSections = [];
+
+function closeOutlineMenu() {
+  floatingOutline.classList.remove('is-open');
+  floatingOutlineTrigger.setAttribute('aria-expanded', 'false');
+}
+
+function updateActiveOutlineSection() {
+  if (!currentOutlineSections.length) return;
+
+  const atBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+  let activeIdx = 0;
+
+  if (atBottom) {
+    activeIdx = currentOutlineSections.length - 1;
+  } else {
+    const probeY = window.scrollY + window.innerHeight * 0.28;
+    currentOutlineSections.forEach((sec, idx) => {
+      const top = sec.getBoundingClientRect().top + window.scrollY;
+      if (top <= probeY) activeIdx = idx;
+    });
+  }
+
+  outlineRail.querySelectorAll('.outline-tick').forEach((tick, idx) => {
+    tick.classList.toggle('is-active', idx === activeIdx);
+  });
+  floatingOutlineMenu.querySelectorAll('.floating-outline-link').forEach((btn, idx) => {
+    btn.classList.toggle('is-active', idx === activeIdx);
+  });
+}
+
+function buildPageOutline() {
+  closeOutlineMenu();
+  const activePage = document.querySelector('.page.active');
+  const sections = activePage
+    ? Array.from(activePage.querySelectorAll(':scope > section')).filter(s => s.querySelector('h2'))
+    : [];
+
+  currentOutlineSections = sections.length >= 2 ? sections : [];
+
+  if (!currentOutlineSections.length) {
+    floatingOutline.classList.remove('is-visible');
+    outlineRail.replaceChildren();
+    floatingOutlineMenu.replaceChildren();
+    return;
+  }
+
+  const ticks = currentOutlineSections.map(() => {
+    const tick = document.createElement('span');
+    tick.className = 'outline-tick';
+    return tick;
+  });
+
+  const links = currentOutlineSections.map(sec => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'floating-outline-link';
+    btn.setAttribute('role', 'menuitem');
+    btn.textContent = sec.querySelector('h2').textContent.trim();
+    btn.addEventListener('click', () => {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      btn.blur();
+      closeOutlineMenu();
+    });
+    return btn;
+  });
+
+  outlineRail.replaceChildren(...ticks);
+  floatingOutlineMenu.replaceChildren(...links);
+  floatingOutline.classList.add('is-visible');
+  updateActiveOutlineSection();
+}
+
 function showPage(target) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + target).classList.add('active');
@@ -6,24 +90,13 @@ function showPage(target) {
   });
   window.scrollTo({ top: 0, behavior: 'auto' });
   localStorage.setItem('activePage', target);
+  buildPageOutline();
+  syncScrollTabBar();
 }
 
 document.querySelectorAll('[data-target]').forEach(el => {
   el.addEventListener('click', () => showPage(el.dataset.target));
 });
-
-const savedPage = localStorage.getItem('activePage');
-if (savedPage && document.getElementById('page-' + savedPage)) {
-  showPage(savedPage);
-}
-
-const tabBar = document.getElementById('tabBar');
-const scrollTabBar = document.getElementById('scrollTabBar');
-const floatingContents = document.getElementById('floatingContents');
-const floatingContentsTrigger = document.getElementById('floatingContentsTrigger');
-const entriesDialog = document.getElementById('entriesDialog');
-const entriesDialogTitle = document.getElementById('entriesDialogTitle');
-const entriesDialogContent = document.getElementById('entriesDialogContent');
 
 document.querySelectorAll('.entry-list').forEach(entryList => {
   const entries = entryList.querySelectorAll(':scope > .cv-entry');
@@ -50,56 +123,50 @@ entriesDialog.addEventListener('click', event => {
   if (event.target === entriesDialog) entriesDialog.close();
 });
 
-function closeExperienceContents() {
-  floatingContents.classList.remove('is-open');
-  floatingContentsTrigger.setAttribute('aria-expanded', 'false');
-}
-
-function syncExperienceContents() {
-  const tabBarBottom = tabBar.offsetTop + tabBar.offsetHeight;
-  const activePage = document.querySelector('.page.active');
-  let hasLinks = false;
-  document.querySelectorAll('.floating-contents-link').forEach(link => {
-    const onActivePage = activePage.contains(document.getElementById(link.dataset.section));
-    link.hidden = !onActivePage;
-    hasLinks ||= onActivePage;
-  });
-  const isVisible = hasLinks && window.scrollY > tabBarBottom;
-  floatingContents.classList.toggle('is-visible', isVisible);
-  if (!isVisible) closeExperienceContents();
-}
-
 function syncScrollTabBar() {
   const tabBarBottom = tabBar.offsetTop + tabBar.offsetHeight;
   scrollTabBar.classList.toggle('is-visible', window.scrollY > tabBarBottom);
-  syncExperienceContents();
+  updateActiveOutlineSection();
 }
 
-window.addEventListener('scroll', syncScrollTabBar, { passive: true });
-syncScrollTabBar();
+let scrollTicking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(() => {
+        syncScrollTabBar();
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  },
+  { passive: true }
+);
 
-floatingContentsTrigger.addEventListener('click', () => {
-  const isOpen = floatingContents.classList.toggle('is-open');
-  floatingContentsTrigger.setAttribute('aria-expanded', String(isOpen));
-});
-
-document.querySelectorAll('.floating-contents-link').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById(link.dataset.section).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    closeExperienceContents();
-  });
+floatingOutlineTrigger.addEventListener('click', () => {
+  const isOpen = floatingOutline.classList.toggle('is-open');
+  floatingOutlineTrigger.setAttribute('aria-expanded', String(isOpen));
 });
 
 document.addEventListener('click', event => {
-  if (!floatingContents.contains(event.target)) closeExperienceContents();
+  if (!floatingOutline.contains(event.target)) closeOutlineMenu();
 });
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
-    closeExperienceContents();
+    closeOutlineMenu();
     if (entriesDialog.open) entriesDialog.close();
   }
 });
+
+const savedPage = localStorage.getItem('activePage');
+if (savedPage && document.getElementById('page-' + savedPage)) {
+  showPage(savedPage);
+} else {
+  buildPageOutline();
+  syncScrollTabBar();
+}
 
 // ── Carousel ──
 async function initCarousel() {
