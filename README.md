@@ -1,16 +1,66 @@
-## Hi there 👋
+# josu-ps13.github.io
 
-<!--
-**josu-ps13/josu-ps13** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Source code for the personal and academic website of **Josué Pérez Sabater** ([josu-ps13.github.io](https://josu-ps13.github.io/)), including the **[Baúl de Demóstenes](https://josu-ps13.github.io/blog/)** blog automatically synced from Notion.
 
-Here are some ideas to get you started:
+Built as a lightweight, zero-dependency static site with vanilla HTML, CSS, JavaScript, and a standard-library Python sync script.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## Repository Structure
+
+```text
+.
+├── index.html                      # main personal & academic site (Home, Experience, About me)
+├── style.css                       # main site styles (light & dark themes)
+├── script.js                       # main site interactions & dynamic carousel loader
+├── assets/
+│   ├── theme.js                    # universal light/dark theme controller (follows browser)
+│   ├── favicon.svg                 # light-mode favicon
+│   ├── favicon-dark.svg            # dark-mode favicon
+│   ├── docs/                       # CV, academic reports, posters, and certificates
+│   ├── icons/                      # UI and social SVG icons
+│   ├── images/                     # portraits, project thumbnails, carousel-* photos & carousel.txt
+│   └── logos/                      # institution and organization logos
+├── blog/
+│   ├── index.html                  # standalone blog subpage ("Baúl de Demóstenes")
+│   ├── style.css                   # literary/parchment blog theme & diffused cover backgrounds
+│   ├── script.js                   # blog filtering, routing, and reader
+│   ├── favicon.jpg                 # blog favicon & header emblem
+│   ├── posts.json                  # auto-generated post metadata & HTML content
+│   ├── media/                      # auto-downloaded Notion cover & inline images
+│   └── sync_notion.py              # python script to sync published posts from Notion
+└── .github/workflows/
+    └── sync-blog.yml               # scheduled/manual Notion sync + GitHub Pages deployment
+```
+
+---
+
+## Local Preview
+
+Preview the site through a local HTTP server from the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+- Main site: [http://localhost:8000/](http://localhost:8000/)
+- Blog: [http://localhost:8000/blog/](http://localhost:8000/blog/)
+
+---
+
+## Common Updates
+
+### Adding or editing carousel photos (*About me* tab)
+1. Place the image file inside `assets/images/` (e.g. `carousel-5.jpg`).
+2. Add or reorder its entry in `assets/images/carousel.txt`, following the `filename | caption` system.
+
+### Publishing or updating blog posts (*Baúl de Demóstenes*)
+Posts are managed in the Notion database:
+- **`estado`**: `pin` (featured under *Destacados*), `published` (shown in the grid), or `unpublished` (excluded; orphaned images in `blog/media/` are cleaned up automatically).
+- **Automatic sync**: `.github/workflows/sync-blog.yml` checks Notion every 6 hours (and can be triggered immediately from GitHub **Actions → Sync Notion & Deploy Pages → Run workflow**), committing changes only when content differs and redeploying GitHub Pages.
+- **Required GitHub Repository Secrets**: `NOTION_TOKEN` and `NOTION_DATABASE_ID`.
+
+---
+
+© 2026 · Josué Pérez Sabater
+
