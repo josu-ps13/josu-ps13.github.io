@@ -1,0 +1,6 @@
+# Carousel images: filename | caption
+carousel-1.jpg | Alicante at sunset from Serra Grossa.
+carousel-2.jpg | Isle of Skye, Scotland, after a hike with impressive views.
+carousel-3.jpg | In the middle of a forest in São Miguel, surrounded by tall trees.
+carousel-4.jpg | Observing a ladybug at Beopjusa Temple, South Korea.
+carousel-5.jpg | Being interviewed for the documentary Korea Taekwon Life.

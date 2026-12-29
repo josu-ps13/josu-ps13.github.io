@@ -1,4 +1,4 @@
-name: Sync Notion Blog & Deploy Pages
+name: Sync Notion & Deploy Pages
 
 on:
   # Deploy whenever you push changes to main
