@@ -375,12 +375,45 @@ window.addEventListener('popstate', () => {
 
 // -- Initialization --
 
+function renderDescription(descriptionHtml) {
+  const container = document.getElementById('blogDescription');
+  if (!container || !descriptionHtml) return;
+
+  const sections = descriptionHtml.split(/(?:<br\s*\/?>\s*){2,}/i).map(s => s.trim()).filter(Boolean);
+  let taglineHtml = '';
+  let contentHtml = descriptionHtml;
+
+  if (sections.length >= 2) {
+    taglineHtml = `<p class="masthead-tagline">${sections[0]}</p>`;
+    contentHtml = sections.slice(1).join('<br><br>');
+  }
+
+  const brMatch = contentHtml.match(/<br\s*\/?>/i);
+  let bodyHtml = '';
+  if (brMatch) {
+    const firstLine = contentHtml.slice(0, brMatch.index).trim();
+    const rest = contentHtml.slice(brMatch.index + brMatch[0].length).trim();
+    const greeting = firstLine ? `<p class="masthead-greeting">${firstLine}</p>` : '';
+    const body = rest ? `<p>${rest}</p>` : '';
+    bodyHtml = greeting + body;
+  } else {
+    bodyHtml = `<p>${contentHtml}</p>`;
+  }
+
+  container.className = taglineHtml ? '' : 'masthead-subtitle';
+  container.innerHTML = taglineHtml
+    ? `${taglineHtml}<div class="masthead-subtitle">${bodyHtml}</div>`
+    : bodyHtml;
+  container.hidden = false;
+}
+
 async function initBlog() {
   try {
     const res = await fetch('posts.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     allPosts = data.posts || [];
+    renderDescription(data.description_html);
     renderHighlights();
     updateCollection();
 
