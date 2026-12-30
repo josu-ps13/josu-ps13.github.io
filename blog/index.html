@@ -91,8 +91,15 @@
         <div class="reader-prose" id="readerProse"></div>
 
         <footer class="reader-footer">
-          <button type="button" class="back-blog-btn" id="backToBlogBottom">&larr; Volver al Baúl</button>
-          <span class="section-count" id="readerFooterDate"></span>
+          <button type="button" class="reader-nav-btn reader-nav-prev" id="prevPostBtn">
+            <span class="reader-nav-icon" style="--icon: url('../assets/icons/arrow-left.svg')" aria-hidden="true"></span>
+            <span>anterior</span>
+          </button>
+          <button type="button" class="back-blog-btn" id="backToBlogBottom">volver al Baúl</button>
+          <button type="button" class="reader-nav-btn reader-nav-next" id="nextPostBtn">
+            <span>siguiente</span>
+            <span class="reader-nav-icon" style="--icon: url('../assets/icons/arrow-right.svg')" aria-hidden="true"></span>
+          </button>
         </footer>
       </article>
     </main>

@@ -113,7 +113,7 @@ function renderFilters() {
     .sort((a, b) => a.localeCompare(b, 'es'));
 
   document.getElementById('tipoFilters').replaceChildren(
-    makeFilterPill('Todos', activeTipo === null, () => {
+    makeFilterPill('todos', activeTipo === null, () => {
       activeTipo = null;
       updateCollection();
     }),
@@ -126,7 +126,7 @@ function renderFilters() {
   );
 
   document.getElementById('temaFilters').replaceChildren(
-    makeFilterPill('Todos', activeTema === null, () => {
+    makeFilterPill('todos', activeTema === null, () => {
       activeTema = null;
       updateCollection();
     }),
@@ -261,7 +261,25 @@ function showPostView(slug) {
   document.getElementById('readerTopTipo').textContent = post.tipo || '';
   document.getElementById('readerTitle').textContent = post.title;
   document.getElementById('readerMeta').textContent = [longDate, readTime].filter(Boolean).join(' · ');
-  document.getElementById('readerFooterDate').textContent = longDate;
+
+  // Previous / next post navigation
+  const postIndex = allPosts.findIndex(p => p.slug === slug);
+  const prevPost = postIndex > 0 ? allPosts[postIndex - 1] : null;
+  const nextPost = postIndex >= 0 && postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null;
+  const prevBtn = document.getElementById('prevPostBtn');
+  const nextBtn = document.getElementById('nextPostBtn');
+
+  prevBtn.classList.toggle('is-disabled', !prevPost);
+  prevBtn.disabled = !prevPost;
+  prevBtn.dataset.postSlug = prevPost ? prevPost.slug : '';
+  prevBtn.title = prevPost ? prevPost.title : '';
+  prevBtn.setAttribute('aria-label', prevPost ? `Anterior: ${prevPost.title}` : 'Anterior');
+
+  nextBtn.classList.toggle('is-disabled', !nextPost);
+  nextBtn.disabled = !nextPost;
+  nextBtn.dataset.postSlug = nextPost ? nextPost.slug : '';
+  nextBtn.title = nextPost ? nextPost.title : '';
+  nextBtn.setAttribute('aria-label', nextPost ? `Siguiente: ${nextPost.title}` : 'Siguiente');
 
   document.getElementById('readerTemas').replaceChildren(
     ...(post.temas || []).map(tema => {
@@ -332,6 +350,14 @@ function navigateToIndex(restoreScroll = true, onReady = null) {
 
 document.getElementById('backToBlogTop').addEventListener('click', () => navigateToIndex(true));
 document.getElementById('backToBlogBottom').addEventListener('click', () => navigateToIndex(true));
+document.getElementById('prevPostBtn').addEventListener('click', (e) => {
+  const slug = e.currentTarget.dataset.postSlug;
+  if (slug) navigateToPost(slug);
+});
+document.getElementById('nextPostBtn').addEventListener('click', (e) => {
+  const slug = e.currentTarget.dataset.postSlug;
+  if (slug) navigateToPost(slug);
+});
 document.getElementById('filterResetBtn').addEventListener('click', () => {
   activeTipo = null;
   activeTema = null;
