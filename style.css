@@ -204,10 +204,13 @@ section h2 {
   mask: var(--icon) no-repeat center / contain;
   transition: background-color 0.2s ease;
 }
-section h2 .icon,
-.entries-dialog-header h2 .icon {
+section h2 .icon {
   width: 14px;
   height: 14px;
+}
+.entries-dialog-header h2 .icon {
+  width: 20px;
+  height: 20px;
 }
 
 /* Footer */
@@ -458,7 +461,7 @@ html.dialog-open {
   color: var(--text);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
   opacity: 0;
-  transform: scale(0.9);
+  transform: scale(0.8);
   transition:
     opacity 0.16s ease,
     transform 0.16s ease,
@@ -477,7 +480,7 @@ html.dialog-open {
 @starting-style {
   .entries-dialog[open] {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.8);
   }
 }
 .entries-dialog::backdrop {
@@ -539,15 +542,23 @@ html.dialog-open {
 }
 .entries-dialog-close {
   flex: 0 0 auto;
-  padding: 0.4rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   border: 1px solid var(--muted);
-  border-radius: 6px;
+  border-radius: 50%;
   background: var(--muted);
   color: var(--surface);
   cursor: pointer;
-  font: inherit;
-  font-size: 0.8rem;
   transition: filter 0.15s ease;
+}
+.entries-dialog-close .icon {
+  width: 14px;
+  height: 14px;
+  background-color: var(--surface);
 }
 .entries-dialog-close:hover {
   filter: brightness(0.92);
