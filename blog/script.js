@@ -19,6 +19,8 @@ let activeDateYear = '';
 let activeDateMonth = '';
 let savedIndexScrollY = 0;
 let viewTransitionId = 0;
+let scrollTicking = false;
+let pointerDownOutsideSheet = false;
 
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
@@ -408,12 +410,13 @@ function showIndexView(restoreScroll = false, onReady = null) {
 function showPostView(slug) {
   ++viewTransitionId;
   clearClosingOverlay();
-  const post = allPosts.find(p => p.slug === slug);
-  if (!post) {
+  const postIndex = allPosts.findIndex(p => p.slug === slug);
+  if (postIndex === -1) {
     readerView.hidden = true;
     showIndexView(false);
     return;
   }
+  const post = allPosts[postIndex];
 
   indexView.hidden = true;
   readerView.hidden = false;
@@ -437,23 +440,10 @@ function showPostView(slug) {
   document.getElementById('readerMeta').textContent = [longDate, readTime].filter(Boolean).join(' · ');
 
   // Previous / next post navigation
-  const postIndex = allPosts.findIndex(p => p.slug === slug);
   const prevPost = postIndex > 0 ? allPosts[postIndex - 1] : null;
-  const nextPost = postIndex >= 0 && postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null;
-  const prevBtn = document.getElementById('prevPostBtn');
-  const nextBtn = document.getElementById('nextPostBtn');
-
-  prevBtn.classList.toggle('is-disabled', !prevPost);
-  prevBtn.disabled = !prevPost;
-  prevBtn.dataset.postSlug = prevPost ? prevPost.slug : '';
-  prevBtn.title = prevPost ? prevPost.title : '';
-  prevBtn.setAttribute('aria-label', prevPost ? `Anterior: ${prevPost.title}` : 'Anterior');
-
-  nextBtn.classList.toggle('is-disabled', !nextPost);
-  nextBtn.disabled = !nextPost;
-  nextBtn.dataset.postSlug = nextPost ? nextPost.slug : '';
-  nextBtn.title = nextPost ? nextPost.title : '';
-  nextBtn.setAttribute('aria-label', nextPost ? `Siguiente: ${nextPost.title}` : 'Siguiente');
+  const nextPost = postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null;
+  setReaderNavBtn(document.getElementById('prevPostBtn'), prevPost, 'Anterior');
+  setReaderNavBtn(document.getElementById('nextPostBtn'), nextPost, 'Siguiente');
 
   document.getElementById('readerTemas').replaceChildren(
     ...(post.temas || []).map(tema => {
@@ -503,6 +493,14 @@ function showPostView(slug) {
 
   window.scrollTo({ top: 0, behavior: 'instant' });
   syncScrollTopBar();
+}
+
+function setReaderNavBtn(btn, targetPost, label) {
+  btn.classList.toggle('is-disabled', !targetPost);
+  btn.disabled = !targetPost;
+  btn.dataset.postSlug = targetPost ? targetPost.slug : '';
+  btn.title = targetPost ? targetPost.title : '';
+  btn.setAttribute('aria-label', targetPost ? `${label}: ${targetPost.title}` : label);
 }
 
 // -- URL navigation & events --
@@ -555,21 +553,22 @@ function syncScrollTopBar() {
   }
 
   if (readerScrollBar || readerScrollTopBtn) {
-    const showReaderFloating =
-      !readerView.hidden &&
-      !readerSheet.classList.contains('is-closing') &&
-      (() => {
-        const readerTitleEl = document.getElementById('readerTitle');
-        return readerTitleEl
-          ? readerTitleEl.getBoundingClientRect().bottom <= 0
-          : window.scrollY > 120;
-      })();
+    let showReaderFloating = false;
+    if (!readerView.hidden && !readerSheet.classList.contains('is-closing')) {
+      const readerTitleEl = document.getElementById('readerTitle');
+      showReaderFloating = readerTitleEl
+        ? readerTitleEl.getBoundingClientRect().bottom <= 0
+        : window.scrollY > 120;
+    }
     readerScrollBar?.classList.toggle('is-visible', showReaderFloating);
     readerScrollTopBtn?.classList.toggle('is-visible', showReaderFloating);
   }
 }
 
-let scrollTicking = false;
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 window.addEventListener(
   'scroll',
   () => {
@@ -584,23 +583,13 @@ window.addEventListener(
   { passive: true }
 );
 
-scrollTopBtn?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-readerScrollBtn?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-readerScrollTopBtn?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+scrollTopBtn?.addEventListener('click', scrollToTop);
+readerScrollBtn?.addEventListener('click', scrollToTop);
+readerScrollTopBtn?.addEventListener('click', scrollToTop);
 
 // Background click & Escape key dismissal
-let pointerDownOutsideSheet = false;
-
 function isOutsidePostSheet(target) {
-  return !(target instanceof Element) || !target.closest('.reader-sheet, .top-nav, .reader-scroll-bar, .reader-scroll-top-btn, .blog-footer p');
+  return !(target instanceof Element) || !target.closest('.reader-sheet, .top-nav, .reader-scroll-bar, .reader-scroll-top-btn');
 }
 
 document.addEventListener('pointerdown', (e) => {

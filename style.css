@@ -57,9 +57,9 @@ a:hover { text-decoration: underline; }
 }
 
 /* Page visibility */
-.page {display: none;}
-.page.active {display: block;}
-.page section {scroll-margin-top: 3.5rem;}
+.page { display: none; }
+.page.active { display: block; }
+.page section { scroll-margin-top: 3.5rem; }
 
 /* Top & floating tab bars */
 .tab-bar {
@@ -207,10 +207,6 @@ section h2 {
 section h2 .icon {
   width: 14px;
   height: 14px;
-}
-.entries-dialog-header h2 .icon {
-  width: 20px;
-  height: 20px;
 }
 
 /* Footer */
@@ -504,12 +500,6 @@ html.dialog-open {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .entries-dialog,
-  .entries-dialog::backdrop {
-    transition: none;
-  }
-}
 .entries-dialog-panel {
   max-height: min(80vh, 52rem);
   overflow-y: auto;
@@ -539,6 +529,10 @@ html.dialog-open {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+.entries-dialog-header h2 .icon {
+  width: 20px;
+  height: 20px;
 }
 .entries-dialog-close {
   flex: 0 0 auto;
@@ -654,7 +648,6 @@ html.dialog-open {
 .carousel-caption {
   flex: 0 0 100%;
   min-width: 0;
-  box-sizing: border-box;
   padding: 0.5rem 0 0;
   color: var(--muted);
   font-size: 0.875rem;
@@ -907,5 +900,13 @@ html.dialog-open {
   }
   .projects {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .entries-dialog,
+  .entries-dialog::backdrop {
+    transition: none;
   }
 }

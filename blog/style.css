@@ -326,6 +326,20 @@ body.is-reading .blog-footer {
   font-size: 0.8rem;
   color: var(--muted);
 }
+.filter-reset-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+.filter-reset-btn:hover {
+  color: var(--accent-hover);
+}
 .filter-reset-btn[hidden] + .section-meta-sep {
   display: none;
 }
@@ -491,20 +505,6 @@ body.is-reading .blog-footer {
 .filter-select:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-.filter-reset-btn {
-  appearance: none;
-  background: none;
-  border: none;
-  color: var(--accent);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-}
-.filter-reset-btn:hover {
-  color: var(--accent-hover);
 }
 
 /* -- POST CARDS & GRIDS ---------------------------------------------------- */
@@ -766,7 +766,7 @@ body.is-reading .blog-footer {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.85rem;
-  line-height: 1;
+  line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -845,7 +845,6 @@ body.is-reading .blog-footer {
     transform: none;
   }
 }
-
 @keyframes postFlowDown {
   from {
     opacity: 1;
@@ -856,7 +855,6 @@ body.is-reading .blog-footer {
     transform: translateY(330px);
   }
 }
-
 @keyframes indexFadeIn {
   from {
     opacity: 0;
@@ -865,7 +863,6 @@ body.is-reading .blog-footer {
     opacity: 1;
   }
 }
-
 #indexView.is-revealing {
   animation: indexFadeIn 0.5s ease;
 }
@@ -889,14 +886,6 @@ body.is-reading .blog-footer {
 .reader-sheet.is-closing {
   pointer-events: none;
   animation: postFlowDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #indexView.is-revealing,
-  .reader-sheet.is-entering,
-  .reader-sheet.is-closing {
-    animation: none;
-  }
 }
 
 /* Reader controls & header */
@@ -970,11 +959,9 @@ body.is-reading .blog-footer {
   border-color: var(--accent);
   background: var(--accent-soft-hover);
 }
-
 .reader-cover-figure {
   margin: 0 0 2.2rem;
 }
-
 .reader-cover-figure img {
   display: block;
   width: 100%;
@@ -983,7 +970,6 @@ body.is-reading .blog-footer {
   border-radius: 10px;
   border: 1px solid var(--border);
 }
-
 .reader-cover-caption {
   margin-top: 0.5rem;
   text-align: center;
@@ -1154,5 +1140,14 @@ body.is-reading .blog-footer {
   .filter-label {
     flex: none;
     padding-top: 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #indexView.is-revealing,
+  .reader-sheet.is-entering,
+  .reader-sheet.is-closing {
+    animation: none;
   }
 }

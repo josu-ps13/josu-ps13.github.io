@@ -190,7 +190,7 @@ async function initCarousel() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const lines = (await res.text()).split(/\r?\n/);
 
-    track.innerHTML = '';
+    track.replaceChildren();
     lines.forEach(rawLine => {
       const line = rawLine.trim();
       if (!line || line.startsWith('#')) return;
@@ -221,7 +221,7 @@ async function initCarousel() {
 
   // Build synchronized slide captions
   if (captionTrack) {
-    captionTrack.innerHTML = '';
+    captionTrack.replaceChildren();
     slides.forEach(slide => {
       const item = document.createElement('p');
       item.className = 'carousel-caption';
@@ -235,7 +235,7 @@ async function initCarousel() {
   slides[0]?.classList.add('active');
 
   // Build navigation dots
-  dotsContainer.innerHTML = '';
+  dotsContainer.replaceChildren();
   slides.forEach((_, i) => {
     const dot = document.createElement('div');
     dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
