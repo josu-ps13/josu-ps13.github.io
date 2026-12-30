@@ -73,7 +73,7 @@ function buildPageOutline() {
     btn.type = 'button';
     btn.className = 'floating-outline-link';
     btn.setAttribute('role', 'menuitem');
-    btn.textContent = sec.querySelector('h2').textContent.trim();
+    btn.innerHTML = sec.querySelector('h2').innerHTML;
     btn.addEventListener('click', () => {
       sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       btn.blur();

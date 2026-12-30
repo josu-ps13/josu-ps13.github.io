@@ -18,10 +18,22 @@
 
   <!-- Top tab bar -->
   <nav class="tab-bar" id="tabBar">
-    <button class="tab-btn active" data-target="home">Home</button>
-    <button class="tab-btn" data-target="experience">Experience</button>
-    <button class="tab-btn" data-target="aboutme">About me</button>
-    <a class="tab-btn" href="blog/" target="_self">Blog</a>
+    <button class="tab-btn active" data-target="home" aria-label="Home">
+      <span class="icon" style="--icon: url('assets/icons/home.svg')" aria-hidden="true"></span>
+      <span class="tab-label">Home</span>
+    </button>
+    <button class="tab-btn" data-target="experience" aria-label="Experience">
+      <span class="icon" style="--icon: url('assets/icons/work.svg')" aria-hidden="true"></span>
+      <span class="tab-label">Experience</span>
+    </button>
+    <button class="tab-btn" data-target="aboutme" aria-label="About me">
+      <span class="icon" style="--icon: url('assets/icons/about-me.svg')" aria-hidden="true"></span>
+      <span class="tab-label">About me</span>
+    </button>
+    <a class="tab-btn" href="blog/" target="_self" aria-label="Blog">
+      <span class="icon" style="--icon: url('assets/icons/blog.svg')" aria-hidden="true"></span>
+      <span class="tab-label">Blog</span>
+    </a>
   </nav>
 
   <!-- HOME page -------------------------------------------------------------->
@@ -504,10 +516,22 @@
 
 <!-- Floating scroll tab bar -->
 <nav class="scroll-tab-bar" id="scrollTabBar" aria-label="Page navigation">
-  <button class="tab-btn active" data-target="home">Home</button>
-  <button class="tab-btn" data-target="experience">Experience</button>
-  <button class="tab-btn" data-target="aboutme">About me</button>
-  <a class="tab-btn" href="blog/" target="_self">Blog</a>
+  <button class="tab-btn active" data-target="home" aria-label="Home">
+    <span class="icon" style="--icon: url('assets/icons/home.svg')" aria-hidden="true"></span>
+    <span class="tab-label">Home</span>
+  </button>
+  <button class="tab-btn" data-target="experience" aria-label="Experience">
+    <span class="icon" style="--icon: url('assets/icons/work.svg')" aria-hidden="true"></span>
+    <span class="tab-label">Experience</span>
+  </button>
+  <button class="tab-btn" data-target="aboutme" aria-label="About me">
+    <span class="icon" style="--icon: url('assets/icons/about-me.svg')" aria-hidden="true"></span>
+    <span class="tab-label">About me</span>
+  </button>
+  <a class="tab-btn" href="blog/" target="_self" aria-label="Blog">
+    <span class="icon" style="--icon: url('assets/icons/blog.svg')" aria-hidden="true"></span>
+    <span class="tab-label">Blog</span>
+  </a>
 </nav>
 
 <!-- Floating outline -->
