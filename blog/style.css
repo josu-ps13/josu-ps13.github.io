@@ -325,6 +325,19 @@ body.has-ambient-cover .blog-footer p {
   color: var(--ink);
   letter-spacing: 0.01em;
 }
+.section-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.section-meta-sep {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.filter-reset-btn[hidden] + .section-meta-sep {
+  display: none;
+}
 .section-count {
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -385,11 +398,108 @@ body.has-ambient-cover .blog-footer p {
   color: var(--accent-contrast);
   font-weight: 500;
 }
-.filter-reset-row {
-  display: flex;
-  justify-content: flex-end;
-  border-top: 1px dashed var(--border);
-  padding-top: 0.55rem;
+.filter-clear-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--pill-bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
+}
+.filter-clear-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.filter-clear-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.filter-clear-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url('../assets/icons/clear-filter.svg') no-repeat center / contain;
+  mask: url('../assets/icons/clear-filter.svg') no-repeat center / contain;
+}
+.filter-date-controls {
+  align-items: center;
+  gap: 0.5rem;
+}
+.date-mode-group {
+  display: inline-flex;
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+.date-mode-btn {
+  appearance: none;
+  position: relative;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  padding: 0.26rem 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.date-mode-btn:first-child {
+  border-radius: 999px 0 0 999px;
+}
+.date-mode-btn:last-child {
+  border-radius: 0 999px 999px 0;
+}
+.date-mode-btn + .date-mode-btn {
+  margin-left: -1px;
+}
+.date-mode-btn:hover:not(.active) {
+  z-index: 2;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.date-mode-btn.active {
+  z-index: 1;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 500;
+}
+.date-mode-btn.is-exact.active {
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background-clip: padding-box;
+}
+.filter-select {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--pill-bg);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  padding: 0.26rem 0.75rem;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+.filter-select:hover:not(:disabled),
+.filter-select:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+.filter-select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 .filter-reset-btn {
   appearance: none;
@@ -397,10 +507,10 @@ body.has-ambient-cover .blog-footer p {
   border: none;
   color: var(--accent);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
-  text-decoration: underline;
+  text-decoration: none;
 }
 .filter-reset-btn:hover {
   color: var(--accent-hover);

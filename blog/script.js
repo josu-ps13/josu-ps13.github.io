@@ -5,10 +5,18 @@ const MONTHS_ES_SHORT = [
   'ene', 'feb', 'mar', 'abr', 'may', 'jun',
   'jul', 'ago', 'sep', 'oct', 'nov', 'dic',
 ];
+const MONTHS_ES_LONG = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
 
 let allPosts = [];
-let activeTipo = null;
-let activeTema = null;
+const activeTipos = new Set();
+const activeTemas = new Set();
+let activeDateDirection = null; // null | 'before' | 'after'
+let activeDateIncludeExact = true;
+let activeDateYear = '';
+let activeDateMonth = '';
 let savedIndexScrollY = 0;
 let viewTransitionId = 0;
 
@@ -113,38 +121,192 @@ function makeFilterPill(label, isActive, onClick) {
   return btn;
 }
 
+function makeFilterClearButton(label, isEnabled, onClick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'filter-clear-btn';
+  btn.disabled = !isEnabled;
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+  btn.innerHTML = '<span class="filter-clear-icon" aria-hidden="true"></span>';
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
 function renderFilters() {
   const tipos = Array.from(new Set(allPosts.map(p => p.tipo).filter(Boolean)));
   const temas = Array.from(new Set(allPosts.flatMap(p => p.temas || [])))
     .sort((a, b) => a.localeCompare(b, 'es'));
 
   document.getElementById('tipoFilters').replaceChildren(
-    makeFilterPill('todos', activeTipo === null, () => {
-      activeTipo = null;
+    makeFilterClearButton('Limpiar filtro de tipo', activeTipos.size > 0, () => {
+      activeTipos.clear();
       updateCollection();
     }),
     ...tipos.map(tipo =>
-      makeFilterPill(tipo, activeTipo === tipo, () => {
-        activeTipo = activeTipo === tipo ? null : tipo;
+      makeFilterPill(tipo, activeTipos.has(tipo), () => {
+        if (activeTipos.has(tipo)) {
+          activeTipos.delete(tipo);
+        } else {
+          activeTipos.add(tipo);
+        }
         updateCollection();
       })
     )
   );
 
   document.getElementById('temaFilters').replaceChildren(
-    makeFilterPill('todos', activeTema === null, () => {
-      activeTema = null;
+    makeFilterClearButton('Limpiar filtro de temas', activeTemas.size > 0, () => {
+      activeTemas.clear();
       updateCollection();
     }),
     ...temas.map(tema =>
-      makeFilterPill(tema, activeTema === tema, () => {
-        activeTema = activeTema === tema ? null : tema;
+      makeFilterPill(tema, activeTemas.has(tema), () => {
+        if (activeTemas.has(tema)) {
+          activeTemas.delete(tema);
+        } else {
+          activeTemas.add(tema);
+        }
         updateCollection();
       })
     )
   );
 
-  document.getElementById('filterResetRow').hidden = !(activeTipo || activeTema);
+  renderDateFilter();
+
+  const hasDateFilter = Boolean(activeDateYear);
+  document.getElementById('filterResetBtn').hidden =
+    activeTipos.size === 0 && activeTemas.size === 0 && !hasDateFilter;
+}
+
+function resetDateFilter() {
+  activeDateDirection = null;
+  activeDateIncludeExact = true;
+  activeDateYear = '';
+  activeDateMonth = '';
+}
+
+function renderDateFilter() {
+  const container = document.getElementById('fechaFilters');
+  if (!container) return;
+
+  const years = Array.from(
+    new Set(
+      allPosts
+        .map(p => (p.fecha ? Number(p.fecha.split('-')[0]) : null))
+        .filter(Boolean)
+    )
+  ).sort((a, b) => b - a);
+
+  const hasDateState =
+    Boolean(activeDateYear) || activeDateDirection !== null || !activeDateIncludeExact;
+  const clearBtn = makeFilterClearButton('Limpiar filtro de fecha', hasDateState, () => {
+    resetDateFilter();
+    updateCollection();
+  });
+
+  // Mode segmented control: antes / en / después
+  const modeGroup = document.createElement('div');
+  modeGroup.className = 'date-mode-group';
+  modeGroup.setAttribute('role', 'group');
+  modeGroup.setAttribute('aria-label', 'Comparación de fecha');
+  const modes = [
+    ['before', 'antes'],
+    ['exact', 'en'],
+    ['after', 'después'],
+  ];
+  modes.forEach(([value, label]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = value === 'exact' ? activeDateIncludeExact : activeDateDirection === value;
+    btn.className = 'date-mode-btn'
+      + (value === 'exact' ? ' is-exact' : '')
+      + (isActive ? ' active' : '');
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      if (value === 'exact') {
+        if (activeDateIncludeExact && !activeDateDirection) return;
+        activeDateIncludeExact = !activeDateIncludeExact;
+      } else if (activeDateDirection === value) {
+        activeDateDirection = null;
+        if (!activeDateIncludeExact) {
+          activeDateIncludeExact = true;
+        }
+      } else {
+        activeDateDirection = value;
+      }
+      updateCollection();
+    });
+    modeGroup.appendChild(btn);
+  });
+
+  // Year select
+  const yearSelect = document.createElement('select');
+  yearSelect.className = 'filter-select';
+  yearSelect.setAttribute('aria-label', 'Año');
+  const emptyYear = document.createElement('option');
+  emptyYear.value = '';
+  emptyYear.textContent = 'año';
+  yearSelect.appendChild(emptyYear);
+  years.forEach(y => {
+    const opt = document.createElement('option');
+    opt.value = String(y);
+    opt.textContent = String(y);
+    yearSelect.appendChild(opt);
+  });
+  yearSelect.value = activeDateYear;
+  yearSelect.addEventListener('change', () => {
+    activeDateYear = yearSelect.value;
+    if (!activeDateYear) {
+      activeDateMonth = '';
+    }
+    updateCollection();
+  });
+
+  // Month select (disabled until a year is selected)
+  const monthSelect = document.createElement('select');
+  monthSelect.className = 'filter-select';
+  monthSelect.setAttribute('aria-label', 'Mes');
+  monthSelect.disabled = !activeDateYear;
+  const emptyMonth = document.createElement('option');
+  emptyMonth.value = '';
+  emptyMonth.textContent = 'mes';
+  monthSelect.appendChild(emptyMonth);
+  MONTHS_ES_LONG.forEach((name, idx) => {
+    const opt = document.createElement('option');
+    opt.value = String(idx + 1);
+    opt.textContent = name;
+    monthSelect.appendChild(opt);
+  });
+  monthSelect.value = activeDateYear ? activeDateMonth : '';
+  monthSelect.addEventListener('change', () => {
+    if (!activeDateYear) return;
+    activeDateMonth = monthSelect.value;
+    updateCollection();
+  });
+
+  container.replaceChildren(clearBtn, modeGroup, yearSelect, monthSelect);
+}
+
+function matchesDateFilter(isoDate) {
+  if (!activeDateYear) return true;
+  if (!isoDate) return false;
+  const [py, pm] = isoDate.split('-').map(Number);
+  if (!py) return false;
+
+  const targetYear = Number(activeDateYear);
+  const targetMonth = activeDateMonth ? Number(activeDateMonth) : null;
+  const postVal = targetMonth ? py * 100 + (pm || 0) : py;
+  const targetVal = targetMonth ? targetYear * 100 + targetMonth : targetYear;
+
+  if (activeDateDirection === 'before') {
+    return activeDateIncludeExact ? postVal <= targetVal : postVal < targetVal;
+  }
+  if (activeDateDirection === 'after') {
+    return activeDateIncludeExact ? postVal >= targetVal : postVal > targetVal;
+  }
+  return activeDateIncludeExact ? postVal === targetVal : false;
 }
 
 function renderHighlights() {
@@ -162,11 +324,15 @@ function renderHighlights() {
 
 function updateCollection() {
   renderFilters();
-  const hasActiveFilter = Boolean(activeTipo || activeTema);
+  const hasActiveFilter = activeTipos.size > 0 || activeTemas.size > 0 || Boolean(activeDateYear);
   const pool = hasActiveFilter ? allPosts : allPosts.filter(p => !p.pinned);
   const filtered = pool.filter(post => {
-    if (activeTipo && post.tipo !== activeTipo) return false;
-    if (activeTema && !(post.temas || []).includes(activeTema)) return false;
+    if (activeTipos.size > 0 && !activeTipos.has(post.tipo)) return false;
+    if (activeTemas.size > 0) {
+      const postTemas = post.temas || [];
+      if (![...activeTemas].every(tema => postTemas.includes(tema))) return false;
+    }
+    if (!matchesDateFilter(post.fecha)) return false;
     return true;
   });
 
@@ -296,8 +462,10 @@ function showPostView(slug) {
       btn.className = 'tema-tag';
       btn.textContent = `#${tema}`;
       btn.addEventListener('click', () => {
-        activeTipo = null;
-        activeTema = tema;
+        activeTipos.clear();
+        activeTemas.clear();
+        activeTemas.add(tema);
+        resetDateFilter();
         updateCollection();
         navigateToIndex(false, () => {
           document.getElementById('collectionSection').scrollIntoView({ behavior: 'smooth' });
@@ -368,8 +536,9 @@ document.getElementById('nextPostBtn').addEventListener('click', (e) => {
   if (slug) navigateToPost(slug);
 });
 document.getElementById('filterResetBtn').addEventListener('click', () => {
-  activeTipo = null;
-  activeTema = null;
+  activeTipos.clear();
+  activeTemas.clear();
+  resetDateFilter();
   updateCollection();
 });
 

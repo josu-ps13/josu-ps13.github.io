@@ -56,10 +56,18 @@
       <section class="section-block" id="collectionSection">
         <div class="section-heading-row">
           <h2 class="section-title" id="collectionTitle">Textos</h2>
-          <span class="section-count" id="collectionCount"></span>
+          <div class="section-meta">
+            <button type="button" class="filter-reset-btn" id="filterResetBtn" hidden>Limpiar filtros</button>
+            <span class="section-meta-sep" aria-hidden="true">·</span>
+            <span class="section-count" id="collectionCount"></span>
+          </div>
         </div>
 
         <div class="filters-panel" aria-label="Filtros de textos">
+          <div class="filter-row">
+            <span class="filter-label">Fecha</span>
+            <div class="filter-pills filter-date-controls" id="fechaFilters"></div>
+          </div>
           <div class="filter-row">
             <span class="filter-label">Tipo</span>
             <div class="filter-pills" id="tipoFilters"></div>
@@ -67,9 +75,6 @@
           <div class="filter-row">
             <span class="filter-label">Temas</span>
             <div class="filter-pills" id="temaFilters"></div>
-          </div>
-          <div class="filter-reset-row" id="filterResetRow" hidden>
-            <button type="button" class="filter-reset-btn" id="filterResetBtn">Limpiar filtros</button>
           </div>
         </div>
 
