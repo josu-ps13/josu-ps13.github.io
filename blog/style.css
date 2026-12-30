@@ -95,11 +95,12 @@ body {
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease 0.15s;
   overflow: hidden;
 }
 .ambient-cover.is-active {
   opacity: 1;
+  transition-delay: 0s;
 }
 .ambient-cover-img {
   position: absolute;
@@ -551,7 +552,7 @@ body.has-ambient-cover .blog-footer p {
   }
   to {
     opacity: 0;
-    transform: translateY(110px);
+    transform: translateY(330px);
   }
 }
 
@@ -572,7 +573,7 @@ body.has-ambient-cover .blog-footer p {
   background: var(--paper-reading);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.35rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.35rem, 5vw, 3.5rem) clamp(1.15rem, 2vw, 1.5rem);
   box-shadow: 0 14px 44px rgba(36, 24, 12, 0.10);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);

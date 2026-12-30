@@ -37,6 +37,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install image optimization dependency
+        run: pip install --quiet Pillow
+
       - name: Fetch published posts and media from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}

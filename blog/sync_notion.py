@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import io
 import json
 import mimetypes
 import os
@@ -22,6 +23,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    Image = None
+    ImageOps = None
+
 BLOG_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BLOG_DIR.parent
 DATA_FILE = BLOG_DIR / "posts.json"
@@ -30,6 +37,8 @@ MEDIA_DIR = BLOG_DIR / "media"
 NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
 PUBLISHED_STATES = {"published", "pin"}
+WEBP_QUALITY = 80
+MAX_IMAGE_WIDTH = {"cover": 1600, "img": 1200}
 
 
 # ── Configuration ────────────────────────────────────────────────────────────
@@ -129,11 +138,38 @@ def guess_extension(url_path: str, content_type: str | None = None) -> str:
     return ".jpg"
 
 
+def optimize_to_webp(data: bytes, max_width: int) -> bytes | None:
+    """
+    Re-encode raster image bytes to resized, EXIF-oriented WebP.
+    Returns None if Pillow is unavailable or the image is SVG/animated.
+    """
+    if Image is None or ImageOps is None:
+        return None
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            if getattr(img, "is_animated", False):
+                return None
+            img = ImageOps.exif_transpose(img)
+            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+                img = img.convert("RGBA")
+            elif img.mode != "RGB":
+                img = img.convert("RGB")
+            if img.width > max_width:
+                new_height = round(img.height * (max_width / img.width))
+                img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)
+            out = io.BytesIO()
+            img.save(out, format="WEBP", quality=WEBP_QUALITY, method=6)
+            return out.getvalue()
+    except Exception:
+        return None
+
+
 def download_notion_file(url: str, prefix: str, owner_id: str, active_files: set[str]) -> str:
     """
     Download a Notion-hosted file (whose signed S3 query string expires in 1h)
     using a deterministic filename derived from its stable S3 object path.
-    Returns the path relative to blog/ (e.g. 'media/cover-1a2b3c4d-9f8e7d6c.jpg').
+    Optimizes raster images to WebP when Pillow is installed.
+    Returns the path relative to blog/ (e.g. 'media/cover-1a2b3c4d-9f8e7d6c.webp').
     """
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     parsed = urllib.parse.urlparse(url)
@@ -141,6 +177,11 @@ def download_notion_file(url: str, prefix: str, owner_id: str, active_files: set
     short_id = owner_id.replace("-", "")[:8]
     initial_ext = guess_extension(parsed.path)
     base_stem = f"{prefix}-{short_id}-{stable_hash}"
+
+    webp_path = MEDIA_DIR / f"{base_stem}.webp"
+    if webp_path.is_file():
+        active_files.add(webp_path.name)
+        return f"media/{webp_path.name}"
 
     for existing in MEDIA_DIR.glob(f"{base_stem}.*"):
         active_files.add(existing.name)
@@ -156,6 +197,14 @@ def download_notion_file(url: str, prefix: str, owner_id: str, active_files: set
         if initial_ext == ".jpg" and not Path(parsed.path).suffix
         else initial_ext
     )
+
+    if ext != ".svg":
+        webp_bytes = optimize_to_webp(data, MAX_IMAGE_WIDTH.get(prefix, 1600))
+        if webp_bytes is not None:
+            webp_path.write_bytes(webp_bytes)
+            active_files.add(webp_path.name)
+            return f"media/{webp_path.name}"
+
     filename = f"{base_stem}{ext}"
     (MEDIA_DIR / filename).write_bytes(data)
     active_files.add(filename)
