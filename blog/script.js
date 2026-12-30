@@ -20,6 +20,8 @@ if ('scrollRestoration' in history) {
 
 const ambientCover = document.getElementById('ambientCover');
 const ambientCoverImg = document.getElementById('ambientCoverImg');
+const scrollTopBar = document.getElementById('scrollTopBar');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
 const indexView = document.getElementById('indexView');
 const readerView = document.getElementById('readerView');
 const readerSheet = document.querySelector('.reader-sheet');
@@ -217,6 +219,7 @@ function showIndexView(restoreScroll = false, onReady = null) {
     indexView.classList.add('is-revealing');
   }
   window.scrollTo({ top: restoreScroll ? savedIndexScrollY : 0, behavior: 'instant' });
+  syncScrollTopBar();
   if (onReady) onReady();
 
   if (shouldAnimateClose) {
@@ -326,6 +329,7 @@ function showPostView(slug) {
   });
 
   window.scrollTo({ top: 0, behavior: 'instant' });
+  syncScrollTopBar();
 }
 
 // -- URL navigation & events --
@@ -362,6 +366,37 @@ document.getElementById('filterResetBtn').addEventListener('click', () => {
   activeTipo = null;
   activeTema = null;
   updateCollection();
+});
+
+// Floating scroll top bar (only active inside indexView)
+function syncScrollTopBar() {
+  if (!scrollTopBar) return;
+  if (indexView.hidden) {
+    scrollTopBar.classList.remove('is-visible');
+    return;
+  }
+  const titleEl = document.querySelector('.masthead h1');
+  const titleOutOfView = titleEl ? titleEl.getBoundingClientRect().bottom <= 0 : window.scrollY > 160;
+  scrollTopBar.classList.toggle('is-visible', titleOutOfView);
+}
+
+let scrollTicking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(() => {
+        syncScrollTopBar();
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  },
+  { passive: true }
+);
+
+scrollTopBtn?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // Background click & Escape key dismissal
