@@ -541,14 +541,14 @@ def main() -> None:
 
     if DATA_FILE.is_file() and DATA_FILE.read_text(encoding="utf-8") == new_json:
         print(
-            f"No changes in posts.json ({len(posts)} published, {skipped} unpublished skipped, "
+            f"No changes in posts.json ({len(posts)} published, {skipped} hidden skipped, "
             f"{len(active_files)} local media files)."
         )
     else:
         DATA_FILE.write_text(new_json, encoding="utf-8")
         print(
             f"Wrote {DATA_FILE.relative_to(REPO_ROOT)}: {len(posts)} published posts "
-            f"({skipped} unpublished skipped, {len(active_files)} local media files, "
+            f"({skipped} hidden skipped, {len(active_files)} local media files, "
             f"{removed_media} orphaned media removed)."
         )
 

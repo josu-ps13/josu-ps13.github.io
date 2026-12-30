@@ -55,7 +55,7 @@
       <!-- Posts collection & filters -->
       <section class="section-block" id="collectionSection">
         <div class="section-heading-row">
-          <h2 class="section-title" id="collectionTitle">Textos</h2>
+          <h2 class="section-title">Todos los textos</h2>
           <div class="section-meta">
             <button type="button" class="filter-reset-btn" id="filterResetBtn" hidden>Limpiar filtros</button>
             <span class="section-meta-sep" aria-hidden="true">·</span>
@@ -63,18 +63,64 @@
           </div>
         </div>
 
-        <div class="filters-panel" aria-label="Filtros de textos">
-          <div class="filter-row">
-            <span class="filter-label">Fecha</span>
-            <div class="filter-pills filter-date-controls" id="fechaFilters"></div>
+        <div class="controls-toolbar">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="buscar título o contenido…"
+              aria-label="buscar título o contenido"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="searchClearBtn"
+              class="search-clear-btn"
+              aria-label="Limpiar búsqueda"
+              hidden
+            >
+              <span class="search-clear-icon" aria-hidden="true"></span>
+            </button>
           </div>
-          <div class="filter-row">
-            <span class="filter-label">Tipo</span>
-            <div class="filter-pills" id="tipoFilters"></div>
+          <div class="toolbar-actions">
+            <button
+              type="button"
+              id="filtersToggleBtn"
+              class="toolbar-btn"
+              aria-expanded="false"
+              aria-controls="filtersDrawer"
+            >
+              <span>Filtrar</span>
+              <span class="filters-active-count" id="filtersActiveCount" hidden></span>
+            </button>
+            <select id="sortSelect" class="filter-select sort-select" aria-label="Ordenar textos">
+              <option value="newest">más recientes</option>
+              <option value="oldest">más antiguos</option>
+              <option value="shortest">lectura más corta</option>
+              <option value="longest">lectura más larga</option>
+              <option value="alpha">título (A–Z)</option>
+            </select>
           </div>
-          <div class="filter-row">
-            <span class="filter-label">Temas</span>
-            <div class="filter-pills" id="temaFilters"></div>
+        </div>
+
+        <div class="filters-drawer" id="filtersDrawer">
+          <div class="filters-drawer-inner">
+            <div class="filters-panel" id="filtersPanel" aria-label="Filtros de textos">
+              <div class="filter-row">
+                <span class="filter-label">Fecha</span>
+                <div class="filter-pills filter-date-controls" id="fechaFilters"></div>
+              </div>
+              <div class="filter-row">
+                <span class="filter-label">Tipo</span>
+                <div class="filter-pills" id="tipoFilters"></div>
+              </div>
+              <div class="filter-row">
+                <span class="filter-label">Temas</span>
+                <div class="filter-pills" id="temaFilters"></div>
+              </div>
+            </div>
           </div>
         </div>
 

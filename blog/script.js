@@ -17,6 +17,8 @@ let activeDateDirection = null; // null | 'before' | 'after'
 let activeDateIncludeExact = true;
 let activeDateYear = '';
 let activeDateMonth = '';
+let activeSearchQuery = '';
+let activeSort = 'newest';
 let savedIndexScrollY = 0;
 let viewTransitionId = 0;
 let scrollTicking = false;
@@ -39,6 +41,12 @@ const readerScrollTitle = document.getElementById('readerScrollTitle');
 const indexView = document.getElementById('indexView');
 const readerView = document.getElementById('readerView');
 const readerSheet = document.querySelector('.reader-sheet');
+const searchInput = document.getElementById('searchInput');
+const searchClearBtn = document.getElementById('searchClearBtn');
+const filtersToggleBtn = document.getElementById('filtersToggleBtn');
+const filtersDrawer = document.getElementById('filtersDrawer');
+const filtersActiveCount = document.getElementById('filtersActiveCount');
+const sortSelect = document.getElementById('sortSelect');
 
 // -- Formatting & cover helpers --
 
@@ -54,6 +62,87 @@ function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str ?? '';
   return div.innerHTML;
+}
+
+function normalizeText(str) {
+  return (str ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function stripHtmlToText(html) {
+  if (!html) return '';
+  const div = document.createElement('div');
+  div.innerHTML = html.replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|div|li|h[1-6]|blockquote)>/gi, ' ');
+  return (div.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function indexPostForSearch(post) {
+  const plainBody = stripHtmlToText(post.content_html);
+  const plainBodyNorm = normalizeText(plainBody);
+  const metaText = [post.title, post.tipo, ...(post.temas || [])].filter(Boolean).join(' ');
+  post._plainBody = plainBody;
+  post._plainBodyNorm = plainBodyNorm;
+  post._searchText = `${normalizeText(metaText)} ${plainBodyNorm}`;
+  return post;
+}
+
+function getSearchSnippet(post, normQuery) {
+  if (!normQuery || !post._plainBodyNorm) return null;
+  const idx = post._plainBodyNorm.indexOf(normQuery);
+  if (idx === -1) return null;
+
+  const body = post._plainBody;
+  let start = Math.max(0, idx - 50);
+  let end = Math.min(body.length, idx + normQuery.length + 85);
+
+  if (start > 0) {
+    const prevSpace = body.lastIndexOf(' ', start);
+    if (prevSpace !== -1 && idx - prevSpace < 75) start = prevSpace + 1;
+  }
+  if (end < body.length) {
+    const nextSpace = body.indexOf(' ', end);
+    if (nextSpace !== -1 && nextSpace - end < 25) end = nextSpace;
+  }
+
+  const before = body.slice(start, idx);
+  const match = body.slice(idx, idx + normQuery.length);
+  const after = body.slice(idx + normQuery.length, end);
+  return (
+    (start > 0 ? '…' : '') +
+    escapeHtml(before) +
+    `<mark class="search-highlight">${escapeHtml(match)}</mark>` +
+    escapeHtml(after) +
+    (end < body.length ? '…' : '')
+  );
+}
+
+function sortPosts(posts) {
+  const list = [...posts];
+  switch (activeSort) {
+    case 'oldest':
+      return list.sort((a, b) => {
+        if (!a.fecha && !b.fecha) return a.title.localeCompare(b.title, 'es');
+        if (!a.fecha) return 1;
+        if (!b.fecha) return -1;
+        return a.fecha.localeCompare(b.fecha) || a.title.localeCompare(b.title, 'es');
+      });
+    case 'shortest':
+      return list.sort((a, b) => (a.reading_time_min || 0) - (b.reading_time_min || 0));
+    case 'longest':
+      return list.sort((a, b) => (b.reading_time_min || 0) - (a.reading_time_min || 0));
+    case 'alpha':
+      return list.sort((a, b) => a.title.localeCompare(b.title, 'es'));
+    case 'newest':
+    default:
+      return list.sort((a, b) => {
+        if (!a.fecha && !b.fecha) return a.title.localeCompare(b.title, 'es');
+        if (!a.fecha) return 1;
+        if (!b.fecha) return -1;
+        return b.fecha.localeCompare(a.fecha) || a.title.localeCompare(b.title, 'es');
+      });
+  }
 }
 
 function setAmbientCover(coverUrl) {
@@ -79,7 +168,7 @@ function buildCoverMarkup(post) {
 
 // -- Post cards & filters --
 
-function createCardElement(post, isHighlight = false) {
+function createCardElement(post, isHighlight = false, snippetHtml = null) {
   const link = document.createElement('a');
   link.href = `?post=${encodeURIComponent(post.slug)}`;
   link.className = isHighlight ? 'highlight-card' : 'post-card';
@@ -94,6 +183,8 @@ function createCardElement(post, isHighlight = false) {
   const shortDate = formatSpanishDate(post.fecha, false);
   const metaRight = [shortDate, `${post.reading_time_min} min`].filter(Boolean).join(' · ');
   const pinBadge = isHighlight ? '<span class="pin-ribbon">Destacado</span>' : '';
+  const excerptClass = snippetHtml ? 'card-excerpt has-snippet' : 'card-excerpt';
+  const excerptContent = snippetHtml || escapeHtml(post.excerpt || '');
 
   link.innerHTML = `
     <div class="${coverClass}">
@@ -106,7 +197,7 @@ function createCardElement(post, isHighlight = false) {
         <span>${escapeHtml(metaRight)}</span>
       </div>
       <h3 class="card-title">${escapeHtml(post.title)}</h3>
-      <p class="card-excerpt">${escapeHtml(post.excerpt || '')}</p>
+      <p class="${excerptClass}">${excerptContent}</p>
     </div>
   `;
   return link;
@@ -174,9 +265,19 @@ function renderFilters() {
 
   renderDateFilter();
 
-  const hasDateFilter = Boolean(activeDateYear);
+  const activeFilterCount = activeTipos.size + activeTemas.size + (activeDateYear ? 1 : 0);
+  if (filtersActiveCount) {
+    filtersActiveCount.hidden = activeFilterCount === 0;
+    filtersActiveCount.textContent = activeFilterCount > 0 ? String(activeFilterCount) : '';
+  }
+
+  const hasSearch = Boolean(activeSearchQuery.trim());
+  if (searchClearBtn) {
+    searchClearBtn.hidden = !activeSearchQuery;
+  }
+
   document.getElementById('filterResetBtn').hidden =
-    activeTipos.size === 0 && activeTemas.size === 0 && !hasDateFilter;
+    activeFilterCount === 0 && !hasSearch;
 }
 
 function resetDateFilter() {
@@ -324,26 +425,28 @@ function renderHighlights() {
 
 function updateCollection() {
   renderFilters();
-  const hasActiveFilter = activeTipos.size > 0 || activeTemas.size > 0 || Boolean(activeDateYear);
+  const normQuery = normalizeText(activeSearchQuery.trim());
+  const hasActiveFilter =
+    activeTipos.size > 0 || activeTemas.size > 0 || Boolean(activeDateYear) || Boolean(normQuery);
   const pool = hasActiveFilter ? allPosts : allPosts.filter(p => !p.pinned);
-  const filtered = pool.filter(post => {
-    if (activeTipos.size > 0 && !activeTipos.has(post.tipo)) return false;
-    if (activeTemas.size > 0) {
-      const postTemas = post.temas || [];
-      if (![...activeTemas].every(tema => postTemas.includes(tema))) return false;
-    }
-    if (!matchesDateFilter(post.fecha)) return false;
-    return true;
-  });
+  const filtered = sortPosts(
+    pool.filter(post => {
+      if (activeTipos.size > 0 && !activeTipos.has(post.tipo)) return false;
+      if (activeTemas.size > 0) {
+        const postTemas = post.temas || [];
+        if (![...activeTemas].every(tema => postTemas.includes(tema))) return false;
+      }
+      if (!matchesDateFilter(post.fecha)) return false;
+      if (normQuery && !post._searchText.includes(normQuery)) return false;
+      return true;
+    })
+  );
 
-  document.getElementById('collectionTitle').textContent = hasActiveFilter
-    ? 'Resultados filtrados'
-    : 'Todos los textos';
   document.getElementById('collectionCount').textContent =
     `${filtered.length} ${filtered.length === 1 ? 'texto' : 'textos'}`;
 
   document.getElementById('postsGrid').replaceChildren(
-    ...filtered.map(p => createCardElement(p, false))
+    ...filtered.map(p => createCardElement(p, false, normQuery ? getSearchSnippet(p, normQuery) : null))
   );
   document.getElementById('emptyState').hidden = filtered.length > 0;
 }
@@ -455,6 +558,8 @@ function showPostView(slug) {
         activeTipos.clear();
         activeTemas.clear();
         activeTemas.add(tema);
+        activeSearchQuery = '';
+        if (searchInput) searchInput.value = '';
         resetDateFilter();
         updateCollection();
         navigateToIndex(false, () => {
@@ -536,7 +641,31 @@ document.getElementById('nextPostBtn').addEventListener('click', (e) => {
 document.getElementById('filterResetBtn').addEventListener('click', () => {
   activeTipos.clear();
   activeTemas.clear();
+  activeSearchQuery = '';
+  if (searchInput) searchInput.value = '';
   resetDateFilter();
+  updateCollection();
+});
+
+searchInput?.addEventListener('input', () => {
+  activeSearchQuery = searchInput.value;
+  updateCollection();
+});
+
+searchClearBtn?.addEventListener('click', () => {
+  activeSearchQuery = '';
+  searchInput.value = '';
+  searchInput.focus();
+  updateCollection();
+});
+
+filtersToggleBtn?.addEventListener('click', () => {
+  const isOpen = filtersDrawer.classList.toggle('is-open');
+  filtersToggleBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
+sortSelect?.addEventListener('change', () => {
+  activeSort = sortSelect.value;
   updateCollection();
 });
 
@@ -659,7 +788,7 @@ async function initBlog() {
     const res = await fetch('posts.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    allPosts = data.posts || [];
+    allPosts = (data.posts || []).map(indexPostForSearch);
     renderDescription(data.description_html);
     renderHighlights();
     updateCollection();
