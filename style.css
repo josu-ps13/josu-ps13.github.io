@@ -501,6 +501,9 @@ html.dialog-open {
   position: absolute;
   top: 50%;
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--border);
@@ -508,12 +511,20 @@ html.dialog-open {
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  font-size: 1.5rem;
-  line-height: 1;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-50%);
-  transition: opacity 0.2s ease, background 0.2s ease;
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.carousel-arrow .icon {
+  width: 16px;
+  height: 16px;
+}
+.carousel-arrow-prev .icon {
+  transform: translateX(-1px);
+}
+.carousel-arrow-next .icon {
+  transform: translateX(1px);
 }
 .carousel-arrow-prev { left: 1rem; }
 .carousel-arrow-next { right: 1rem; }
@@ -525,6 +536,9 @@ html.dialog-open {
 .carousel-arrow:hover {
   background: var(--border);
   border-color: var(--accent);
+}
+.carousel-arrow:hover .icon {
+  background-color: var(--accent);
 }
 .carousel-caption-viewport {
   overflow: hidden;
