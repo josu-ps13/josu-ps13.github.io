@@ -118,7 +118,7 @@ body {
   z-index: 1;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 0 1.5rem 4rem;
+  padding: 0 1.5rem 1.5rem;
 }
 .top-nav {
   display: flex;
@@ -900,7 +900,7 @@ body.has-ambient-cover .blog-footer p {
 
 @media (max-width: 640px) {
   .blog-shell {
-    padding: 0 1rem 3rem;
+    padding: 0 1rem 1.5rem;
   }
   .highlights-grid,
   .posts-grid {
