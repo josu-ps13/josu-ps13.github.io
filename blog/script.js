@@ -58,10 +58,8 @@ function setAmbientCover(coverUrl) {
   if (coverUrl) {
     ambientCoverImg.style.backgroundImage = `url("${encodeURI(coverUrl)}")`;
     ambientCover.classList.add('is-active');
-    document.body.classList.add('has-ambient-cover');
   } else {
     ambientCover.classList.remove('is-active');
-    document.body.classList.remove('has-ambient-cover');
   }
 }
 
@@ -72,7 +70,7 @@ function buildCoverMarkup(post) {
   return `
     <div class="cover-placeholder" aria-hidden="true">
       <span class="cover-placeholder-glyph">✦</span>
-      <span class="cover-placeholder-type">${escapeHtml(post.tipo || 'Texto')}</span>
+      <span class="cover-placeholder-type">${escapeHtml(post.title)}</span>
     </div>
   `;
 }
@@ -382,6 +380,7 @@ function showIndexView(restoreScroll = false, onReady = null) {
   }
 
   setAmbientCover(null);
+  document.body.classList.remove('is-reading');
   indexView.hidden = false;
   indexView.classList.remove('is-revealing');
   if (shouldAnimateClose) {
@@ -418,6 +417,7 @@ function showPostView(slug) {
 
   indexView.hidden = true;
   readerView.hidden = false;
+  document.body.classList.add('is-reading');
   void readerSheet.offsetWidth;
   readerSheet.classList.add('is-entering');
   readerSheet.addEventListener(
