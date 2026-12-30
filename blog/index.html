@@ -87,27 +87,45 @@
           <div class="toolbar-actions">
             <button
               type="button"
+              id="sortToggleBtn"
+              class="toolbar-btn toolbar-icon-btn"
+              aria-expanded="false"
+              aria-controls="sortDrawer"
+              aria-label="Ordenar textos"
+              title="Ordenar"
+            >
+              <span class="toolbar-icon" style="--icon: url('../assets/icons/sort.svg')" aria-hidden="true"></span>
+            </button>
+            <button
+              type="button"
               id="filtersToggleBtn"
-              class="toolbar-btn"
+              class="toolbar-btn toolbar-icon-btn"
               aria-expanded="false"
               aria-controls="filtersDrawer"
+              aria-label="Filtrar textos"
+              title="Filtrar"
             >
-              <span>Filtrar</span>
+              <span class="toolbar-icon" style="--icon: url('../assets/icons/filter.svg')" aria-hidden="true"></span>
               <span class="filters-active-count" id="filtersActiveCount" hidden></span>
             </button>
-            <select id="sortSelect" class="filter-select sort-select" aria-label="Ordenar textos">
-              <option value="newest">más recientes</option>
-              <option value="oldest">más antiguos</option>
-              <option value="shortest">lectura más corta</option>
-              <option value="longest">lectura más larga</option>
-              <option value="alpha">título (A–Z)</option>
-            </select>
+          </div>
+        </div>
+
+        <div class="filters-drawer" id="sortDrawer">
+          <div class="filters-drawer-inner">
+            <div class="filters-panel sort-panel" id="sortPanel" aria-label="Ordenar textos">
+              <div class="filter-row sort-row">
+                <span class="filter-label sort-label">Ordenar</span>
+                <div class="filter-pills sort-controls" id="sortControls"></div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="filters-drawer" id="filtersDrawer">
           <div class="filters-drawer-inner">
             <div class="filters-panel" id="filtersPanel" aria-label="Filtros de textos">
+              <span class="panel-title">Filtros</span>
               <div class="filter-row">
                 <span class="filter-label">Fecha</span>
                 <div class="filter-pills filter-date-controls" id="fechaFilters"></div>

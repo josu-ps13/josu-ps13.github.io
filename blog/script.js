@@ -18,7 +18,15 @@ let activeDateIncludeExact = true;
 let activeDateYear = '';
 let activeDateMonth = '';
 let activeSearchQuery = '';
-let activeSort = 'newest';
+const SORT_DIR_OPTIONS = {
+  fecha: [['desc', 'reciente'], ['asc', 'antiguo']],
+  longitud: [['asc', 'corto'], ['desc', 'largo']],
+  titulo: [['asc', 'A'], ['desc', 'Z']],
+};
+let activeSortField = 'fecha'; // 'fecha' | 'longitud' | 'titulo'
+const activeSortDirs = Object.fromEntries(
+  Object.entries(SORT_DIR_OPTIONS).map(([field, opts]) => [field, opts[0][0]])
+);
 let savedIndexScrollY = 0;
 let viewTransitionId = 0;
 let scrollTicking = false;
@@ -43,10 +51,11 @@ const readerView = document.getElementById('readerView');
 const readerSheet = document.querySelector('.reader-sheet');
 const searchInput = document.getElementById('searchInput');
 const searchClearBtn = document.getElementById('searchClearBtn');
+const sortToggleBtn = document.getElementById('sortToggleBtn');
+const sortDrawer = document.getElementById('sortDrawer');
 const filtersToggleBtn = document.getElementById('filtersToggleBtn');
 const filtersDrawer = document.getElementById('filtersDrawer');
 const filtersActiveCount = document.getElementById('filtersActiveCount');
-const sortSelect = document.getElementById('sortSelect');
 
 // -- Formatting & cover helpers --
 
@@ -118,31 +127,89 @@ function getSearchSnippet(post, normQuery) {
   );
 }
 
+function renderSortControls() {
+  const container = document.getElementById('sortControls');
+  if (!container) return;
+
+  const fieldGroup = document.createElement('div');
+  fieldGroup.className = 'date-mode-group';
+  fieldGroup.setAttribute('role', 'group');
+  fieldGroup.setAttribute('aria-label', 'Campo para ordenar');
+  [
+    ['fecha', 'fecha'],
+    ['longitud', 'longitud'],
+    ['titulo', 'título'],
+  ].forEach(([field, label]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = activeSortField === field;
+    btn.className = 'date-mode-btn' + (isActive ? ' active' : '');
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      if (activeSortField === field) return;
+      activeSortField = field;
+      updateCollection();
+    });
+    fieldGroup.appendChild(btn);
+  });
+
+  const dirGroup = document.createElement('div');
+  dirGroup.className = 'date-mode-group';
+  dirGroup.setAttribute('role', 'group');
+  dirGroup.setAttribute('aria-label', 'Dirección de orden');
+  SORT_DIR_OPTIONS[activeSortField].forEach(([dir, label]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isActive = activeSortDirs[activeSortField] === dir;
+    btn.className = 'date-mode-btn' + (isActive ? ' active' : '');
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      if (activeSortDirs[activeSortField] === dir) return;
+      activeSortDirs[activeSortField] = dir;
+      updateCollection();
+    });
+    dirGroup.appendChild(btn);
+  });
+
+  const isDefaultSort =
+    activeSortField === 'fecha' && activeSortDirs.fecha === SORT_DIR_OPTIONS.fecha[0][0];
+  const children = [fieldGroup, dirGroup];
+  if (!isDefaultSort) {
+    children.push(
+      makeFilterClearButton('Restablecer orden', () => {
+        activeSortField = 'fecha';
+        Object.entries(SORT_DIR_OPTIONS).forEach(([field, opts]) => {
+          activeSortDirs[field] = opts[0][0];
+        });
+        updateCollection();
+      })
+    );
+  }
+  container.replaceChildren(...children);
+}
+
 function sortPosts(posts) {
   const list = [...posts];
-  switch (activeSort) {
-    case 'oldest':
-      return list.sort((a, b) => {
-        if (!a.fecha && !b.fecha) return a.title.localeCompare(b.title, 'es');
-        if (!a.fecha) return 1;
-        if (!b.fecha) return -1;
-        return a.fecha.localeCompare(b.fecha) || a.title.localeCompare(b.title, 'es');
-      });
-    case 'shortest':
-      return list.sort((a, b) => (a.reading_time_min || 0) - (b.reading_time_min || 0));
-    case 'longest':
-      return list.sort((a, b) => (b.reading_time_min || 0) - (a.reading_time_min || 0));
-    case 'alpha':
-      return list.sort((a, b) => a.title.localeCompare(b.title, 'es'));
-    case 'newest':
-    default:
-      return list.sort((a, b) => {
-        if (!a.fecha && !b.fecha) return a.title.localeCompare(b.title, 'es');
-        if (!a.fecha) return 1;
-        if (!b.fecha) return -1;
-        return b.fecha.localeCompare(a.fecha) || a.title.localeCompare(b.title, 'es');
-      });
+  const factor = activeSortDirs[activeSortField] === 'asc' ? 1 : -1;
+  if (activeSortField === 'longitud') {
+    return list.sort(
+      (a, b) =>
+        ((a.reading_time_min || 0) - (b.reading_time_min || 0)) * factor ||
+        a.title.localeCompare(b.title, 'es')
+    );
   }
+  if (activeSortField === 'titulo') {
+    return list.sort((a, b) => a.title.localeCompare(b.title, 'es') * factor);
+  }
+  // 'fecha' (undated posts always placed last)
+  return list.sort((a, b) => {
+    if (!a.fecha && !b.fecha) return a.title.localeCompare(b.title, 'es');
+    if (!a.fecha) return 1;
+    if (!b.fecha) return -1;
+    return a.fecha.localeCompare(b.fecha) * factor || a.title.localeCompare(b.title, 'es');
+  });
 }
 
 function setAmbientCover(coverUrl) {
@@ -212,11 +279,10 @@ function makeFilterPill(label, isActive, onClick) {
   return btn;
 }
 
-function makeFilterClearButton(label, isEnabled, onClick) {
+function makeFilterClearButton(label, onClick) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'filter-clear-btn';
-  btn.disabled = !isEnabled;
   btn.setAttribute('aria-label', label);
   btn.title = label;
   btn.innerHTML = '<span class="filter-clear-icon" aria-hidden="true"></span>';
@@ -229,39 +295,45 @@ function renderFilters() {
   const temas = Array.from(new Set(allPosts.flatMap(p => p.temas || [])))
     .sort((a, b) => a.localeCompare(b, 'es'));
 
-  document.getElementById('tipoFilters').replaceChildren(
-    makeFilterClearButton('Limpiar filtro de tipo', activeTipos.size > 0, () => {
-      activeTipos.clear();
+  const tipoChildren = tipos.map(tipo =>
+    makeFilterPill(tipo, activeTipos.has(tipo), () => {
+      if (activeTipos.has(tipo)) {
+        activeTipos.delete(tipo);
+      } else {
+        activeTipos.add(tipo);
+      }
       updateCollection();
-    }),
-    ...tipos.map(tipo =>
-      makeFilterPill(tipo, activeTipos.has(tipo), () => {
-        if (activeTipos.has(tipo)) {
-          activeTipos.delete(tipo);
-        } else {
-          activeTipos.add(tipo);
-        }
+    })
+  );
+  if (activeTipos.size > 0) {
+    tipoChildren.push(
+      makeFilterClearButton('Limpiar filtro de tipo', () => {
+        activeTipos.clear();
         updateCollection();
       })
-    )
-  );
+    );
+  }
+  document.getElementById('tipoFilters').replaceChildren(...tipoChildren);
 
-  document.getElementById('temaFilters').replaceChildren(
-    makeFilterClearButton('Limpiar filtro de temas', activeTemas.size > 0, () => {
-      activeTemas.clear();
+  const temaChildren = temas.map(tema =>
+    makeFilterPill(tema, activeTemas.has(tema), () => {
+      if (activeTemas.has(tema)) {
+        activeTemas.delete(tema);
+      } else {
+        activeTemas.add(tema);
+      }
       updateCollection();
-    }),
-    ...temas.map(tema =>
-      makeFilterPill(tema, activeTemas.has(tema), () => {
-        if (activeTemas.has(tema)) {
-          activeTemas.delete(tema);
-        } else {
-          activeTemas.add(tema);
-        }
+    })
+  );
+  if (activeTemas.size > 0) {
+    temaChildren.push(
+      makeFilterClearButton('Limpiar filtro de temas', () => {
+        activeTemas.clear();
         updateCollection();
       })
-    )
-  );
+    );
+  }
+  document.getElementById('temaFilters').replaceChildren(...temaChildren);
 
   renderDateFilter();
 
@@ -301,10 +373,6 @@ function renderDateFilter() {
 
   const hasDateState =
     Boolean(activeDateYear) || activeDateDirection !== null || !activeDateIncludeExact;
-  const clearBtn = makeFilterClearButton('Limpiar filtro de fecha', hasDateState, () => {
-    resetDateFilter();
-    updateCollection();
-  });
 
   // Mode segmented control: antes / en / después
   const modeGroup = document.createElement('div');
@@ -387,7 +455,16 @@ function renderDateFilter() {
     updateCollection();
   });
 
-  container.replaceChildren(clearBtn, modeGroup, yearSelect, monthSelect);
+  const dateChildren = [modeGroup, yearSelect, monthSelect];
+  if (hasDateState) {
+    dateChildren.push(
+      makeFilterClearButton('Limpiar filtro de fecha', () => {
+        resetDateFilter();
+        updateCollection();
+      })
+    );
+  }
+  container.replaceChildren(...dateChildren);
 }
 
 function matchesDateFilter(isoDate) {
@@ -424,6 +501,7 @@ function renderHighlights() {
 }
 
 function updateCollection() {
+  renderSortControls();
   renderFilters();
   const normQuery = normalizeText(activeSearchQuery.trim());
   const hasActiveFilter =
@@ -659,14 +737,14 @@ searchClearBtn?.addEventListener('click', () => {
   updateCollection();
 });
 
+sortToggleBtn?.addEventListener('click', () => {
+  const isOpen = sortDrawer.classList.toggle('is-open');
+  sortToggleBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
 filtersToggleBtn?.addEventListener('click', () => {
   const isOpen = filtersDrawer.classList.toggle('is-open');
   filtersToggleBtn.setAttribute('aria-expanded', String(isOpen));
-});
-
-sortSelect?.addEventListener('change', () => {
-  activeSort = sortSelect.value;
-  updateCollection();
 });
 
 // Floating scroll top bars (indexView bar & readerView pill bar)
