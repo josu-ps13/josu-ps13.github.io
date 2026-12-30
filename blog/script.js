@@ -11,6 +11,7 @@ const MONTHS_ES_LONG = [
 ];
 
 let allPosts = [];
+let unlistedPages = [];
 const activeTipos = new Set();
 const activeTemas = new Set();
 let activeDateDirection = null; // null | 'before' | 'after'
@@ -20,7 +21,7 @@ let activeDateMonth = '';
 let activeSearchQuery = '';
 const SORT_DIR_OPTIONS = {
   fecha: [['desc', 'reciente'], ['asc', 'antiguo']],
-  longitud: [['asc', 'corto'], ['desc', 'largo']],
+  longitud: [['desc', 'largo'], ['asc', 'corto']],
   titulo: [['asc', 'A'], ['desc', 'Z']],
 };
 let activeSortField = 'fecha'; // 'fecha' | 'longitud' | 'titulo'
@@ -504,11 +505,8 @@ function updateCollection() {
   renderSortControls();
   renderFilters();
   const normQuery = normalizeText(activeSearchQuery.trim());
-  const hasActiveFilter =
-    activeTipos.size > 0 || activeTemas.size > 0 || Boolean(activeDateYear) || Boolean(normQuery);
-  const pool = hasActiveFilter ? allPosts : allPosts.filter(p => !p.pinned);
   const filtered = sortPosts(
-    pool.filter(post => {
+    allPosts.filter(post => {
       if (activeTipos.size > 0 && !activeTipos.has(post.tipo)) return false;
       if (activeTemas.size > 0) {
         const postTemas = post.temas || [];
@@ -588,16 +586,32 @@ function showIndexView(restoreScroll = false, onReady = null) {
   }
 }
 
+function findUnlistedByTitle(title) {
+  const target = normalizeText(title.trim());
+  return unlistedPages.find(p => normalizeText(p.title.trim()) === target) || null;
+}
+
+function wireUnlistedLinks() {
+  document.querySelectorAll('[data-unlisted-title]').forEach(btn => {
+    const page = findUnlistedByTitle(btn.dataset.unlistedTitle);
+    btn.disabled = !page;
+    btn.onclick = page ? () => navigateToPost(page.slug) : null;
+  });
+}
+
 function showPostView(slug) {
   ++viewTransitionId;
   clearClosingOverlay();
   const postIndex = allPosts.findIndex(p => p.slug === slug);
-  if (postIndex === -1) {
+  const isUnlisted = postIndex === -1;
+  const post = isUnlisted
+    ? unlistedPages.find(p => p.slug === slug)
+    : allPosts[postIndex];
+  if (!post) {
     readerView.hidden = true;
     showIndexView(false);
     return;
   }
-  const post = allPosts[postIndex];
 
   indexView.hidden = true;
   readerView.hidden = false;
@@ -615,19 +629,25 @@ function showPostView(slug) {
   // Header metadata & clickable tema tags
   const longDate = formatSpanishDate(post.fecha, true);
   const readTime = `${post.reading_time_min} min`;
-  document.getElementById('readerTopTipo').textContent = post.tipo || '';
+  const topTipoEl = document.getElementById('readerTopTipo');
+  const metaEl = document.getElementById('readerMeta');
+  const temasEl = document.getElementById('readerTemas');
+  topTipoEl.hidden = isUnlisted;
+  topTipoEl.textContent = isUnlisted ? '' : (post.tipo || '');
   document.getElementById('readerTitle').textContent = post.title;
   if (readerScrollTitle) readerScrollTitle.textContent = post.title;
-  document.getElementById('readerMeta').textContent = [longDate, readTime].filter(Boolean).join(' · ');
+  metaEl.hidden = isUnlisted;
+  metaEl.textContent = isUnlisted ? '' : [longDate, readTime].filter(Boolean).join(' · ');
+  temasEl.hidden = isUnlisted;
 
   // Previous / next post navigation
-  const prevPost = postIndex > 0 ? allPosts[postIndex - 1] : null;
-  const nextPost = postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null;
+  const prevPost = !isUnlisted && postIndex > 0 ? allPosts[postIndex - 1] : null;
+  const nextPost = !isUnlisted && postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null;
   setReaderNavBtn(document.getElementById('prevPostBtn'), prevPost, 'Anterior');
   setReaderNavBtn(document.getElementById('nextPostBtn'), nextPost, 'Siguiente');
 
-  document.getElementById('readerTemas').replaceChildren(
-    ...(post.temas || []).map(tema => {
+  temasEl.replaceChildren(
+    ...(isUnlisted ? [] : (post.temas || [])).map(tema => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tema-tag';
@@ -706,7 +726,6 @@ function navigateToIndex(restoreScroll = true, onReady = null) {
   showIndexView(restoreScroll, onReady);
 }
 
-document.getElementById('backToBlogTop').addEventListener('click', () => navigateToIndex(true));
 document.getElementById('backToBlogBottom').addEventListener('click', () => navigateToIndex(true));
 document.getElementById('prevPostBtn').addEventListener('click', (e) => {
   const slug = e.currentTarget.dataset.postSlug;
@@ -867,6 +886,8 @@ async function initBlog() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     allPosts = (data.posts || []).map(indexPostForSearch);
+    unlistedPages = data.unlisted || [];
+    wireUnlistedLinks();
     renderDescription(data.description_html);
     renderHighlights();
     updateCollection();

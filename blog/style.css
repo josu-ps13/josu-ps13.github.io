@@ -149,6 +149,20 @@ body.is-reading .top-nav {
   font-size: 0.85rem;
   line-height: 1;
 }
+.top-nav-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.top-nav-link:hover:not(:disabled) {
+  color: var(--accent);
+}
+.top-nav-link:disabled {
+  cursor: default;
+}
 
 /* Floating scroll top bar */
 .scroll-top-bar {
@@ -519,6 +533,9 @@ body.is-reading .blog-footer {
   gap: 0.75rem;
 }
 .panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 700;
@@ -528,6 +545,15 @@ body.is-reading .blog-footer {
   padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--border);
 }
+.panel-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+}
 .sort-panel {
   padding: 0.8rem 1.2rem;
 }
@@ -535,6 +561,9 @@ body.is-reading .blog-footer {
   align-items: center;
 }
 .sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   flex: 0 0 auto;
   padding-top: 0;
   font-weight: 700;
@@ -586,7 +615,6 @@ body.is-reading .blog-footer {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-contrast);
-  font-weight: 500;
 }
 .filter-clear-btn {
   appearance: none;
@@ -659,7 +687,6 @@ body.is-reading .blog-footer {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-contrast);
-  font-weight: 500;
 }
 .date-mode-btn.is-exact.active {
   background: color-mix(in srgb, var(--accent) 70%, transparent);
@@ -964,6 +991,7 @@ body.is-reading .blog-footer {
   color: var(--ink);
   font-family: var(--font-serif);
   font-style: italic;
+  font-weight: 700;
   font-size: 0.85rem;
   line-height: 1.35;
   white-space: nowrap;
@@ -1070,7 +1098,7 @@ body.is-reading .blog-footer {
   background: var(--paper-reading);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.35rem, 5vw, 3.5rem) clamp(1.15rem, 2vw, 1.5rem);
+  padding: clamp(1.15rem, 2vw, 1.5rem) clamp(1.35rem, 5vw, 3.5rem) clamp(1.15rem, 2vw, 1.5rem);
   box-shadow: 0 14px 44px rgba(36, 24, 12, 0.10);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1094,7 +1122,7 @@ body.is-reading .blog-footer {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.75rem;
-  padding-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--border);
 }
 

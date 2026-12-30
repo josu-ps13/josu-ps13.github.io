@@ -21,8 +21,8 @@
   <div class="blog-shell">
     <!-- Top bar -->
     <header class="top-nav">
-      <span class="top-nav-brand">Demóstenes</span>
-      <span class="top-nav-brand">scintilla novae humanitatis</span>
+      <button type="button" class="top-nav-brand top-nav-link" id="topNavAuthor" data-unlisted-title="¿Por qué Demóstenes?">Demóstenes</button>
+      <button type="button" class="top-nav-brand top-nav-link" id="topNavMotto" data-unlisted-title="scintilla novae humanitatis">scintilla novae humanitatis</button>
     </header>
 
     <!-- Blog index view -->
@@ -34,7 +34,7 @@
             <img class="scroll-top-favicon" src="favicon.jpg" alt="" />
             <span class="scroll-top-title">Baúl de Demóstenes</span>
           </button>
-          <span class="top-nav-brand">scintilla novae humanitatis</span>
+          <button type="button" class="top-nav-brand top-nav-link" id="scrollTopMotto" data-unlisted-title="scintilla novae humanitatis">scintilla novae humanitatis</button>
         </div>
       </div>
 
@@ -115,7 +115,10 @@
           <div class="filters-drawer-inner">
             <div class="filters-panel sort-panel" id="sortPanel" aria-label="Ordenar textos">
               <div class="filter-row sort-row">
-                <span class="filter-label sort-label">Ordenar</span>
+                <span class="filter-label sort-label">
+                  <span class="panel-icon" style="--icon: url('../assets/icons/sort.svg')" aria-hidden="true"></span>
+                  <span>Ordenar</span>
+                </span>
                 <div class="filter-pills sort-controls" id="sortControls"></div>
               </div>
             </div>
@@ -125,7 +128,10 @@
         <div class="filters-drawer" id="filtersDrawer">
           <div class="filters-drawer-inner">
             <div class="filters-panel" id="filtersPanel" aria-label="Filtros de textos">
-              <span class="panel-title">Filtros</span>
+              <span class="panel-title">
+                <span class="panel-icon" style="--icon: url('../assets/icons/filter.svg')" aria-hidden="true"></span>
+                <span>Filtros</span>
+              </span>
               <div class="filter-row">
                 <span class="filter-label">Fecha</span>
                 <div class="filter-pills filter-date-controls" id="fechaFilters"></div>
@@ -170,14 +176,13 @@
       </button>
 
       <article class="reader-sheet">
-        <div class="reader-topbar">
-          <button type="button" class="back-blog-btn" id="backToBlogTop">&larr; Volver al Baúl</button>
+        <div class="reader-topbar" id="readerTopbar">
+          <span class="reader-meta" id="readerMeta"></span>
           <span class="card-tipo" id="readerTopTipo"></span>
         </div>
 
         <header class="reader-header">
           <h1 class="reader-title" id="readerTitle"></h1>
-          <p class="reader-meta" id="readerMeta"></p>
           <div class="reader-temas" id="readerTemas"></div>
         </header>
 

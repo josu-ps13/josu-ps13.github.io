@@ -37,6 +37,8 @@ MEDIA_DIR = BLOG_DIR / "media"
 NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
 PUBLISHED_STATES = {"published", "pin"}
+UNLISTED_STATES = {"unlisted"}
+EXPORTED_STATES = PUBLISHED_STATES | UNLISTED_STATES
 WEBP_QUALITY = 80
 MAX_IMAGE_WIDTH = {"cover": 1600, "img": 1200}
 
@@ -416,7 +418,7 @@ def index_published_pages(pages: list[dict]) -> tuple[list[tuple[dict, str, str,
         props = page.get("properties") or {}
         estado_obj = (props.get("estado") or {}).get("select")
         estado = (estado_obj.get("name") or "").strip().lower() if estado_obj else ""
-        if estado not in PUBLISHED_STATES:
+        if estado not in EXPORTED_STATES:
             continue
 
         page_id = page["id"]
@@ -517,10 +519,14 @@ def main() -> None:
     active_files: set[str] = set()
     description_rt = db_info.get("description") or []
     description_html = rich_text_to_html(description_rt, id_to_slug).strip() or None
-    posts = [
-        build_post(token, page, title, slug, estado, id_to_slug, active_files)
-        for page, title, slug, estado in indexed_pages
-    ]
+    posts: list[dict] = []
+    unlisted: list[dict] = []
+    for page, title, slug, estado in indexed_pages:
+        item = build_post(token, page, title, slug, estado, id_to_slug, active_files)
+        if estado in UNLISTED_STATES:
+            unlisted.append(item)
+        else:
+            posts.append(item)
     posts.sort(
         key=lambda p: (
             0 if p["pinned"] else 1,
@@ -529,6 +535,7 @@ def main() -> None:
             p["title"].lower(),
         )
     )
+    unlisted.sort(key=lambda p: p["title"].lower())
 
     removed_media = cleanup_orphaned_media(active_files)
 
@@ -536,19 +543,20 @@ def main() -> None:
     payload = {
         "description_html": description_html,
         "posts": posts,
+        "unlisted": unlisted,
     }
     new_json = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
     if DATA_FILE.is_file() and DATA_FILE.read_text(encoding="utf-8") == new_json:
         print(
-            f"No changes in posts.json ({len(posts)} published, {skipped} hidden skipped, "
-            f"{len(active_files)} local media files)."
+            f"No changes in posts.json ({len(posts)} published, {len(unlisted)} unlisted, "
+            f"{skipped} hidden skipped, {len(active_files)} local media files)."
         )
     else:
         DATA_FILE.write_text(new_json, encoding="utf-8")
         print(
-            f"Wrote {DATA_FILE.relative_to(REPO_ROOT)}: {len(posts)} published posts "
-            f"({skipped} hidden skipped, {len(active_files)} local media files, "
+            f"Wrote {DATA_FILE.relative_to(REPO_ROOT)}: {len(posts)} published posts, "
+            f"{len(unlisted)} unlisted ({skipped} hidden skipped, {len(active_files)} local media files, "
             f"{removed_media} orphaned media removed)."
         )
 
