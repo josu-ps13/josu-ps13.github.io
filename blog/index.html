@@ -82,6 +82,24 @@
 
     <!-- Article reader view -->
     <main class="reader-view" id="readerView" hidden>
+      <!-- Floating post scroll bar -->
+      <div class="reader-scroll-bar" id="readerScrollBar">
+        <button type="button" class="reader-scroll-btn" id="readerScrollBtn" aria-label="Volver al principio del texto">
+          <span class="reader-scroll-title" id="readerScrollTitle"></span>
+        </button>
+        <span class="reader-scroll-brand">Baúl de Demóstenes</span>
+      </div>
+
+      <!-- Floating post scroll-to-top button -->
+      <button
+        type="button"
+        class="reader-scroll-top-btn"
+        id="readerScrollTopBtn"
+        aria-label="Volver arriba"
+      >
+        <span class="reader-scroll-top-icon" style="--icon: url('../assets/icons/arrow-up.svg')" aria-hidden="true"></span>
+      </button>
+
       <article class="reader-sheet">
         <div class="reader-topbar">
           <button type="button" class="back-blog-btn" id="backToBlogTop">&larr; Volver al Baúl</button>

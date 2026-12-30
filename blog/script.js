@@ -22,6 +22,10 @@ const ambientCover = document.getElementById('ambientCover');
 const ambientCoverImg = document.getElementById('ambientCoverImg');
 const scrollTopBar = document.getElementById('scrollTopBar');
 const scrollTopBtn = document.getElementById('scrollTopBtn');
+const readerScrollBar = document.getElementById('readerScrollBar');
+const readerScrollBtn = document.getElementById('readerScrollBtn');
+const readerScrollTopBtn = document.getElementById('readerScrollTopBtn');
+const readerScrollTitle = document.getElementById('readerScrollTitle');
 const indexView = document.getElementById('indexView');
 const readerView = document.getElementById('readerView');
 const readerSheet = document.querySelector('.reader-sheet');
@@ -263,6 +267,7 @@ function showPostView(slug) {
   const readTime = `${post.reading_time_min} min`;
   document.getElementById('readerTopTipo').textContent = post.tipo || '';
   document.getElementById('readerTitle').textContent = post.title;
+  if (readerScrollTitle) readerScrollTitle.textContent = post.title;
   document.getElementById('readerMeta').textContent = [longDate, readTime].filter(Boolean).join(' · ');
 
   // Previous / next post navigation
@@ -368,16 +373,31 @@ document.getElementById('filterResetBtn').addEventListener('click', () => {
   updateCollection();
 });
 
-// Floating scroll top bar (only active inside indexView)
+// Floating scroll top bars (indexView bar & readerView pill bar)
 function syncScrollTopBar() {
-  if (!scrollTopBar) return;
-  if (indexView.hidden) {
-    scrollTopBar.classList.remove('is-visible');
-    return;
+  if (scrollTopBar) {
+    if (indexView.hidden) {
+      scrollTopBar.classList.remove('is-visible');
+    } else {
+      const titleEl = document.querySelector('.masthead h1');
+      const titleOutOfView = titleEl ? titleEl.getBoundingClientRect().bottom <= 0 : window.scrollY > 160;
+      scrollTopBar.classList.toggle('is-visible', titleOutOfView);
+    }
   }
-  const titleEl = document.querySelector('.masthead h1');
-  const titleOutOfView = titleEl ? titleEl.getBoundingClientRect().bottom <= 0 : window.scrollY > 160;
-  scrollTopBar.classList.toggle('is-visible', titleOutOfView);
+
+  if (readerScrollBar || readerScrollTopBtn) {
+    const showReaderFloating =
+      !readerView.hidden &&
+      !readerSheet.classList.contains('is-closing') &&
+      (() => {
+        const readerTitleEl = document.getElementById('readerTitle');
+        return readerTitleEl
+          ? readerTitleEl.getBoundingClientRect().bottom <= 0
+          : window.scrollY > 120;
+      })();
+    readerScrollBar?.classList.toggle('is-visible', showReaderFloating);
+    readerScrollTopBtn?.classList.toggle('is-visible', showReaderFloating);
+  }
 }
 
 let scrollTicking = false;
@@ -399,11 +419,19 @@ scrollTopBtn?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+readerScrollBtn?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+readerScrollTopBtn?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 // Background click & Escape key dismissal
 let pointerDownOutsideSheet = false;
 
 function isOutsidePostSheet(target) {
-  return !(target instanceof Element) || !target.closest('.reader-sheet, .top-nav, .blog-footer p');
+  return !(target instanceof Element) || !target.closest('.reader-sheet, .top-nav, .reader-scroll-bar, .reader-scroll-top-btn, .blog-footer p');
 }
 
 document.addEventListener('pointerdown', (e) => {

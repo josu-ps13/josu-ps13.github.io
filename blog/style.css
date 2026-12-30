@@ -178,6 +178,11 @@ body.has-ambient-cover .top-nav {
   margin: 0 auto;
   padding: 0 1.5rem;
 }
+.scroll-top-inner .top-nav-brand {
+  min-width: 0;
+  text-align: right;
+  line-height: 1.15;
+}
 .scroll-top-bar.is-visible {
   opacity: 1;
   pointer-events: auto;
@@ -187,10 +192,12 @@ body.has-ambient-cover .top-nav {
   appearance: none;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.6rem;
   background: transparent;
   border: none;
   color: var(--ink);
+  text-align: left;
   cursor: pointer;
   padding: 0.1rem 0.25rem;
   transition: color 0.18s ease;
@@ -208,10 +215,12 @@ body.has-ambient-cover .top-nav {
 }
 .scroll-top-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: 0.01em;
+  text-align: left;
+  white-space: nowrap;
 }
 
 /* Masthead */
@@ -595,6 +604,127 @@ body.has-ambient-cover .blog-footer p {
 .reader-view.is-overlay {
   margin: 0;
   height: 0;
+}
+
+/* Floating post scroll top bar (compact, flush to top edge) */
+.reader-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(calc(100% - 2rem), 760px);
+  height: 1.9rem;
+  padding: 0 1.1rem;
+  background: var(--paper-reading);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -0.75rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.reader-scroll-bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.reader-scroll-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.18s ease;
+}
+.reader-scroll-btn:hover {
+  color: var(--accent);
+}
+.reader-scroll-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader-scroll-btn:hover .reader-scroll-title {
+  color: var(--accent);
+}
+.reader-scroll-brand {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Floating post scroll-to-top button (matches main site's outline button) */
+.reader-scroll-top-btn {
+  appearance: none;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--paper-reading);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.35rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.18s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.reader-scroll-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.reader-scroll-top-btn:hover {
+  border-color: var(--accent);
+}
+.reader-scroll-top-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-color: var(--muted);
+  opacity: 0.85;
+  transform: translateY(-1px);
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+.reader-scroll-top-btn:hover .reader-scroll-top-icon {
+  background-color: var(--accent);
+  opacity: 1;
 }
 
 /* View transition animations */
