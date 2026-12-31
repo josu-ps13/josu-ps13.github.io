@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Sync published posts from the Notion 'Baúl de Demóstenes' database
-into static JSON (blog/posts.json) and local media (blog/media/).
+into static JSON (baul/posts.json) and local media (baul/media/).
 
 Uses only the Python standard library so it runs anywhere (local macOS
 or GitHub Actions) without extra dependencies.
@@ -171,7 +171,7 @@ def download_notion_file(url: str, prefix: str, owner_id: str, active_files: set
     Download a Notion-hosted file (whose signed S3 query string expires in 1h)
     using a deterministic filename derived from its stable S3 object path.
     Optimizes raster images to WebP when Pillow is installed.
-    Returns the path relative to blog/ (e.g. 'media/cover-1a2b3c4d-9f8e7d6c.webp').
+    Returns the path relative to baul/ (e.g. 'media/cover-1a2b3c4d-9f8e7d6c.webp').
     """
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     parsed = urllib.parse.urlparse(url)
