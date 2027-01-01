@@ -650,8 +650,10 @@ html.dialog-open {
   min-width: 0;
   padding: 0.5rem 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
+  font-style: italic;
   text-align: center;
+  opacity: 0.82;
 }
 .carousel-dots {
   display: flex;

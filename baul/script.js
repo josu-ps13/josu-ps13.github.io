@@ -561,6 +561,7 @@ function showIndexView(restoreScroll = false, onReady = null) {
   }
 
   setAmbientCover(null);
+  setActiveUnlistedLink(null);
   document.body.classList.remove('is-reading');
   indexView.hidden = false;
   indexView.classList.remove('is-revealing');
@@ -591,11 +592,22 @@ function findUnlistedByTitle(title) {
   return unlistedPages.find(p => normalizeText(p.title.trim()) === target) || null;
 }
 
+function setActiveUnlistedLink(activeTitle = null) {
+  const target = activeTitle ? normalizeText(activeTitle.trim()) : null;
+  document.querySelectorAll('[data-unlisted-title]').forEach(btn => {
+    const isActive = Boolean(target) && normalizeText(btn.dataset.unlistedTitle.trim()) === target;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+  });
+}
+
 function wireUnlistedLinks() {
   document.querySelectorAll('[data-unlisted-title]').forEach(btn => {
     const page = findUnlistedByTitle(btn.dataset.unlistedTitle);
     btn.disabled = !page;
-    btn.onclick = page ? () => navigateToPost(page.slug) : null;
+    btn.onclick = page
+      ? () => (btn.classList.contains('is-active') ? navigateToIndex(true) : navigateToPost(page.slug))
+      : null;
   });
 }
 
@@ -625,6 +637,7 @@ function showPostView(slug) {
   );
   document.title = `${post.title} · ${BLOG_TITLE}`;
   setAmbientCover(post.cover);
+  setActiveUnlistedLink(isUnlisted ? post.title : null);
 
   // Header metadata & clickable tema tags
   const longDate = formatSpanishDate(post.fecha, true);

@@ -157,7 +157,8 @@ body.is-reading .top-nav {
   cursor: pointer;
   transition: color 0.18s ease;
 }
-.top-nav-link:hover:not(:disabled) {
+.top-nav-link:hover:not(:disabled),
+.top-nav-link.is-active {
   color: var(--accent);
 }
 .top-nav-link:disabled {
@@ -1259,7 +1260,6 @@ body.is-reading .blog-footer {
   padding: 0.4rem 0 0.4rem 1.25rem;
   border-left: 3px solid var(--accent);
   color: var(--ink-soft);
-  font-style: italic;
 }
 .reader-prose ul,
 .reader-prose ol {
