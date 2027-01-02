@@ -1,0 +1,415 @@
+{
+  "entries": [
+    {
+      "id": "3fc1a453-a17e-801f-9f17-f2a0190e5fd9",
+      "title": "Machine Learning Summer School",
+      "title_es": "Machine Learning Summer School",
+      "section": "certificates & courses",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-8046-a3a3-e55d79834c1f",
+          "name": "UCSP",
+          "logo": "media/logo-3fc1a453-6f594a93.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2025-08-02",
+      "date_end": "2025-08-13",
+      "duration": "12 days",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://eventosdiee.ucsp.edu.pe/mlss/",
+      "description": "MLSS 2025 featured lectures from renowned academics and professionals on core and advanced machine learning concepts, such as representation learning, diffusion, explainable AI and reinforcement learning. This event also provided a platform to connect with professors and PhD students from around the world, and to share my work through a poster session.",
+      "description_es": "MLSS 2025 contó con ponencias de destacados académicos y profesionales sobre conceptos fundamentales y avanzados de aprendizaje automático, tales como el aprendizaje de representaciones, difusión, IA explicable y aprendizaje por refuerzo. El evento también sirvió como plataforma para conectar con profesores y estudiantes de doctorado de todo el mundo, y para compartir mi trabajo a través de una sesión de pósters.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "UCSP · Machine Learning Summer School.pdf",
+          "url": "media/cert-3fc1a453-e4892d8c.pdf"
+        }
+      ],
+      "media": [
+        {
+          "name": "poster.pdf",
+          "url": "media/media-3fc1a453-38eb3625.pdf"
+        },
+        {
+          "name": "post",
+          "url": "https://lnkd.in/p/epuF39CE"
+        }
+      ],
+      "last_edited": "2027-01-02T09:07:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-80c8-b886-f9f184d777b4",
+      "title": "WoW: Wealth out of waste",
+      "title_es": "WoW: Wealth out of waste",
+      "section": "certificates & courses",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-8092-bdad-c0583f778461",
+          "name": "INSA Lyon",
+          "logo": "media/logo-3fc1a453-62a6a4b9.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2023-04-14",
+      "date_end": "2023-04-22",
+      "duration": "21.5 hours",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.best.eu.org/event/details.jsp?activity=i4kfkdt",
+      "description": "This BEST course, which I shared with students from across Europe, introduced me to the field of environmental science with topics such as circular economy, waste revalorization and urban hydrology, while also helping me improve my skills on public speaking, teamwork and environmental awareness.",
+      "description_es": "Este curso de BEST, que he compartido con estudiantes de toda Europa, me ha introducido al estudio de las ciencias ambientales con temas como la economía circular, la revalorización de residuos y la hidrología urbana, además de ayudarme a mejorar mis habilidades en oratoria, trabajo en equipo y conciencia ambiental.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "BEST · WoW: Wealth out of waste.pdf",
+          "url": "media/cert-3fc1a453-a0c6f116.pdf"
+        }
+      ],
+      "media": [],
+      "last_edited": "2027-01-02T09:08:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-80f0-a75e-c42b81b7bd5f",
+      "title": "Retos del Mundo Actual: La Agenda 2030 para el Desarrollo Sostenible",
+      "title_es": "Retos del Mundo Actual: La Agenda 2030 para el Desarrollo Sostenible",
+      "section": "certificates & courses",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": "2022-09-26",
+      "date_end": "2022-11-24",
+      "duration": "25 hours",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.uc3m.es/cooperacion/formacion#formacion_retosdelmundoactual",
+      "description": "This course has provided me with a broad knowledge about the global situation in different aspects (poverty, education, crisis, migrations...) through the guidance of professionals and authoritative figures with experience in those fields. I am very pleased with everything that I have learned and I greatly appreciate the opportunity to broaden my perspective of the current world and the challenges that we face.",
+      "description_es": "Este curso me ha proporcionado un conocimiento muy amplio sobre la situación del mundo en distintos aspectos (pobreza, educación, crisis, migraciones...) de la mano de profesionales y personas de autoridad con experiencia en esos campos. Estoy muy satisfecho con todo lo aprendido y agradezco enormemente la oportunidad de ampliar mi perspectiva del mundo actual y los desafíos a los que nos enfrentamos.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "Certificado Bloque I.pdf",
+          "url": "media/cert-3fc1a453-5d890f0d.pdf"
+        },
+        {
+          "name": "Certificado Bloque II.pdf",
+          "url": "media/cert-3fc1a453-a0da5528.pdf"
+        }
+      ],
+      "media": [],
+      "last_edited": "2027-01-02T09:08:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-80f4-9c61-f3aaa751c190",
+      "title": "XVII European Researchers’ Night",
+      "title_es": "XVII Noche Europea de los Investigadores",
+      "section": "other",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-80ff-b572-e7fadc11f19c",
+          "name": "Fundación para el Conocimiento madri+d",
+          "logo": "media/logo-3fc1a453-3c105b1f.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2026-09-25",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.madrimasd.org/lanochedelosinvestigadores/actividad/madrid-investigadors-en-el-circulo",
+      "description": "As part of the efforts in science outreach to the general public, we presented our research work in an accessible and interactive format. We talked about the lab&#x27;s work in modeling human behavior, showing its applications in monitorization of mental health and oncological patients.",
+      "description_es": "",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "post",
+          "url": "https://lnkd.in/p/eiRH2TZ5"
+        }
+      ],
+      "last_edited": "2027-01-02T09:09:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-80dc-98c5-e985cd518572",
+      "title": "Datathon InCa",
+      "title_es": "Datathon InCa",
+      "section": "other",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-80ad-bf8a-efd256ca55f5",
+          "name": "Instituto de Salud Carlos III",
+          "logo": "media/logo-3fc1a453-c1d165fb.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2026-06-16",
+      "date_end": "2026-06-18",
+      "duration": "3 days",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "I participated in a collaborative challenge jointly organized by the <a href=\"https://app.notion.com/p/3fc1a453a17e8063ac6bd6f64aea42fa\" target=\"_blank\" rel=\"noopener noreferrer\">World Health Organization</a>, the Spanish Ministry of Health, and Instituto de Salud Carlos III with the goal of harmonizing databases of healthcare systems belonging to different regions and generating a common score of patient complexity.",
+      "description_es": "Participé en un <em>challenge</em> colaborativo organizado conjuntamente por la Organización Mundial de la Salud, el Ministerio de Salud español y el Instituto de Salud Carlos III, con el objetivo de armonizar bases de datos de sistemas de salud pertenecientes a diferentes Comunidades Autónomas y generar un indicador común de complejidad del paciente.",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "news.do",
+          "url": "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=6940"
+        },
+        {
+          "name": "post",
+          "url": "https://lnkd.in/p/e3c-uj_5"
+        }
+      ],
+      "last_edited": "2027-01-02T09:09:00.000Z"
+    },
+    {
+      "id": "3fb1a453-a17e-8082-9334-f32927fa1074",
+      "title": "Documentary Korea Taekwon Life",
+      "title_es": "Documental Korea Taekwon Life",
+      "section": "other",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-8067-9dec-f0f78ae25b80",
+          "name": "Arirang TV",
+          "logo": "media/logo-3fb1a453-865fa4c2.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2022-05-27",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "sport",
+      "web": null,
+      "description": "I&#x27;m by far not the best speaker in front of a camera. Still, I&#x27;m proud of being part of this documentary by Arirang TV about the advantages and benefits of taekwondo, as well as really grateful to Gaon Taekwondo gym (:instagram: <a href=\"https://www.instagram.com/gaon_tkd\" target=\"_blank\" rel=\"noopener noreferrer\">@gaon_tkd</a>) in Seoul where I was introduced to this wonderful lifestyle.",
+      "description_es": "Estoy lejos de ser el mejor hablando frente a una cámara. Aun así, me enorgullece formar parte de este documental de Arirang TV sobre las ventajas y beneficios del taekwondo, y estoy muy agradecido con el gimnasio Gaon Taekwondo (:instagram: <a href=\"https://www.instagram.com/gaon_tkd\" target=\"_blank\" rel=\"noopener noreferrer\">@gaon_tkd</a>) de Seúl, donde conocí este maravilloso estilo de vida.",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "media",
+          "url": "https://youtu.be/N7tWQeHwe5c"
+        }
+      ],
+      "last_edited": "2027-01-02T09:09:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-80fd-8150-c97d6ad5f13c",
+      "title": "PhD Program in Signal Processing and Communications Engineering",
+      "title_es": "Programa de Doctorado en Tratamiento de Señales e Ingeniería de las Comunicaciones",
+      "section": "studies",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": "2024-11-15",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.uc3m.es/doctorado/tratamiento-senales-ingenieria-comunicaciones",
+      "description": "Currently enrolled in a PhD Program in Signal Processing and Communications Engineering within the <a href=\"https://gts.tsc.uc3m.es/\" target=\"_blank\" rel=\"noopener noreferrer\">Signal Processing Group</a> (GTS-UC3M) in the field of human behavior analysis. The work will be focused on the research and development of AI-based applications for risk monitorization in mental health patients.",
+      "description_es": "Actualmente estudiando un Programa de Doctorado en Tratamiento de Señales e Ingeniería de las Comunicaciones en el <a href=\"https://gts.tsc.uc3m.es/\" target=\"_blank\" rel=\"noopener noreferrer\">Grupo de Tratamiento de Señales</a> (GTS-UC3M), en el campo del análisis de comportamiento humano. El trabajo se centrará en la investigación y desarrollo de aplicaciones basadas en IA para la monitorización de riesgo en pacientes de salud mental.",
+      "activities": "Agora",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:38:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-804c-9632-d5987f625e5e",
+      "title": "Master in Machine Learning for Health",
+      "title_es": "Máster en Aprendizaje Automático para la Salud",
+      "section": "studies",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": "2023-09-01",
+      "date_end": "2024-09-25",
+      "duration": "",
+      "score": "8.90/10",
+      "prize": "",
+      "field": "",
+      "web": "https://www.uc3m.es/master/information-health-engineering",
+      "description": "I obtained this master’s to specialize in the use of AI tools, focusing their application on the processing of medical data, signals and images. Some of the fields explored include classic machine learning methods, deep learning networks, natural language processing, surgical navigation tools, optimization and computer vision. I conducted my master thesis under the GTS lab working on human behavior modeling for suicide prediction.",
+      "description_es": "Obtuve este máster para especializarme en el uso de herramientas de IA, enfocando su aplicación al procesado de señales, imágenes y datos médicos. Algunos de los campos explorados incluyen métodos clásicos de aprendizaje automático, redes de aprendizaje profundo, procesamiento del lenguaje natural, herramientas de navegación quirúrgica, optimización y visión por ordenador. Realicé mi tesis de máster en el laboratorio GTS modelando comportamiento humano para la predicción del suicidio.",
+      "activities": "<a href=\"https://app.notion.com/p/3fc1a453a17e806083a2cdf41358c567\" target=\"_blank\" rel=\"noopener noreferrer\">Research Associate at GTS</a>",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:38:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-8082-bda0-d04f792793d5",
+      "title": "Exchange Program",
+      "title_es": "Programa de Intercambio",
+      "section": "studies",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-80dc-ad07-d309de96fb41",
+          "name": "Hanyang University",
+          "logo": "media/logo-3fc1a453-f12e6700.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2021-09-02",
+      "date_end": "2022-06-30",
+      "duration": "",
+      "score": "94.3/100",
+      "prize": "",
+      "field": "",
+      "web": "https://www.hanyang.ac.kr/web/eng",
+      "description": "I spent 10 months in Seoul as part of an international program studying and researching at Hanyang University. During my time abroad, I improved my English proficiency and gained important skills on adaptability, initiative and social abilities. On top of that, I was able to immerse myself in the Korean culture and therefore acquired an open mindset with a broader perspective.",
+      "description_es": "He pasado 10 meses en Seúl a través de un programa internacional de movilidad que me ha permitido estudiar e investigar en la Universidad de Hanyang. Durante mi estancia allí he mejorado mis competencias en inglés y he ganado destrezas importantes como la adaptabilidad y la iniciativa, además de desarrollar mis habilidades sociales. Asimismo, gracias a la inmersión cultural en Corea, he podido adquirir una mentalidad abierta con una amplia perspectiva.",
+      "activities": "HY-buddy Program · Bowling club · <a href=\"https://app.notion.com/p/3fc1a453a17e80448e65fe1d31f9be59\" target=\"_blank\" rel=\"noopener noreferrer\">Research Intern at NCCL</a>",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:38:00.000Z"
+    },
+    {
+      "id": "34d1a453-a17e-80ad-9bfc-f96a9c5059d2",
+      "title": "Bachelor’s Degree in Biomedical Engineering",
+      "title_es": "Grado en Ingeniería Biomédica",
+      "section": "studies",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": "2018-09-01",
+      "date_end": "2023-07-12",
+      "duration": "",
+      "score": "8.61/10",
+      "prize": "",
+      "field": "",
+      "web": "https://www.uc3m.es/bachelor-degree/biomedical",
+      "description": "Graduated in Biomedical Engineering at UC3M, a degree recognized by the <a href=\"https://www.enaee.eu/eur-ace-system/\" target=\"_blank\" rel=\"noopener noreferrer\">EUR-ACE</a> label where I learned about very diverse topics in the biomedical domain, including image processing, biosensors and tissue engineering. Some of the programs and languages I learned are: MATLAB, 3D Slicer, ImageJ, PyMOL, Chimera and RStudio. On top of the academic aspect, I also had the chance to study one year abroad at Hanyang University, Seoul, and to conduct two research works that gave me experience on spiking neural networks (internship at NISL) and compartmental modeling (Bachelor’s thesis).",
+      "description_es": "Graduado en Ingeniería Biomédica en la UC3M, titulación reconocida con el sello <a href=\"https://www.enaee.eu/eur-ace-system/\" target=\"_blank\" rel=\"noopener noreferrer\">EUR-ACE</a> donde he aprendido sobre diversos temas del ámbito biomédico, incluyendo procesamiento de imágenes, biosensores e ingeniería de tejidos. Algunos de los programas y lenguajes que he manejado son: MATLAB, 3D Slicer, ImageJ, PyMOL, Chimera y RStudio. Además del aspecto académico, tuve también la oportunidad de estudiar un año en la Universidad de Hanyang, Seúl, y de realizar dos trabajos de investigación que me han proporcionado experiencia en redes neuronales de impulsos (prácticas en Neural Circuits &amp; Computation Lab) y modelado compartimental (TFG).",
+      "activities": "Intercampus · TEDxUC3M events · <a href=\"https://app.notion.com/p/3fc1a453a17e80c8b886f9f184d777b4\" target=\"_blank\" rel=\"noopener noreferrer\">WoW: Wealth out of waste</a> · <a href=\"https://app.notion.com/p/3fb1a453a17e80ce9dace5a771261bca\" target=\"_blank\" rel=\"noopener noreferrer\">Volunteer for donation campaign</a> · <a href=\"https://app.notion.com/p/3fc1a453a17e804183e4d1c17c9d7931\" target=\"_blank\" rel=\"noopener noreferrer\">First prize in V Concurso Fotográfico “Planeta Tierra, Planeta Vida”</a>",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:38:00.000Z"
+    },
+    {
+      "id": "4491a453-a17e-807c-9e53-c0dedac8ff4d",
+      "title": "Aprendizaje automático intermedio e ingeniería de características",
+      "title_es": "",
+      "section": "teaching",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": null,
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "2026 · Tutoring sessions for an online course aimed at BBVA employees to develop skills in machine learning and feature engineering.",
+      "description_es": "",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:37:00.000Z"
+    },
+    {
+      "id": "4491a453-a17e-8057-b015-cf744156a75c",
+      "title": "Bachelor in Data Science and Engineering",
+      "title_es": "",
+      "section": "teaching",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": null,
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "2025, 2026 · <a href=\"https://aplicaciones.uc3m.es/cpa/generaFicha?est=350&amp;anio=2026&amp;asig=16803&amp;idioma=2\" target=\"_blank\" rel=\"noopener noreferrer\">Machine Learning in Healthcare</a> · Laboratories sessions about survival analysis, point processes and multi-view VAEs.",
+      "description_es": "",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:37:00.000Z"
+    },
+    {
+      "id": "4491a453-a17e-8020-9d2e-d42700f81d5b",
+      "title": "Master in Applied Artificial Intelligence",
+      "title_es": "",
+      "section": "teaching",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "logo": null
+        }
+      ],
+      "city": "",
+      "date_start": null,
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "2025 · <a href=\"https://aplicaciones.uc3m.es/cpa/generaFicha?est=378&amp;anio=2025&amp;asig=19216&amp;idioma=2\" target=\"_blank\" rel=\"noopener noreferrer\">AI in Health</a> · Laboratories sessions about survival analysis and point processes.",
+      "description_es": "",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T09:37:00.000Z"
+    }
+  ]
+}
