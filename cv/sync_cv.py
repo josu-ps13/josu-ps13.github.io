@@ -3,281 +3,61 @@
 Sync CV entries from a Notion database into static JSON (cv/cv.json)
 and downloaded media/certificates (cv/media/).
 
-Zero external dependencies beyond the Python standard library
-(optional Pillow for optimizing downloaded raster images to WebP).
-
-Environment variables (or .env at repo root):
-  NOTION_TOKEN        - Notion internal integration token
-  NOTION_DATABASE_CV  - Notion CV database ID
+Shared Notion API and media helpers live in scripts/sync.py.
 """
 
 from __future__ import annotations
 
-import hashlib
 import html
-import io
 import json
-import mimetypes
-import os
-import re
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
+from dataclasses import dataclass, field
 from pathlib import Path
-
-try:
-    from PIL import Image, ImageOps
-except ImportError:
-    Image = None
-    ImageOps = None
 
 CV_DIR = Path(__file__).resolve().parent
 REPO_ROOT = CV_DIR.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from sync import (  # noqa: E402
+    cleanup_orphaned_media,
+    download_notion_file,
+    extract_notion_page_id,
+    get_credentials,
+    normalize_uuid,
+    notion_request,
+    plain_text,
+    query_all_pages,
+)
+
 DATA_FILE = CV_DIR / "cv.json"
 MEDIA_DIR = CV_DIR / "media"
-
-NOTION_API_BASE = "https://api.notion.com/v1"
-NOTION_VERSION = "2022-06-28"
+NOTION_VERSION = "2025-09-03"
 LISTED_STATES = {"listed"}
-WEBP_QUALITY = 80
-MAX_IMAGE_WIDTH = 1600
 
 
-# ── Configuration ────────────────────────────────────────────────────────────
-
-def load_env_file(env_path: Path) -> dict[str, str]:
-    values: dict[str, str] = {}
-    if not env_path.is_file():
-        return values
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, val = line.split("=", 1)
-        values[key.strip()] = val.strip().strip('"').strip("'")
-    return values
-
-
-def get_credentials() -> tuple[str, str]:
-    file_env = load_env_file(REPO_ROOT / ".env")
-    token = (os.environ.get("NOTION_TOKEN") or file_env.get("NOTION_TOKEN") or "").strip()
-    db_id = (os.environ.get("NOTION_DATABASE_CV") or file_env.get("NOTION_DATABASE_CV") or "").strip()
-    if not token or not db_id:
-        raise SystemExit(
-            "Error: NOTION_TOKEN and NOTION_DATABASE_CV must be set in environment variables or .env"
-        )
-    return token, db_id
-
-
-# ── Notion HTTP Helpers ──────────────────────────────────────────────────────
-
-def notion_request(
-    method: str,
-    endpoint: str,
-    token: str,
-    payload: dict | None = None,
-) -> dict:
-    url = f"{NOTION_API_BASE}/{endpoint.lstrip('/')}"
-    data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(
-        url,
-        data=data,
-        method=method,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Notion-Version": NOTION_VERSION,
-            "Content-Type": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Notion API {method} {endpoint} failed ({exc.code}): {body}") from exc
-
-
-def query_all_pages(token: str, database_id: str) -> list[dict]:
-    results: list[dict] = []
-    cursor: str | None = None
-    while True:
-        payload: dict = {"page_size": 100}
-        if cursor:
-            payload["start_cursor"] = cursor
-        resp = notion_request("POST", f"databases/{database_id}/query", token, payload)
-        results.extend(resp.get("results", []))
-        if not resp.get("has_more"):
-            break
-        cursor = resp.get("next_cursor")
-    return results
-
-
-# ── Media Downloading ────────────────────────────────────────────────────────
-
-def sanitize_filename(name: str, fallback: str) -> str:
-    stem, ext = os.path.splitext(name)
-    clean_stem = re.sub(r"[^a-zA-Z0-9._-]+", "-", stem).strip("-._") or fallback
-    clean_ext = re.sub(r"[^a-zA-Z0-9.]+", "", ext).lower()
-    return f"{clean_stem}{clean_ext}"
-
-
-def guess_extension(url: str, content_type: str | None) -> str:
-    path = urllib.parse.urlparse(url).path
-    ext = Path(path).suffix.lower()
-    if ext and len(ext) <= 5 and re.fullmatch(r"\.[a-z0-9]+", ext):
-        return ".jpg" if ext == ".jpeg" else ext
-    if content_type:
-        mime = content_type.split(";")[0].strip().lower()
-        guessed = mimetypes.guess_extension(mime) or ""
-        if guessed == ".jpe":
-            return ".jpg"
-        if guessed:
-            return guessed
-    return ".bin"
-
-
-def optimize_image_to_webp(data: bytes, max_width: int) -> bytes | None:
-    if Image is None:
-        return None
-    try:
-        with Image.open(io.BytesIO(data)) as img:
-            img = ImageOps.exif_transpose(img)
-            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
-                img = img.convert("RGBA")
-            elif img.mode != "RGB":
-                img = img.convert("RGB")
-            if img.width > max_width:
-                ratio = max_width / img.width
-                img = img.resize((max_width, max(1, round(img.height * ratio))), Image.Resampling.LANCZOS)
-            buf = io.BytesIO()
-            img.save(buf, format="WEBP", quality=WEBP_QUALITY, method=6)
-            return buf.getvalue()
-    except Exception as exc:
-        print(f"  Warning: WebP optimization skipped ({exc}).", file=sys.stderr)
-        return None
-
-
-def download_notion_file(
-    url: str,
-    prefix: str,
-    owner_id: str,
-    raw_name: str,
-    active_files: set[str],
-) -> str:
-    """
-    Download a signed Notion file locally into cv/media/.
-    Returns the path relative to cv/ (e.g. 'media/cert-1a2b3c4d-9f8e7d6c.pdf').
-    """
-    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    short_owner = owner_id.replace("-", "").lower()[:8]
-    url_hash = hashlib.sha256(urllib.parse.urlparse(url).path.encode("utf-8")).hexdigest()[:8]
-
-    existing = list(MEDIA_DIR.glob(f"{prefix}-{short_owner}-{url_hash}*"))
-    if existing:
-        active_files.add(existing[0].name)
-        return f"media/{existing[0].name}"
-
-    req = urllib.request.Request(url, headers={"User-Agent": "cv-sync/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = resp.read()
-        content_type = resp.headers.get("Content-Type", "")
-
-    ext = guess_extension(url, content_type)
-    if not ext or ext == ".bin":
-        ext = Path(raw_name).suffix.lower() or ".bin"
-
-    base_stem = f"{prefix}-{short_owner}-{url_hash}"
-    if ext in {".jpg", ".jpeg", ".png", ".webp"}:
-        webp_bytes = optimize_image_to_webp(data, MAX_IMAGE_WIDTH)
-        if webp_bytes is not None:
-            filename = f"{base_stem}.webp"
-            (MEDIA_DIR / filename).write_bytes(webp_bytes)
-            active_files.add(filename)
-            return f"media/{filename}"
-
-    filename = f"{base_stem}{ext}"
-    (MEDIA_DIR / filename).write_bytes(data)
-    active_files.add(filename)
-    return f"media/{filename}"
-
-
-def resolve_files_property(
-    prop: dict | None,
-    prefix: str,
-    owner_id: str,
-    active_files: set[str],
-) -> list[dict]:
-    if not prop or prop.get("type") != "files":
-        return []
-    items: list[dict] = []
-    for fobj in prop.get("files") or []:
-        name = (fobj.get("name") or "").strip()
-        ftype = fobj.get("type")
-        url: str | None = None
-        if ftype == "file":
-            raw_url = (fobj.get("file") or {}).get("url")
-            if raw_url:
-                url = download_notion_file(raw_url, prefix, owner_id, name, active_files)
-        elif ftype == "external":
-            url = (fobj.get("external") or {}).get("url")
-        if url:
-            items.append({"name": name or Path(url).name, "url": url})
-    return items
-
-
-def cleanup_orphaned_media(active_files: set[str]) -> int:
-    if not MEDIA_DIR.is_dir():
-        return 0
-    removed = 0
-    for path in MEDIA_DIR.iterdir():
-        if path.is_file() and path.name not in active_files and not path.name.startswith("."):
-            path.unlink()
-            removed += 1
-    return removed
+@dataclass
+class SyncContext:
+    token: str
+    cv_page_ids: set[str]
+    relation_cache: dict[str, dict | None] = field(default_factory=dict)
+    warned_ids: set[str] = field(default_factory=set)
+    active_files: set[str] = field(default_factory=set)
 
 
 # ── Property & Rich Text Helpers ─────────────────────────────────────────────
 
-def plain_text(rich_text: list[dict] | None) -> str:
-    return "".join(part.get("plain_text", "") for part in (rich_text or []))
-
-
-def rich_text_to_html(rich_text: list[dict] | None) -> str:
-    parts: list[str] = []
-    for part in rich_text or []:
-        text = part.get("plain_text", "")
-        if not text:
-            continue
-        escaped = html.escape(text).replace("\n", "<br>")
-        ann = part.get("annotations") or {}
-        if ann.get("code"):
-            escaped = f"<code>{escaped}</code>"
-        if ann.get("bold"):
-            escaped = f"<strong>{escaped}</strong>"
-        if ann.get("italic"):
-            escaped = f"<em>{escaped}</em>"
-        if ann.get("strikethrough"):
-            escaped = f"<s>{escaped}</s>"
-        if ann.get("underline"):
-            escaped = f"<u>{escaped}</u>"
-
-        href = part.get("href")
-        if not href and part.get("type") == "text":
-            href = ((part.get("text") or {}).get("link") or {}).get("url")
-        if href and not href.startswith("/"):
-            safe_href = html.escape(href, quote=True)
-            escaped = f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">{escaped}</a>'
-        parts.append(escaped)
-    return "".join(parts)
-
-
 def get_title_from_page(page: dict) -> str:
-    props = page.get("properties") or {}
-    for prop in props.values():
+    for prop in (page.get("properties") or {}).values():
         if prop.get("type") == "title":
             return plain_text(prop.get("title")).strip()
     return ""
+
+
+def format_city_country(raw_place: str) -> str:
+    parts = [p.strip() for p in raw_place.split(",") if p.strip()]
+    if len(parts) >= 2 and parts[0].lower() != parts[-1].lower():
+        return f"{parts[0]}, {parts[-1]}"
+    return parts[0] if parts else ""
 
 
 def get_prop_text(props: dict, name: str) -> str:
@@ -299,79 +79,182 @@ def get_prop_text(props: dict, name: str) -> str:
     if ptype == "number":
         num = prop.get("number")
         return "" if num is None else str(num)
+    if ptype == "place":
+        place = prop.get("place") or {}
+        return format_city_country((place.get("name") or place.get("address") or "").strip())
     return ""
 
 
-def get_prop_html(props: dict, name: str) -> str:
+def format_entity_inline_html(entity: dict, fallback_text: str) -> str:
+    name = entity.get("name") or fallback_text
+    full_name = entity.get("full_name") or ""
+    logo = entity.get("logo")
+    logo_html = f'<img class="cv-orglogo" src="{html.escape(logo, quote=True)}" alt="" />' if logo else ""
+    attrs = ['class="cv-entity"', f'data-name="{html.escape(name, quote=True)}"']
+    if full_name:
+        safe_full = html.escape(full_name, quote=True)
+        attrs.extend([f'data-full-name="{safe_full}"', f'title="{safe_full}"'])
+    return f'<span {" ".join(attrs)}>{logo_html}{html.escape(name)}</span>'
+
+
+def rich_text_to_html(rich_text: list[dict] | None, ctx: SyncContext) -> str:
+    parts: list[str] = []
+    for part in rich_text or []:
+        text = part.get("plain_text", "")
+        if not text:
+            continue
+
+        # Detect Notion page mentions, custom emojis, or internal Notion URLs
+        target_id: str | None = None
+        if part.get("type") == "mention":
+            mention = part.get("mention") or {}
+            mtype = mention.get("type")
+            if mtype == "page":
+                raw_id = (mention.get("page") or {}).get("id")
+                target_id = normalize_uuid(raw_id) if raw_id else None
+            elif mtype == "custom_emoji":
+                emoji = mention.get("custom_emoji") or {}
+                emoji_url = emoji.get("url")
+                emoji_id = emoji.get("id") or ""
+                emoji_name = emoji.get("name") or text.strip(":")
+                if emoji_url and emoji_id:
+                    local_path = download_notion_file(
+                        emoji_url,
+                        "emoji",
+                        emoji_id,
+                        MEDIA_DIR,
+                        ctx.active_files,
+                        max_width=128,
+                        hash_len=8,
+                        fallback_ext=".png",
+                        raw_name=emoji_name,
+                        user_agent="cv-sync/1.0",
+                    )
+                    alt = html.escape(f":{emoji_name}:" if emoji_name else text, quote=True)
+                    parts.append(
+                        f'<img class="custom-emoji" src="{html.escape(local_path, quote=True)}" alt="{alt}" />'
+                    )
+                    continue
+
+        href = part.get("href") or ((part.get("text") or {}).get("link") or {}).get("url")
+        if target_id is None and href:
+            target_id = extract_notion_page_id(href)
+
+        if target_id:
+            if target_id in ctx.cv_page_ids:
+                parts.append(html.escape(text).replace("\n", "<br>"))
+            else:
+                entity = fetch_entity_page(target_id, ctx)
+                parts.append(
+                    format_entity_inline_html(entity, text)
+                    if entity and entity.get("name")
+                    else html.escape(text).replace("\n", "<br>")
+                )
+            continue
+
+        escaped = html.escape(text).replace("\n", "<br>")
+        ann = part.get("annotations") or {}
+        if ann.get("code"):
+            escaped = f"<code>{escaped}</code>"
+        if ann.get("bold"):
+            escaped = f"<strong>{escaped}</strong>"
+        if ann.get("italic"):
+            escaped = f"<em>{escaped}</em>"
+        if ann.get("strikethrough"):
+            escaped = f"<s>{escaped}</s>"
+        if ann.get("underline"):
+            escaped = f"<u>{escaped}</u>"
+        if href and not href.startswith("/"):
+            escaped = f'<a href="{html.escape(href, quote=True)}" target="_blank" rel="noopener noreferrer">{escaped}</a>'
+        parts.append(escaped)
+    return "".join(parts)
+
+
+def get_prop_html(props: dict, name: str, ctx: SyncContext) -> str:
     prop = props.get(name)
     if not prop:
         return ""
-    ptype = prop.get("type")
-    if ptype == "rich_text":
-        return rich_text_to_html(prop.get("rich_text")).strip()
-    if ptype == "title":
-        return rich_text_to_html(prop.get("title")).strip()
+    if prop.get("type") in {"rich_text", "title"}:
+        return rich_text_to_html(prop.get(prop["type"]), ctx).strip()
     return html.escape(get_prop_text(props, name))
 
 
-# ── Relation Resolution (Companies) ──────────────────────────────────────────
+# ── Files & Entities ─────────────────────────────────────────────────────────
 
-def resolve_relation_pages(
-    token: str,
-    prop: dict | None,
-    cache: dict[str, dict | None],
-    warned_ids: set[str],
-    active_files: set[str],
-) -> list[dict]:
+def resolve_files_property(prop: dict | None, prefix: str, owner_id: str, ctx: SyncContext) -> list[dict]:
+    if not prop or prop.get("type") != "files":
+        return []
+    items: list[dict] = []
+    for fobj in prop.get("files") or []:
+        name = (fobj.get("name") or "").strip()
+        ftype = fobj.get("type")
+        url: str | None = None
+        if ftype == "file":
+            raw_url = (fobj.get("file") or {}).get("url")
+            if raw_url:
+                url = download_notion_file(
+                    raw_url, prefix, owner_id, MEDIA_DIR, ctx.active_files,
+                    hash_len=8, fallback_ext=".bin", raw_name=name, user_agent="cv-sync/1.0",
+                )
+        elif ftype == "external":
+            url = (fobj.get("external") or {}).get("url")
+        if url:
+            items.append({"name": name or Path(url).name, "url": url})
+    return items
+
+
+def fetch_entity_page(page_id: str, ctx: SyncContext) -> dict | None:
+    norm_id = normalize_uuid(page_id)
+    if norm_id not in ctx.relation_cache:
+        try:
+            page = notion_request(ctx.token, f"pages/{page_id}", notion_version=NOTION_VERSION)
+            props = page.get("properties") or {}
+            name = get_title_from_page(page)
+            icon_url: str | None = None
+            icon = page.get("icon") or {}
+            if icon.get("type") == "file":
+                raw_icon = (icon.get("file") or {}).get("url")
+                if raw_icon:
+                    icon_url = download_notion_file(
+                        raw_icon, "logo", page_id, MEDIA_DIR, ctx.active_files,
+                        hash_len=8, fallback_ext=".bin", raw_name=name, user_agent="cv-sync/1.0",
+                    )
+            elif icon.get("type") == "external":
+                icon_url = (icon.get("external") or {}).get("url")
+            ctx.relation_cache[norm_id] = {
+                "id": page.get("id", page_id),
+                "name": name,
+                "full_name": get_prop_text(props, "full name"),
+                "logo": icon_url,
+            }
+        except RuntimeError as exc:
+            ctx.relation_cache[norm_id] = {"id": page_id, "name": "", "full_name": "", "logo": None}
+            if norm_id not in ctx.warned_ids:
+                ctx.warned_ids.add(norm_id)
+                print(
+                    f"  Warning: Could not resolve related page {page_id}. "
+                    f"Make sure your Notion integration is connected to the related database. ({exc})",
+                    file=sys.stderr,
+                )
+    return ctx.relation_cache[norm_id]
+
+
+def resolve_relation_pages(prop: dict | None, ctx: SyncContext) -> list[dict]:
     if not prop or prop.get("type") != "relation":
         return []
-    resolved: list[dict] = []
-    for rel in prop.get("relation") or []:
-        rel_id = rel.get("id")
-        if not rel_id:
-            continue
-        if rel_id not in cache:
-            try:
-                page = notion_request("GET", f"pages/{rel_id}", token)
-                name = get_title_from_page(page)
-                icon_url: str | None = None
-                icon = page.get("icon") or {}
-                if icon.get("type") == "file":
-                    raw_icon = (icon.get("file") or {}).get("url")
-                    if raw_icon:
-                        icon_url = download_notion_file(raw_icon, "logo", rel_id, name, active_files)
-                elif icon.get("type") == "external":
-                    icon_url = (icon.get("external") or {}).get("url")
-                cache[rel_id] = {"id": rel_id, "name": name, "logo": icon_url}
-            except RuntimeError as exc:
-                cache[rel_id] = {"id": rel_id, "name": "", "logo": None}
-                if rel_id not in warned_ids:
-                    warned_ids.add(rel_id)
-                    print(
-                        f"  Warning: Could not resolve related page {rel_id}. "
-                        f"Make sure your Notion integration is connected to the related database. ({exc})",
-                        file=sys.stderr,
-                    )
-        item = cache[rel_id]
-        if item:
-            resolved.append(item)
-    return resolved
+    return [
+        item
+        for rel in (prop.get("relation") or [])
+        if rel.get("id") and (item := fetch_entity_page(rel["id"], ctx))
+    ]
 
 
 # ── Entry Builder ────────────────────────────────────────────────────────────
 
-def build_entry(
-    token: str,
-    page: dict,
-    relation_cache: dict[str, dict | None],
-    warned_ids: set[str],
-    active_files: set[str],
-) -> dict:
+def build_entry(page: dict, ctx: SyncContext) -> dict:
     props = page.get("properties") or {}
     page_id = page["id"]
-
     date_obj = (props.get("date") or {}).get("date") or {}
-    companies = resolve_relation_pages(token, props.get("company"), relation_cache, warned_ids, active_files)
 
     return {
         "id": page_id,
@@ -379,7 +262,7 @@ def build_entry(
         "title_es": get_prop_text(props, "title (ES)"),
         "section": get_prop_text(props, "section").lower(),
         "status": get_prop_text(props, "status").lower(),
-        "company": companies,
+        "company": resolve_relation_pages(props.get("company"), ctx),
         "city": get_prop_text(props, "city"),
         "date_start": date_obj.get("start"),
         "date_end": date_obj.get("end"),
@@ -388,38 +271,28 @@ def build_entry(
         "prize": get_prop_text(props, "prize"),
         "field": get_prop_text(props, "field"),
         "web": get_prop_text(props, "web") or None,
-        "description": get_prop_html(props, "description"),
-        "description_es": get_prop_html(props, "description (ES)"),
-        "activities": get_prop_html(props, "activities"),
-        "certificate": resolve_files_property(props.get("certificate"), "cert", page_id, active_files),
-        "media": resolve_files_property(props.get("media"), "media", page_id, active_files),
+        "description": get_prop_html(props, "description", ctx),
+        "description_es": get_prop_html(props, "description (ES)", ctx),
+        "activities": get_prop_html(props, "activities", ctx),
+        "certificate": resolve_files_property(props.get("certificate"), "cert", page_id, ctx),
+        "media": resolve_files_property(props.get("media"), "media", page_id, ctx),
         "last_edited": page.get("last_edited_time"),
     }
 
 
 def main() -> None:
-    token, db_id = get_credentials()
+    token, db_id = get_credentials(REPO_ROOT, "NOTION_DATABASE_CV")
     print("Querying Notion CV database...")
-    pages = query_all_pages(token, db_id)
+    pages = query_all_pages(token, db_id, notion_version=NOTION_VERSION)
 
-    listed_pages = []
-    for page in pages:
-        props = page.get("properties") or {}
-        status = get_prop_text(props, "status").lower()
-        if status in LISTED_STATES:
-            listed_pages.append(page)
-    skipped = len(pages) - len(listed_pages)
-
-    relation_cache: dict[str, dict | None] = {}
-    warned_ids: set[str] = set()
-    active_files: set[str] = set()
-
-    entries = [
-        build_entry(token, page, relation_cache, warned_ids, active_files)
-        for page in listed_pages
+    listed_pages = [
+        page for page in pages
+        if get_prop_text(page.get("properties") or {}, "status").lower() in LISTED_STATES
     ]
+    skipped = len(pages) - len(listed_pages)
+    ctx = SyncContext(token=token, cv_page_ids={normalize_uuid(p["id"]) for p in pages})
 
-    # Sort by section, then most recent date first (undated last), then title
+    entries = [build_entry(page, ctx) for page in listed_pages]
     entries.sort(
         key=lambda e: (
             e["section"] or "zzz",
@@ -429,24 +302,20 @@ def main() -> None:
         )
     )
 
-    removed_media = cleanup_orphaned_media(active_files)
-
+    removed_media = cleanup_orphaned_media(MEDIA_DIR, ctx.active_files)
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "entries": entries,
-    }
-    new_json = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    new_json = json.dumps({"entries": entries}, ensure_ascii=False, indent=2) + "\n"
 
     if DATA_FILE.is_file() and DATA_FILE.read_text(encoding="utf-8") == new_json:
         print(
             f"No changes in cv.json ({len(entries)} listed, {skipped} unlisted skipped, "
-            f"{len(active_files)} local media files)."
+            f"{len(ctx.active_files)} local media files)."
         )
     else:
         DATA_FILE.write_text(new_json, encoding="utf-8")
         print(
             f"Wrote {DATA_FILE.relative_to(REPO_ROOT)}: {len(entries)} listed entries "
-            f"({skipped} unlisted skipped, {len(active_files)} local media files, "
+            f"({skipped} unlisted skipped, {len(ctx.active_files)} local media files, "
             f"{removed_media} orphaned media removed)."
         )
 

@@ -3,115 +3,47 @@
 Sync published posts from the Notion 'Baúl de Demóstenes' database
 into static JSON (baul/posts.json) and local media (baul/media/).
 
-Uses only the Python standard library so it runs anywhere (local macOS
-or GitHub Actions) without extra dependencies.
+Shared Notion API and media helpers live in scripts/sync.py.
 """
 
 from __future__ import annotations
 
-import hashlib
 import html
-import io
 import json
-import mimetypes
-import os
 import re
-import time
+import sys
 import unicodedata
-import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
-
-try:
-    from PIL import Image, ImageOps
-except ImportError:
-    Image = None
-    ImageOps = None
 
 BLOG_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BLOG_DIR.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from sync import (  # noqa: E402
+    cleanup_orphaned_media,
+    download_notion_file,
+    get_credentials,
+    normalize_uuid,
+    notion_request,
+    plain_text,
+    query_all_pages,
+)
+
 DATA_FILE = BLOG_DIR / "posts.json"
 MEDIA_DIR = BLOG_DIR / "media"
 
-NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
 PUBLISHED_STATES = {"published", "pin"}
 UNLISTED_STATES = {"unlisted"}
 EXPORTED_STATES = PUBLISHED_STATES | UNLISTED_STATES
-WEBP_QUALITY = 80
 MAX_IMAGE_WIDTH = {"cover": 1600, "img": 1200}
 
 
-# ── Configuration ────────────────────────────────────────────────────────────
-
-def load_env_file(env_path: Path) -> dict[str, str]:
-    values: dict[str, str] = {}
-    if not env_path.is_file():
-        return values
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, val = line.split("=", 1)
-        values[key.strip()] = val.strip().strip('"').strip("'")
-    return values
-
-
-def get_credentials() -> tuple[str, str]:
-    file_env = load_env_file(REPO_ROOT / ".env")
-    token = (os.environ.get("NOTION_TOKEN") or file_env.get("NOTION_TOKEN") or "").strip()
-    db_id = (os.environ.get("NOTION_DATABASE_BLOG") or file_env.get("NOTION_DATABASE_BLOG") or "").strip()
-    if not token or not db_id:
-        raise SystemExit(
-            "Error: NOTION_TOKEN and NOTION_DATABASE_BLOG must be set in environment variables or .env"
-        )
-    return token, db_id
-
-
-# ── Notion HTTP Helpers ──────────────────────────────────────────────────────
-
-def notion_request(token: str, path: str, payload: dict | None = None) -> dict:
-    url = f"{NOTION_API_BASE}/{path}"
-    data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Notion-Version": NOTION_VERSION,
-        "Content-Type": "application/json",
-    }
-    method = "POST" if payload is not None else "GET"
-
-    for attempt in range(4):
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as err:
-            if err.code in (429, 500, 502, 503, 504) and attempt < 3:
-                retry_after = float(err.headers.get("Retry-After", 2 ** attempt))
-                time.sleep(retry_after)
-                continue
-            body = err.read().decode("utf-8", errors="replace")
-            raise SystemExit(f"Notion API error ({err.code}) on {path}: {body}") from err
-    raise SystemExit(f"Failed request to {path}")
+# ── Notion Helpers ───────────────────────────────────────────────────────────
 
 def fetch_database_info(token: str, db_id: str) -> dict:
-    return notion_request(token, f"databases/{db_id}")
-
-
-def query_all_pages(token: str, db_id: str) -> list[dict]:
-    pages: list[dict] = []
-    cursor: str | None = None
-    while True:
-        payload: dict = {"page_size": 100}
-        if cursor:
-            payload["start_cursor"] = cursor
-        res = notion_request(token, f"databases/{db_id}/query", payload)
-        pages.extend(res.get("results", []))
-        if not res.get("has_more"):
-            break
-        cursor = res.get("next_cursor")
-    return pages
+    return notion_request(token, f"databases/{db_id}", notion_version=NOTION_VERSION)
 
 
 def fetch_block_children(token: str, block_id: str) -> list[dict]:
@@ -119,98 +51,12 @@ def fetch_block_children(token: str, block_id: str) -> list[dict]:
     cursor: str | None = None
     while True:
         query = "?page_size=100" + (f"&start_cursor={cursor}" if cursor else "")
-        res = notion_request(token, f"blocks/{block_id}/children{query}")
+        res = notion_request(token, f"blocks/{block_id}/children{query}", notion_version=NOTION_VERSION)
         blocks.extend(res.get("results", []))
         if not res.get("has_more"):
             break
         cursor = res.get("next_cursor")
     return blocks
-
-
-# ── Media Downloader ─────────────────────────────────────────────────────────
-
-def guess_extension(url_path: str, content_type: str | None = None) -> str:
-    ext = Path(urllib.parse.unquote(url_path)).suffix.lower()
-    if ext in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"}:
-        return ".jpg" if ext == ".jpeg" else ext
-    if content_type:
-        guessed = mimetypes.guess_extension(content_type.split(";")[0].strip())
-        if guessed:
-            return ".jpg" if guessed == ".jpe" else guessed
-    return ".jpg"
-
-
-def optimize_to_webp(data: bytes, max_width: int) -> bytes | None:
-    """
-    Re-encode raster image bytes to resized, EXIF-oriented WebP.
-    Returns None if Pillow is unavailable or the image is SVG/animated.
-    """
-    if Image is None or ImageOps is None:
-        return None
-    try:
-        with Image.open(io.BytesIO(data)) as img:
-            if getattr(img, "is_animated", False):
-                return None
-            img = ImageOps.exif_transpose(img)
-            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
-                img = img.convert("RGBA")
-            elif img.mode != "RGB":
-                img = img.convert("RGB")
-            if img.width > max_width:
-                new_height = round(img.height * (max_width / img.width))
-                img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)
-            out = io.BytesIO()
-            img.save(out, format="WEBP", quality=WEBP_QUALITY, method=6)
-            return out.getvalue()
-    except Exception:
-        return None
-
-
-def download_notion_file(url: str, prefix: str, owner_id: str, active_files: set[str]) -> str:
-    """
-    Download a Notion-hosted file (whose signed S3 query string expires in 1h)
-    using a deterministic filename derived from its stable S3 object path.
-    Optimizes raster images to WebP when Pillow is installed.
-    Returns the path relative to baul/ (e.g. 'media/cover-1a2b3c4d-9f8e7d6c.webp').
-    """
-    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    parsed = urllib.parse.urlparse(url)
-    stable_hash = hashlib.sha256(parsed.path.encode("utf-8")).hexdigest()[:10]
-    short_id = owner_id.replace("-", "")[:8]
-    initial_ext = guess_extension(parsed.path)
-    base_stem = f"{prefix}-{short_id}-{stable_hash}"
-
-    webp_path = MEDIA_DIR / f"{base_stem}.webp"
-    if webp_path.is_file():
-        active_files.add(webp_path.name)
-        return f"media/{webp_path.name}"
-
-    for existing in MEDIA_DIR.glob(f"{base_stem}.*"):
-        active_files.add(existing.name)
-        return f"media/{existing.name}"
-
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (NotionBlogSync)"})
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        content_type = resp.headers.get("Content-Type")
-        data = resp.read()
-
-    ext = (
-        guess_extension(parsed.path, content_type)
-        if initial_ext == ".jpg" and not Path(parsed.path).suffix
-        else initial_ext
-    )
-
-    if ext != ".svg":
-        webp_bytes = optimize_to_webp(data, MAX_IMAGE_WIDTH.get(prefix, 1600))
-        if webp_bytes is not None:
-            webp_path.write_bytes(webp_bytes)
-            active_files.add(webp_path.name)
-            return f"media/{webp_path.name}"
-
-    filename = f"{base_stem}{ext}"
-    (MEDIA_DIR / filename).write_bytes(data)
-    active_files.add(filename)
-    return f"media/{filename}"
 
 
 def resolve_file_object(
@@ -224,7 +70,15 @@ def resolve_file_object(
     ftype = file_obj.get("type")
     if ftype == "file":
         url = (file_obj.get("file") or {}).get("url")
-        return download_notion_file(url, prefix, owner_id, active_files) if url else None
+        if not url:
+            return None
+        return download_notion_file(
+            url, prefix, owner_id, MEDIA_DIR, active_files,
+            max_width=MAX_IMAGE_WIDTH.get(prefix, 1600),
+            hash_len=10,
+            fallback_ext=".jpg",
+            user_agent="Mozilla/5.0 (NotionBlogSync)",
+        )
     if ftype == "external":
         ext_url = (file_obj.get("external") or {}).get("url")
         if ext_url and "://app.notion.com/images/" in ext_url:
@@ -235,19 +89,11 @@ def resolve_file_object(
 
 # ── Rich Text & HTML Conversion ──────────────────────────────────────────────
 
-def normalize_uuid(raw_id: str) -> str:
-    return raw_id.replace("-", "").lower()
-
-
 def slugify(text: str, fallback: str) -> str:
     normalized = unicodedata.normalize("NFKD", text)
     ascii_text = normalized.encode("ascii", "ignore").decode("ascii").lower()
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")
     return slug or fallback
-
-
-def plain_text(rich_text: list[dict]) -> str:
-    return "".join(span.get("plain_text", "") for span in rich_text)
 
 
 def resolve_span_link(span: dict, id_to_slug: dict[str, str]) -> tuple[str | None, str | None]:
@@ -407,8 +253,8 @@ def blocks_to_html(
 
 def index_published_pages(pages: list[dict]) -> tuple[list[tuple[dict, str, str, str]], dict[str, str]]:
     """
-    First pass: filter published/pinned pages and assign deterministic slugs
-    so cross-post Notion @mentions can be rewritten to internal blog links.
+    First pass: filter published/pinned/unlisted pages and assign deterministic
+    slugs so cross-post Notion @mentions can be rewritten to internal links.
     """
     indexed: list[tuple[dict, str, str, str]] = []
     used_slugs: set[str] = set()
@@ -497,22 +343,11 @@ def build_post(
     }
 
 
-def cleanup_orphaned_media(active_files: set[str]) -> int:
-    if not MEDIA_DIR.is_dir():
-        return 0
-    removed = 0
-    for path in MEDIA_DIR.iterdir():
-        if path.is_file() and path.name not in active_files and not path.name.startswith("."):
-            path.unlink()
-            removed += 1
-    return removed
-
-
 def main() -> None:
-    token, db_id = get_credentials()
+    token, db_id = get_credentials(REPO_ROOT, "NOTION_DATABASE_BLOG")
     print("Querying Notion database...")
     db_info = fetch_database_info(token, db_id)
-    pages = query_all_pages(token, db_id)
+    pages = query_all_pages(token, db_id, notion_version=NOTION_VERSION)
 
     indexed_pages, id_to_slug = index_published_pages(pages)
     skipped = len(pages) - len(indexed_pages)
@@ -537,7 +372,7 @@ def main() -> None:
     )
     unlisted.sort(key=lambda p: p["title"].lower())
 
-    removed_media = cleanup_orphaned_media(active_files)
+    removed_media = cleanup_orphaned_media(MEDIA_DIR, active_files)
 
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     payload = {
