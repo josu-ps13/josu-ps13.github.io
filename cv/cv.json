@@ -1,6 +1,145 @@
 {
   "entries": [
     {
+      "id": "3fc1a453-a17e-8041-83e4-d1c17c9d7931",
+      "title": "First prize in V Concurso Fotográfico “Planeta Tierra, Planeta Vida”",
+      "title_es": "Primer premio en el V Concurso fotográfico Planeta Tierra, Planeta Vida",
+      "section": "awards",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
+        }
+      ],
+      "city": "Getafe, Spain",
+      "date_start": "2023-10-17",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "300€",
+      "field": "environment",
+      "web": null,
+      "description": "This contest aims to make people reflect on the care our planet deserves and the need to preserve its ecosystems. I received the prize for best photograph in both categories, Nature and Environmental complaint, for the pictures <em>Desbandada</em> (“Disbandment”) and <em>La vaca que no ríe</em> (“The cow that doesn’t laugh”).",
+      "description_es": "El objetivo de este concurso es hacer reflexionar sobre el cuidado que nuestro planeta merece y la necesidad de conservar sus ecosistemas. Recibí el premio a la mejor fotografía en ambas categorías, Naturaleza y Denuncia ambiental, por las imágenes <em>Desbandada</em> y <em>La vaca que no ríe</em>.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "UC3M · V Concurso Fotográfico Planeta Tierra, Planeta Vida.pdf",
+          "url": "media/cert-3fc1a453-74e468ac.pdf"
+        }
+      ],
+      "media": [
+        {
+          "name": "post",
+          "url": "https://lnkd.in/p/eiP28T2E"
+        },
+        {
+          "name": "20221018_114416.jpg",
+          "url": "media/media-3fc1a453-96a8cdfe.webp"
+        },
+        {
+          "name": "20220201_131144.jpg",
+          "url": "media/media-3fc1a453-7f30328e.webp"
+        }
+      ],
+      "last_edited": "2027-01-02T11:42:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-80a4-9d2e-f70d2da1349c",
+      "title": "Beca de Excelencia",
+      "title_es": "Beca de Excelencia",
+      "section": "awards",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-8037-92e4-f9adc7c51931",
+          "name": "Comunidad de Madrid",
+          "full_name": "",
+          "logo": "media/logo-3fc1a453-bec4a0d6.webp"
+        }
+      ],
+      "city": "Madrid, Spain",
+      "date_start": "2022-04-01",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "2100€",
+      "field": "",
+      "web": null,
+      "description": "In my third year of university studies, I received the scholarship <em>Beca de Excelencia</em>, provided by Comunidad de Madrid and intended for students with an excellent academic record.",
+      "description_es": "En mi tercer año de estudios universitarios, recibí la Beca de Excelencia de la Comunidad de Madrid, dedicada a estudiantes con aprovechamiento académico excelente.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "Comunidad de Madrid · Beca de excelencia.pdf",
+          "url": "media/cert-3fc1a453-c97b13be.pdf"
+        }
+      ],
+      "media": [],
+      "last_edited": "2027-01-02T11:42:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-8064-b92c-eb129d844b67",
+      "title": "Second Accessit Premio Junoy",
+      "title_es": "Segundo Accésit Premio Junoy",
+      "section": "awards",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-80c2-8f4d-ebd807ebe3f6",
+          "name": "Sa-Fa",
+          "full_name": "Colegio Sagrada Familia de Madrid",
+          "logo": "media/logo-3fb1a453-6c40467b.webp"
+        }
+      ],
+      "city": "Madrid, Spain",
+      "date_start": "2018-05-18",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "commemorative plaque · 75€",
+      "field": "",
+      "web": null,
+      "description": "The distinction <em>Premio Junoy</em> is awarded to students with the best academic and human trajectory during Spanish ESO and Bachillerato. I was honored to receive the third prize at the end of my studies in Colegio Sagrada Familia.",
+      "description_es": "El Premio Junoy es otorgado a estudiantes con la mejor trayectoria académica y humana a lo largo de su estancia en la ESO y Bachillerato. Tuve el honor de recibir el segundo accésit (tercera posición) al final de mis estudios en el Colegio Sagrada Familia.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:43:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-809d-a258-db5351a3b42f",
+      "title": "Diploma de Mención Honorífica en ESO",
+      "title_es": "Diploma de Mención Honorífica en ESO",
+      "section": "awards",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-8037-92e4-f9adc7c51931",
+          "name": "Comunidad de Madrid",
+          "full_name": "",
+          "logo": "media/logo-3fc1a453-bec4a0d6.webp"
+        }
+      ],
+      "city": "Madrid, Spain",
+      "date_start": "2016-11-01",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "The <em>Diploma de Mención Honorífica</em> (certificate of honors) is granted by Comunidad de Madrid to students that finish Spanish ESO with an excellent academic record.",
+      "description_es": "El Diploma de Mención Honorífica es concedido por la Comunidad de Madrid a los alumnos cuyo expediente al finalizar la ESO muestra unas calificaciones excelentes.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:43:00.000Z"
+    },
+    {
       "id": "3fc1a453-a17e-801f-9f17-f2a0190e5fd9",
       "title": "Machine Learning Summer School",
       "title_es": "Machine Learning Summer School",
@@ -10,10 +149,11 @@
         {
           "id": "3fc1a453-a17e-8046-a3a3-e55d79834c1f",
           "name": "UCSP",
+          "full_name": "Universidad Católica San Pablo",
           "logo": "media/logo-3fc1a453-6f594a93.webp"
         }
       ],
-      "city": "",
+      "city": "Arequipa, Peru",
       "date_start": "2025-08-02",
       "date_end": "2025-08-13",
       "duration": "12 days",
@@ -52,10 +192,11 @@
         {
           "id": "3fc1a453-a17e-8092-bdad-c0583f778461",
           "name": "INSA Lyon",
+          "full_name": "Institut National des Sciences Appliquées Lyon",
           "logo": "media/logo-3fc1a453-62a6a4b9.webp"
         }
       ],
-      "city": "",
+      "city": "Lyon, France",
       "date_start": "2023-04-14",
       "date_end": "2023-04-22",
       "duration": "21.5 hours",
@@ -85,10 +226,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Madrid, Spain",
       "date_start": "2022-09-26",
       "date_end": "2022-11-24",
       "duration": "25 hours",
@@ -122,10 +264,11 @@
         {
           "id": "3fc1a453-a17e-80ff-b572-e7fadc11f19c",
           "name": "Fundación para el Conocimiento madri+d",
+          "full_name": "",
           "logo": "media/logo-3fc1a453-3c105b1f.webp"
         }
       ],
-      "city": "",
+      "city": "Madrid, Spain",
       "date_start": "2026-09-25",
       "date_end": null,
       "duration": "",
@@ -154,11 +297,12 @@
       "company": [
         {
           "id": "3fc1a453-a17e-80ad-bf8a-efd256ca55f5",
-          "name": "Instituto de Salud Carlos III",
+          "name": "ISCIII",
+          "full_name": "Instituto de Salud Carlos III",
           "logo": "media/logo-3fc1a453-c1d165fb.webp"
         }
       ],
-      "city": "",
+      "city": "Madrid, Spain",
       "date_start": "2026-06-16",
       "date_end": "2026-06-18",
       "duration": "3 days",
@@ -166,7 +310,7 @@
       "prize": "",
       "field": "",
       "web": null,
-      "description": "I participated in a collaborative challenge jointly organized by the <a href=\"https://app.notion.com/p/3fc1a453a17e8063ac6bd6f64aea42fa\" target=\"_blank\" rel=\"noopener noreferrer\">World Health Organization</a>, the Spanish Ministry of Health, and Instituto de Salud Carlos III with the goal of harmonizing databases of healthcare systems belonging to different regions and generating a common score of patient complexity.",
+      "description": "I participated in a collaborative challenge jointly organized by the <span class=\"cv-entity\" data-name=\"WHO\" data-full-name=\"World Health Organization\" title=\"World Health Organization\"><img class=\"cv-orglogo\" src=\"media/logo-3fc1a453-40916635.webp\" alt=\"\" />WHO</span>, the Spanish Ministry of Health, and <span class=\"cv-entity\" data-name=\"ISCIII\" data-full-name=\"Instituto de Salud Carlos III\" title=\"Instituto de Salud Carlos III\"><img class=\"cv-orglogo\" src=\"media/logo-3fc1a453-c1d165fb.webp\" alt=\"\" />ISCIII</span> with the goal of harmonizing databases of healthcare systems belonging to different regions and generating a common score of patient complexity.",
       "description_es": "Participé en un <em>challenge</em> colaborativo organizado conjuntamente por la Organización Mundial de la Salud, el Ministerio de Salud español y el Instituto de Salud Carlos III, con el objetivo de armonizar bases de datos de sistemas de salud pertenecientes a diferentes Comunidades Autónomas y generar un indicador común de complejidad del paciente.",
       "activities": "",
       "certificate": [],
@@ -180,7 +324,7 @@
           "url": "https://lnkd.in/p/e3c-uj_5"
         }
       ],
-      "last_edited": "2027-01-02T09:09:00.000Z"
+      "last_edited": "2027-01-02T11:03:00.000Z"
     },
     {
       "id": "3fb1a453-a17e-8082-9334-f32927fa1074",
@@ -192,10 +336,11 @@
         {
           "id": "3fb1a453-a17e-8067-9dec-f0f78ae25b80",
           "name": "Arirang TV",
+          "full_name": "",
           "logo": "media/logo-3fb1a453-865fa4c2.webp"
         }
       ],
-      "city": "",
+      "city": "Seoul, South Korea",
       "date_start": "2022-05-27",
       "date_end": null,
       "duration": "",
@@ -203,8 +348,8 @@
       "prize": "",
       "field": "sport",
       "web": null,
-      "description": "I&#x27;m by far not the best speaker in front of a camera. Still, I&#x27;m proud of being part of this documentary by Arirang TV about the advantages and benefits of taekwondo, as well as really grateful to Gaon Taekwondo gym (:instagram: <a href=\"https://www.instagram.com/gaon_tkd\" target=\"_blank\" rel=\"noopener noreferrer\">@gaon_tkd</a>) in Seoul where I was introduced to this wonderful lifestyle.",
-      "description_es": "Estoy lejos de ser el mejor hablando frente a una cámara. Aun así, me enorgullece formar parte de este documental de Arirang TV sobre las ventajas y beneficios del taekwondo, y estoy muy agradecido con el gimnasio Gaon Taekwondo (:instagram: <a href=\"https://www.instagram.com/gaon_tkd\" target=\"_blank\" rel=\"noopener noreferrer\">@gaon_tkd</a>) de Seúl, donde conocí este maravilloso estilo de vida.",
+      "description": "I&#x27;m by far not the best speaker in front of a camera. Still, I&#x27;m proud of being part of this documentary by Arirang TV about the advantages and benefits of taekwondo, as well as really grateful to Gaon Taekwondo gym (<img class=\"custom-emoji\" src=\"media/emoji-3fb1a453-62f5959e.webp\" alt=\":instagram:\" /> <a href=\"https://www.instagram.com/gaon_tkd\" target=\"_blank\" rel=\"noopener noreferrer\">@gaon_tkd</a>) in Seoul where I was introduced to this wonderful lifestyle.",
+      "description_es": "Estoy lejos de ser el mejor hablando frente a una cámara. Aun así, me enorgullece formar parte de este documental de Arirang TV sobre las ventajas y beneficios del taekwondo, y estoy muy agradecido con el gimnasio Gaon Taekwondo (<img class=\"custom-emoji\" src=\"media/emoji-3fb1a453-62f5959e.webp\" alt=\":instagram:\" /> <a href=\"https://www.instagram.com/gaon_tkd\" target=\"_blank\" rel=\"noopener noreferrer\">@gaon_tkd</a>) de Seúl, donde conocí este maravilloso estilo de vida.",
       "activities": "",
       "certificate": [],
       "media": [
@@ -216,6 +361,35 @@
       "last_edited": "2027-01-02T09:09:00.000Z"
     },
     {
+      "id": "3fc1a453-a17e-803f-bf97-ffbfb927b3cf",
+      "title": "A Vector-Quantized Foundation Model for Patient Behavior Monitoring",
+      "title_es": "",
+      "section": "publications",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-8040-8471-de04189f0beb",
+          "name": "arXiv",
+          "full_name": "",
+          "logo": "media/logo-3fc1a453-64b81671.webp"
+        }
+      ],
+      "city": "",
+      "date_start": "2025-09-11",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://arxiv.org/abs/2503.15221",
+      "description": "Rodrigo Oliver, <u>Josué Pérez-Sabater</u>, Leire Paz-Arbaizar, Diego Herrero-Quevedo, Antonio Artés-Rodríguez, Alejandro Lancho and Pablo M. Olmos. (2025). arXiv.",
+      "description_es": "",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:42:00.000Z"
+    },
+    {
       "id": "3fc1a453-a17e-80fd-8150-c97d6ad5f13c",
       "title": "PhD Program in Signal Processing and Communications Engineering",
       "title_es": "Programa de Doctorado en Tratamiento de Señales e Ingeniería de las Comunicaciones",
@@ -225,10 +399,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Leganés, Spain",
       "date_start": "2024-11-15",
       "date_end": null,
       "duration": "",
@@ -253,10 +428,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Leganés, Spain",
       "date_start": "2023-09-01",
       "date_end": "2024-09-25",
       "duration": "",
@@ -266,7 +442,7 @@
       "web": "https://www.uc3m.es/master/information-health-engineering",
       "description": "I obtained this master’s to specialize in the use of AI tools, focusing their application on the processing of medical data, signals and images. Some of the fields explored include classic machine learning methods, deep learning networks, natural language processing, surgical navigation tools, optimization and computer vision. I conducted my master thesis under the GTS lab working on human behavior modeling for suicide prediction.",
       "description_es": "Obtuve este máster para especializarme en el uso de herramientas de IA, enfocando su aplicación al procesado de señales, imágenes y datos médicos. Algunos de los campos explorados incluyen métodos clásicos de aprendizaje automático, redes de aprendizaje profundo, procesamiento del lenguaje natural, herramientas de navegación quirúrgica, optimización y visión por ordenador. Realicé mi tesis de máster en el laboratorio GTS modelando comportamiento humano para la predicción del suicidio.",
-      "activities": "<a href=\"https://app.notion.com/p/3fc1a453a17e806083a2cdf41358c567\" target=\"_blank\" rel=\"noopener noreferrer\">Research Associate at GTS</a>",
+      "activities": "Research Associate at GTS",
       "certificate": [],
       "media": [],
       "last_edited": "2027-01-02T09:38:00.000Z"
@@ -280,11 +456,12 @@
       "company": [
         {
           "id": "3fc1a453-a17e-80dc-ad07-d309de96fb41",
-          "name": "Hanyang University",
+          "name": "HYU",
+          "full_name": "Hanyang University",
           "logo": "media/logo-3fc1a453-f12e6700.webp"
         }
       ],
-      "city": "",
+      "city": "Seoul, South Korea",
       "date_start": "2021-09-02",
       "date_end": "2022-06-30",
       "duration": "",
@@ -294,7 +471,7 @@
       "web": "https://www.hanyang.ac.kr/web/eng",
       "description": "I spent 10 months in Seoul as part of an international program studying and researching at Hanyang University. During my time abroad, I improved my English proficiency and gained important skills on adaptability, initiative and social abilities. On top of that, I was able to immerse myself in the Korean culture and therefore acquired an open mindset with a broader perspective.",
       "description_es": "He pasado 10 meses en Seúl a través de un programa internacional de movilidad que me ha permitido estudiar e investigar en la Universidad de Hanyang. Durante mi estancia allí he mejorado mis competencias en inglés y he ganado destrezas importantes como la adaptabilidad y la iniciativa, además de desarrollar mis habilidades sociales. Asimismo, gracias a la inmersión cultural en Corea, he podido adquirir una mentalidad abierta con una amplia perspectiva.",
-      "activities": "HY-buddy Program · Bowling club · <a href=\"https://app.notion.com/p/3fc1a453a17e80448e65fe1d31f9be59\" target=\"_blank\" rel=\"noopener noreferrer\">Research Intern at NCCL</a>",
+      "activities": "HY-buddy Program · Bowling club · Research Intern at NCCL",
       "certificate": [],
       "media": [],
       "last_edited": "2027-01-02T09:38:00.000Z"
@@ -309,10 +486,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Leganés, Spain",
       "date_start": "2018-09-01",
       "date_end": "2023-07-12",
       "duration": "",
@@ -322,10 +500,73 @@
       "web": "https://www.uc3m.es/bachelor-degree/biomedical",
       "description": "Graduated in Biomedical Engineering at UC3M, a degree recognized by the <a href=\"https://www.enaee.eu/eur-ace-system/\" target=\"_blank\" rel=\"noopener noreferrer\">EUR-ACE</a> label where I learned about very diverse topics in the biomedical domain, including image processing, biosensors and tissue engineering. Some of the programs and languages I learned are: MATLAB, 3D Slicer, ImageJ, PyMOL, Chimera and RStudio. On top of the academic aspect, I also had the chance to study one year abroad at Hanyang University, Seoul, and to conduct two research works that gave me experience on spiking neural networks (internship at NISL) and compartmental modeling (Bachelor’s thesis).",
       "description_es": "Graduado en Ingeniería Biomédica en la UC3M, titulación reconocida con el sello <a href=\"https://www.enaee.eu/eur-ace-system/\" target=\"_blank\" rel=\"noopener noreferrer\">EUR-ACE</a> donde he aprendido sobre diversos temas del ámbito biomédico, incluyendo procesamiento de imágenes, biosensores e ingeniería de tejidos. Algunos de los programas y lenguajes que he manejado son: MATLAB, 3D Slicer, ImageJ, PyMOL, Chimera y RStudio. Además del aspecto académico, tuve también la oportunidad de estudiar un año en la Universidad de Hanyang, Seúl, y de realizar dos trabajos de investigación que me han proporcionado experiencia en redes neuronales de impulsos (prácticas en Neural Circuits &amp; Computation Lab) y modelado compartimental (TFG).",
-      "activities": "Intercampus · TEDxUC3M events · <a href=\"https://app.notion.com/p/3fc1a453a17e80c8b886f9f184d777b4\" target=\"_blank\" rel=\"noopener noreferrer\">WoW: Wealth out of waste</a> · <a href=\"https://app.notion.com/p/3fb1a453a17e80ce9dace5a771261bca\" target=\"_blank\" rel=\"noopener noreferrer\">Volunteer for donation campaign</a> · <a href=\"https://app.notion.com/p/3fc1a453a17e804183e4d1c17c9d7931\" target=\"_blank\" rel=\"noopener noreferrer\">First prize in V Concurso Fotográfico “Planeta Tierra, Planeta Vida”</a>",
+      "activities": "Intercampus · TEDxUC3M events · WoW: Wealth out of waste · Volunteer for donation campaign · First prize in V Concurso Fotográfico “Planeta Tierra, Planeta Vida”",
       "certificate": [],
       "media": [],
       "last_edited": "2027-01-02T09:38:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-8066-bb4c-dc5922704ce1",
+      "title": "English Immersion Program",
+      "title_es": "Programa de Inmersión en Inglés",
+      "section": "studies",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-80b3-9623-e59e558cdc67",
+          "name": "Borris Vocational School",
+          "full_name": "",
+          "logo": "media/logo-3fc1a453-4da86a0b.webp"
+        }
+      ],
+      "city": "Borris, Ireland",
+      "date_start": "2015-08-24",
+      "date_end": "2015-09-27",
+      "duration": "1 month",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://sheffield.es/curso/inicio-de-curso-escolar-irlanda/",
+      "description": "For one month I studied at an Irish High School thanks to one of the immersive programs of Sheffield Centre, which combined the academic classes with cultural activities organized by the agency and social events arranged by the family that hosted me.",
+      "description_es": "Estudié durante un mes en un instituto irlandés gracias a uno de los programas de inmersión lingüística de Sheffield Centre, el cual combinó las clases escolares con actividades culturales organizadas por la agencia y eventos sociales planificados por la familia que me acogió.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:40:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-8003-8e73-c01e81929c15",
+      "title": "Complementary Education",
+      "title_es": "Educación Complementaria",
+      "section": "studies",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-80e0-8137-cb67823e161b",
+          "name": "Instituto Juan de la Cierva",
+          "full_name": "",
+          "logo": "media/logo-3fc1a453-0404cf34.webp"
+        }
+      ],
+      "city": "Madrid, Spain",
+      "date_start": "2009-09-01",
+      "date_end": "2016-06-11",
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.educa2.madrid.org/web/peac",
+      "description": "During 7 years, I had the opportunity to participate in PEAC, a program developed by Comunidad de Madrid as a voluntary, free, complementary education that enriches the standard curriculum, providing students with an opportunity to experience, research and create. PEAC stimulates creativity and divergent thinking in different learning areas such as the scientific-technologic, artistic, humanistic-literary and social skills.",
+      "description_es": "El Programa de Enriquecimiento Educativo para Alumnos con Altas Capacidades (PEAC), desarrollado por la Comunidad de Madrid y al que tuve el honor de participar durante 7 años, es una medida voluntaria y gratuita que se lleva a cabo fuera del horario escolar y que complementa y enriquece el currículo oficial, proporcionando a los alumnos oportunidades de profundización a través de la experimentación, la investigación y la creación. El PEAC persigue favorecer el desarrollo integral de estudiantes, su pensamiento divergente y su creatividad en ámbitos de aprendizaje como el científico-tecnológico, artístico, humanístico-literario y de habilidades sociales.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "Comunidad de Madrid · PEAC.pdf",
+          "url": "media/cert-3fc1a453-d5066be3.pdf"
+        }
+      ],
+      "media": [],
+      "last_edited": "2027-01-02T11:39:00.000Z"
     },
     {
       "id": "4491a453-a17e-807c-9e53-c0dedac8ff4d",
@@ -337,10 +578,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Leganés, Spain",
       "date_start": null,
       "date_end": null,
       "duration": "",
@@ -365,10 +607,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Leganés, Spain",
       "date_start": null,
       "date_end": null,
       "duration": "",
@@ -393,10 +636,11 @@
         {
           "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
           "name": "UC3M",
-          "logo": null
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
         }
       ],
-      "city": "",
+      "city": "Leganés, Spain",
       "date_start": null,
       "date_end": null,
       "duration": "",
@@ -410,6 +654,332 @@
       "certificate": [],
       "media": [],
       "last_edited": "2027-01-02T09:37:00.000Z"
+    },
+    {
+      "id": "3fb1a453-a17e-8099-9686-d03bab36a6a6",
+      "title": "Collaborator in Climate Connect",
+      "title_es": "Colaborador en Climate Connect",
+      "section": "volunteering",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-8031-a984-fdc8e6705e19",
+          "name": "Iroko DFS",
+          "full_name": "",
+          "logo": "media/logo-3fb1a453-6bc94ca8.webp"
+        }
+      ],
+      "city": "Madrid, Spain",
+      "date_start": "2023-03-01",
+      "date_end": "2023-06-01",
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "education",
+      "web": "https://iroko.org.es/",
+      "description": "I collaborated with the NGO Iroko DFS on the European project Climate Connect, funded by Erasmus+, which aimed to raise awareness about climate change through campaigns led by young students. My work involved searching volunteering schools to participate in the project, creating content, and participating in the preliminary organization of the project.",
+      "description_es": "Colaboré con la ONG Iroko DFS en el proyecto europeo Climate Connect, financiado por Erasmus+ y que busca concienciar sobre el cambio climático a través de campañas lideradas por jóvenes estudiantes. Mi trabajo consistió en la búsqueda de voluntarios en escuelas que participen en el proyecto, búsqueda y creación de contenido sobre cambio climático, facilitación de encuentros con la escuela y participación en reuniones de organización.",
+      "activities": "Kick-off mobility at Paphos · Piloting of <a href=\"https://iroko.org.es/gaemy/\" target=\"_blank\" rel=\"noopener noreferrer\">G.A.E.M.Y.</a> at Skopje",
+      "certificate": [],
+      "media": [
+        {
+          "name": "news",
+          "url": "https://iroko.org.es/arrancamos-climate-connect/"
+        }
+      ],
+      "last_edited": "2027-01-02T11:45:00.000Z"
+    },
+    {
+      "id": "3fb1a453-a17e-80ce-9dac-e5a771261bca",
+      "title": "Volunteer for donation campaign",
+      "title_es": "Voluntario en campaña de donación",
+      "section": "volunteering",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-80c2-aebe-ce1c7f20028b",
+          "name": "Equipo Médula",
+          "full_name": "",
+          "logo": "media/logo-3fb1a453-c12c9217.webp"
+        }
+      ],
+      "city": "Leganés, Spain",
+      "date_start": "2022-11-16",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "health",
+      "web": "https://equipomedula.wordpress.com/",
+      "description": "I participated in two information campaigns of Equipo Médula (Bone Marrow Team) to promote bone marrow donation among University students.",
+      "description_es": "Participé en las dos campañas informativas de Equipo Médula para promover la donación de médula ósea entre estudiantes universitarios.",
+      "activities": "",
+      "certificate": [
+        {
+          "name": "Centro de Transfusión · Equipo Médula.pdf",
+          "url": "media/cert-3fb1a453-c01494c8.pdf"
+        }
+      ],
+      "media": [
+        {
+          "name": "post",
+          "url": "https://lnkd.in/p/eGP4fwVD"
+        }
+      ],
+      "last_edited": "2027-01-02T11:45:00.000Z"
+    },
+    {
+      "id": "3fb1a453-a17e-80fb-8d24-ce0d6a709481",
+      "title": "Assistant at O Fogar do Monte",
+      "title_es": "Ayudante en O Fogar do Monte",
+      "section": "volunteering",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-80e4-8785-ffdb7d28b3ff",
+          "name": "WWOOF",
+          "full_name": "",
+          "logo": "media/logo-3fb1a453-b112ae30.webp"
+        }
+      ],
+      "city": "Sober, Spain",
+      "date_start": "2020-07-21",
+      "date_end": "2020-07-29",
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "environment",
+      "web": "https://wwoof.net/",
+      "description": "I spent one week helping with agricultural and renovation activities in a local, organic farm in Galicia, Spain.",
+      "description_es": "Ayudé durante una semana en tareas agrícolas y de renovación en una granja orgánica local en Galicia, España.",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "map",
+          "url": "https://maps.app.goo.gl/VTDcRbjZNXw9ZDwD8"
+        }
+      ],
+      "last_edited": "2027-01-02T11:45:00.000Z"
+    },
+    {
+      "id": "3fb1a453-a17e-80ba-b608-f589df571530",
+      "title": "Participant at CONCISE",
+      "title_es": "Participante en CONCISE",
+      "section": "volunteering",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-80c0-90e8-c2bb50d2b7e6",
+          "name": "European Commission",
+          "full_name": "",
+          "logo": "media/logo-3fb1a453-de176d08.webp"
+        }
+      ],
+      "city": "Valencia, Spain",
+      "date_start": "2019-10-26",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "science & technology",
+      "web": "https://concise-h2020.eu/es/about-the-project/",
+      "description": "I was given the opportunity to participate in the public consultation of project CONCISE, funded by the European Commission&#x27;s Horizon 2020 programme, with the goal of understanding how citizens access and engage with scientific information.",
+      "description_es": "Tuve la oportunidad de participar en la consulta pública del proyecto CONCISE, financiado por el programa Horizonte 2020 de la Comisión Europea.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:45:00.000Z"
+    },
+    {
+      "id": "3fb1a453-a17e-8002-b952-ea3cb27e8637",
+      "title": "Member of Pastoral Sa-Fa",
+      "title_es": "Miembro de Pastoral Sa-Fa",
+      "section": "volunteering",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fb1a453-a17e-80c2-8f4d-ebd807ebe3f6",
+          "name": "Sa-Fa",
+          "full_name": "Colegio Sagrada Familia de Madrid",
+          "logo": "media/logo-3fb1a453-6c40467b.webp"
+        }
+      ],
+      "city": "Madrid, Spain",
+      "date_start": "2018-10-01",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "religion",
+      "web": "https://safamadrid.com/oferta-formativa/pastoral/",
+      "description": "During many years I have been part of the team of catechists at Pastoral Sa-Fa, guiding young students along their Catholic formation. I have been involved in social and community volunteering work, the planification and realization of meetings, <em>convivencias</em> (weekend-long stays) and summer camps, liturgy service, web development support and content creation.",
+      "description_es": "Durante varios años he sido parte del equipo de catequistas de la Pastoral Sa-Fa, acompañando a jóvenes en su formación cristiana. He estado involucrado en voluntariado social y comunitario, en la planificación y realización de reuniones, convivencias y campamentos, servicio de liturgia, soporte de desarrollo web y creación de contenido.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:44:00.000Z"
+    },
+    {
+      "id": "34d1a453-a17e-8003-9d81-c50e3bdf1dd8",
+      "title": "Predoctoral Researcher",
+      "title_es": "Investigador Predoctoral",
+      "section": "work",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
+        }
+      ],
+      "city": "Leganés, Spain",
+      "date_start": "2025-02-12",
+      "date_end": null,
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.uc3m.es/doctorado/tratamiento-senales-ingenieria-comunicaciones",
+      "description": "Currently enrolled in a PhD Program in Signal Processing and Communications Engineering within the <a href=\"https://gts.tsc.uc3m.es/\" target=\"_blank\" rel=\"noopener noreferrer\">Signal Processing Group</a> (GTS-UC3M) in the field of human behavior analysis. The work will be focused on the research and development of AI-based applications for risk monitorization in mental health patients.",
+      "description_es": "Actualmente estudiando un Programa de Doctorado en Tratamiento de Señales e Ingeniería de las Comunicaciones en el <a href=\"https://gts.tsc.uc3m.es/\" target=\"_blank\" rel=\"noopener noreferrer\">Grupo de Tratamiento de Señales</a> (GTS-UC3M), en el campo del análisis de comportamiento humano. El trabajo se centrará en la investigación y desarrollo de aplicaciones basadas en IA para la monitorización de riesgo en pacientes de salud mental.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:37:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-8060-83a2-cdf41358c567",
+      "title": "Research Associate at GTS",
+      "title_es": "Investigador Asociado en GTS",
+      "section": "work",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
+        }
+      ],
+      "city": "Leganés, Spain",
+      "date_start": "2023-11-07",
+      "date_end": "2025-02-11",
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://gts.tsc.uc3m.es/",
+      "description": "Health data researcher at the <a href=\"https://gts.tsc.uc3m.es/\" target=\"_blank\" rel=\"noopener noreferrer\">Signal Processing Group</a> (GTS-UC3M) within the framework of the project <em>Smartcrisis 2.0 and Multisite Smartphone-based Ecological Momentary Intervention for suicide prevention</em> (HR23-00421), in collaboration with Fundación Jiménez Díaz. The work, which served as my master thesis, focused on the use of digital phenotyping technologies for human behavior modeling in the context of suicide prediction.",
+      "description_es": "Investigador en el <a href=\"https://gts.tsc.uc3m.es/\" target=\"_blank\" rel=\"noopener noreferrer\">Grupo de Tratamiento de Señales</a> (GST-UC3M), en el marco del proyecto de <em>Smartcrisis 2.0 and Multisite Smartphone-based Ecological Momentary Intervention for suicide prevention</em> (HR23-00421), en colaboración con Fundación Jiménez Díaz. Mi labor, que sirvió como trabajo final de máster, se enfocó en el uso de tecnologías de fenotipado digital para modelar comportamiento humano en el contexto de predicción del suicidio.",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "TFM Report.pdf",
+          "url": "media/media-3fc1a453-9b9dd71a.pdf"
+        }
+      ],
+      "last_edited": "2027-01-02T11:37:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-804f-82de-e20dc4a8dbc1",
+      "title": "Student Intern at UC3M",
+      "title_es": "Estudiante en prácticas en UC3M",
+      "section": "work",
+      "status": "listed",
+      "company": [
+        {
+          "id": "32e1a453-a17e-804a-9148-e71d3f64cb1b",
+          "name": "UC3M",
+          "full_name": "Universidad Carlos III de Madrid",
+          "logo": "media/logo-32e1a453-e1bee20e.webp"
+        }
+      ],
+      "city": "Leganés, Spain",
+      "date_start": "2022-10-01",
+      "date_end": "2023-05-31",
+      "duration": "8 months",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "I conducted my Bachelor&#x27;s thesis as an undergraduate research intern at UC3M. The aim of the project was to develop a compartmental model to investigate intracranial pulsatility, which would help obtain fundamental knowledge about cerebrospinal fluid dynamics and eventually lead to a better comprehension of CSF-related disorders. The work involved medical image processing to extract flow data from MR images.",
+      "description_es": "Realicé mi trabajo de fin de grado como investigador interno en la UC3M. El objetivo del proyecto fue desarrollar un modelo compartimental para investigar la pulsación intracraneal, lo cual ayudaría a obtener un conocimiento fundamental sobre la dinámica del líquido cefalorraquídeo y, en última instancia, a comprender mejor los trastornos relacionados con el LCR. El trabajo involucró el procesamiento de imágenes médicas para extraer datos de flujo de imágenes de resonancia magnética.",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/josu-ps13/BachelorThesis"
+        },
+        {
+          "name": "TFG Report.pdf",
+          "url": "media/media-3fc1a453-3212de67.pdf"
+        }
+      ],
+      "last_edited": "2027-01-02T11:37:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-8044-8e65-fe1d31f9be59",
+      "title": "Research Intern at NCCL",
+      "title_es": "Investigador en prácticas en NCCL",
+      "section": "work",
+      "status": "listed",
+      "company": [
+        {
+          "id": "3fc1a453-a17e-80dc-ad07-d309de96fb41",
+          "name": "HYU",
+          "full_name": "Hanyang University",
+          "logo": "media/logo-3fc1a453-f12e6700.webp"
+        }
+      ],
+      "city": "Seoul, South Korea",
+      "date_start": "2022-02-22",
+      "date_end": "2022-07-26",
+      "duration": "330 hours",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": "https://www.anmokimlab.com/",
+      "description": "I was granted an internship at the <a href=\"https://www.anmokimlab.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Neural Circuits &amp; Computation Lab</a> in Hanyang University, which has the mission of understanding the neural circuit principles that govern sensorimotor systems in flying insects, in order to develop computational models that can be implemented in new engineering solutions. My project was in line with the lab&#x27;s investigation: I modeled a spiking neural network that simulates the central complex in flying insects, which responds to head direction changes.",
+      "description_es": "Realicé unas prácticas en el <a href=\"https://www.anmokimlab.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Neural Circuits &amp; Computation Lab</a> de la Universidad de Hanyang, cuya misión es comprender los principios de los circuitos neurológicos que gobiernan los sistemas sensorio-motores de insectos voladores, con el fin de desarrollar modelos computacionales e implementarlos en nuevas aplicaciones de ingeniería. Mi proyecto estaba en línea con los objetivos del laboratorio: modelé una red neuronal de impulsos que simula el complejo central de insectos voladores, el cual reacciona a cambios en la orientación de la cabeza.",
+      "activities": "",
+      "certificate": [],
+      "media": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/josu-ps13/InternshipNISL"
+        },
+        {
+          "name": "Internship Report.pdf",
+          "url": "media/media-3fc1a453-19e323e7.pdf"
+        }
+      ],
+      "last_edited": "2027-01-02T11:37:00.000Z"
+    },
+    {
+      "id": "3fc1a453-a17e-807c-87c7-c588b273778b",
+      "title": "Private Tutor",
+      "title_es": "Profesor Particular",
+      "section": "work",
+      "status": "listed",
+      "company": [],
+      "city": "Madrid, Spain",
+      "date_start": "2018-11-01",
+      "date_end": "2023-06-01",
+      "duration": "",
+      "score": "",
+      "prize": "",
+      "field": "",
+      "web": null,
+      "description": "I provided academic support in Mathematics, Physics and Chemistry to students in High School and Spanish Bachillerato.",
+      "description_es": "Proporcioné soporte académico en Matemáticas, Física y Química a estudiantes en la ESO y Bachillerato.",
+      "activities": "",
+      "certificate": [],
+      "media": [],
+      "last_edited": "2027-01-02T11:37:00.000Z"
     }
   ]
 }
