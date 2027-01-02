@@ -61,10 +61,10 @@ def load_env_file(env_path: Path) -> dict[str, str]:
 def get_credentials() -> tuple[str, str]:
     file_env = load_env_file(REPO_ROOT / ".env")
     token = (os.environ.get("NOTION_TOKEN") or file_env.get("NOTION_TOKEN") or "").strip()
-    db_id = (os.environ.get("NOTION_DATABASE_ID") or file_env.get("NOTION_DATABASE_ID") or "").strip()
+    db_id = (os.environ.get("NOTION_DATABASE_BLOG") or file_env.get("NOTION_DATABASE_BLOG") or "").strip()
     if not token or not db_id:
         raise SystemExit(
-            "Error: NOTION_TOKEN and NOTION_DATABASE_ID must be set in environment variables or .env"
+            "Error: NOTION_TOKEN and NOTION_DATABASE_BLOG must be set in environment variables or .env"
         )
     return token, db_id
 

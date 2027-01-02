@@ -43,20 +43,26 @@ jobs:
       - name: Fetch published posts and media from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
-        run: python3 baul/sync_notion.py
+          NOTION_DATABASE_BLOG: ${{ secrets.NOTION_DATABASE_BLOG }}
+        run: python3 baul/sync_blog.py
+
+      - name: Fetch listed CV entries and media from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_CV: ${{ secrets.NOTION_DATABASE_CV }}
+        run: python3 cv/sync_cv.py
 
       - name: Commit and push if Notion content changed
         id: commit
         run: |
-          git add baul/posts.json baul/media/
+          git add baul/posts.json baul/media/ cv/cv.json cv/media/
           if git diff --cached --quiet; then
             echo "No changes detected in Notion."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore(blog): sync posts from Notion"
+            git commit -m "chore: sync blog and CV from Notion"
             git pull --rebase origin main
             git push origin main
             echo "changed=true" >> "$GITHUB_OUTPUT"
